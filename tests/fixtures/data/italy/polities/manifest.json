@@ -1,0 +1,25 @@
+{
+  "schema": "polities-manifest/1",
+  "pack": "italy",
+  "source": {
+    "name": "Cliopatria (Seshat Global History Databank)",
+    "version": "v0.2.2",
+    "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+    "modified": "TEST FIXTURE: one epoch only, clipped to clip_bounds, Douglas-Peucker 0.004 deg, attributes reduced"
+  },
+  "object": "polities",
+  "epochs": [
+    {
+      "from": 1475,
+      "to": 1481,
+      "file": "e1475-1481.topo.json",
+      "bytes": 24360,
+      "features": 27
+    }
+  ],
+  "built_at": "2026-11-28T16:39:20.000Z",
+  "builder": "frontend/scripts/dev/make_fixture_data.mjs (fixture, not pipeline/00)"
+}

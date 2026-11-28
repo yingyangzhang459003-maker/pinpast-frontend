@@ -1,0 +1,8 @@
+# Wrangler static-assets exclusions (dev/test material is not deployed).
+node_modules
+tests
+scripts
+playwright.config.ts
+package.json
+package-lock.json
+*.md

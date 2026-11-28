@@ -1,0 +1,102 @@
+import { test, expect, type Page } from '@playwright/test';
+import { resetBackend, waitReady, answerQuestion, isMobile, playRun } from './helpers';
+
+test.beforeEach(async ({ request }, info) => {
+  test.skip(!isMobile(info), 'mobile project only');
+  await resetBackend(request);
+});
+
+async function assertTapTargets(page: Page, where: string) {
+  const small = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll('button, a, [role=button]')) {
+      const r = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      if (r.width === 0 || r.height === 0 || st.visibility === 'hidden') continue;
+      if (r.width < 44 - 0.5 || r.height < 44 - 0.5) out.push(`${el.tagName}#${el.id}.${el.getAttribute('class')} ${r.width.toFixed(1)}×${r.height.toFixed(1)} "${(el.textContent || '').trim().slice(0, 30)}"`);
+    }
+    return out;
+  });
+  expect(small, `tap targets < 44×44 on ${where}`).toEqual([]);
+}
+
+async function assertNoHorizontalScroll(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+}
+
+async function assertNoSmallText(page: Page, where: string) {
+  const tiny = await page.evaluate(() => {
+    const out: string[] = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode as Text;
+      const el = n.parentElement;
+      if (!el || !n.textContent!.trim() || el.closest('svg')) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < 12) out.push(`${el.tagName}.${el.className} ${fs}px`);
+    }
+    return out;
+  });
+  expect(tiny, `text < 12px on ${where}`).toEqual([]);
+}
+
+test('390px: no horizontal scroll, ≥44×44 tap targets, text ≥12px on home, question, reveal and result', async ({ page }, info) => {
+  await page.goto('/');
+  await waitReady(page);
+  await assertNoHorizontalScroll(page);
+  await assertTapTargets(page, 'home');
+  await assertNoSmallText(page, 'home');
+
+  await page.goto('/daily');
+  await waitReady(page);
+  await expect(page.locator('#q-clue')).toBeVisible();
+  await assertNoHorizontalScroll(page);
+  await assertTapTargets(page, 'question');
+  const mapBox = await page.locator('#map').boundingBox();
+  expect(mapBox!.height / 844).toBeGreaterThanOrEqual(0.56);
+
+  await answerQuestion(page, info, 0);
+  await assertTapTargets(page, 'reveal');
+  await assertNoSmallText(page, 'reveal');
+  await page.locator('#btn-next').click();
+  for (let i = 1; i < 5; i++) {
+    await answerQuestion(page, info, i);
+    await page.locator('#btn-next').click();
+  }
+  await expect(page.locator('#result')).toBeVisible();
+  await assertNoHorizontalScroll(page);
+  await assertTapTargets(page, 'result');
+  await expect(page.locator('#sheet')).toHaveAttribute('data-state', 'full');
+});
+
+test('bottom sheet cycles peek → half → full, and the confirm button is never covered', async ({ page }, info) => {
+  await page.goto('/daily');
+  await waitReady(page);
+  const sheet = page.locator('#sheet');
+  await expect(sheet).toHaveAttribute('data-state', 'peek');
+  const heights: number[] = [];
+  for (const state of ['half', 'full', 'peek']) {
+    await page.locator('#sheet-handle').click();
+    await expect(sheet).toHaveAttribute('data-state', state);
+    await page.waitForTimeout(300);
+    heights.push((await sheet.boundingBox())!.height);
+  }
+  expect(heights[0]).toBeGreaterThan(heights[2]);
+  expect(heights[1]).toBeGreaterThan(heights[0]);
+  expect(heights[1]).toBeLessThanOrEqual(844 * 0.88 + 1);
+
+  const pt = await page.evaluate(() => (window as any).ppApp.geoToClient(42.5, 12.5));
+  await page.touchscreen.tap(pt.x, pt.y);
+  const btn = page.locator('#btn-confirm');
+  await expect(btn).toBeEnabled();
+  const box = (await btn.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(48 - 0.5);
+  expect(box.y + box.height).toBeLessThanOrEqual(844);
+  const topEl = await page.evaluate(([x, y]) => {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest('#btn-confirm') !== null : false;
+  }, [box.x + box.width / 2, box.y + box.height / 2]);
+  expect(topEl).toBeTruthy();
+});

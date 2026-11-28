@@ -1,0 +1,336 @@
+{
+ "schema": "fixture-bank/1",
+ "note": "TEST DATA ONLY. Placeholder questions for mock mode; not part of the question bank.",
+ "items": [
+  {
+   "item_id": "fx-001",
+   "year": 1478,
+   "date_precision": "year",
+   "clue": "Fixture clue 1 (test data, not a real question): an event placed in 1478.",
+   "answer": {
+    "lat": 43.7696,
+    "lng": 11.2558
+   },
+   "atlas": true,
+   "card": {
+    "year": 1478,
+    "what": "Fixture card 1: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Republic of Florence",
+    "polity_feature": "Republic of Florence",
+    "now": "Today: this spot is in Florence.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1478&lat=43.7696&lng=11.2558&z=4"
+   }
+  },
+  {
+   "item_id": "fx-002",
+   "year": 1476,
+   "date_precision": "year",
+   "clue": "Fixture clue 2 (test data, not a real question): an event placed in 1476.",
+   "answer": {
+    "lat": 45.4643,
+    "lng": 9.1895
+   },
+   "atlas": true,
+   "card": {
+    "year": 1476,
+    "what": "Fixture card 2: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Duchy of Milan",
+    "polity_feature": "Duchy of Milan",
+    "now": "Today: this spot is in Milan.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1476&lat=45.4643&lng=9.1895&z=4"
+   }
+  },
+  {
+   "item_id": "fx-003",
+   "year": 1477,
+   "date_precision": "year",
+   "clue": "Fixture clue 3 (test data, not a real question): an event placed in 1477.",
+   "answer": {
+    "lat": 45.438,
+    "lng": 12.3358
+   },
+   "atlas": true,
+   "card": {
+    "year": 1477,
+    "what": "Fixture card 3: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Republic of Venice",
+    "polity_feature": "Republic of Venice",
+    "now": "Today: this spot is in Venice.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1477&lat=45.438&lng=12.3358&z=4"
+   }
+  },
+  {
+   "item_id": "fx-004",
+   "year": 1479,
+   "date_precision": "year",
+   "clue": "Fixture clue 4 (test data, not a real question): an event placed in 1479.",
+   "answer": {
+    "lat": 40.8518,
+    "lng": 14.2681
+   },
+   "atlas": true,
+   "card": {
+    "year": 1479,
+    "what": "Fixture card 4: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Kingdom of Naples",
+    "polity_feature": "Kingdom of Naples",
+    "now": "Today: this spot is in Naples.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1479&lat=40.8518&lng=14.2681&z=4"
+   }
+  },
+  {
+   "item_id": "fx-005",
+   "year": 1480,
+   "date_precision": "year",
+   "clue": "Fixture clue 5 (test data, not a real question): an event placed in 1480.",
+   "answer": {
+    "lat": 41.8933,
+    "lng": 12.4829
+   },
+   "atlas": true,
+   "card": {
+    "year": 1480,
+    "what": "Fixture card 5: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Papal States",
+    "polity_feature": "Papal States",
+    "now": "Today: this spot is in Rome.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1480&lat=41.8933&lng=12.4829&z=4"
+   }
+  },
+  {
+   "item_id": "fx-006",
+   "year": 1481,
+   "date_precision": "year",
+   "clue": "Fixture clue 6 (test data, not a real question): an event placed in 1481.",
+   "answer": {
+    "lat": 44.4056,
+    "lng": 8.9463
+   },
+   "atlas": true,
+   "card": {
+    "year": 1481,
+    "what": "Fixture card 6: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Republic of Genoa",
+    "polity_feature": "Republic of Genoa",
+    "now": "Today: this spot is in Genoa.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1481&lat=44.4056&lng=8.9463&z=4"
+   }
+  },
+  {
+   "item_id": "fx-007",
+   "year": 1478,
+   "date_precision": "year",
+   "clue": "Fixture clue 7 (test data, not a real question): an event placed in 1478.",
+   "answer": {
+    "lat": 45.0703,
+    "lng": 7.6869
+   },
+   "atlas": true,
+   "card": {
+    "year": 1478,
+    "what": "Fixture card 7: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: this spot is in Turin.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1478&lat=45.0703&lng=7.6869&z=4"
+   }
+  },
+  {
+   "item_id": "fx-008",
+   "year": 1475,
+   "date_precision": "year",
+   "clue": "Fixture clue 8 (test data, not a real question): an event placed in 1475.",
+   "answer": {
+    "lat": 43.3188,
+    "lng": 11.3308
+   },
+   "atlas": true,
+   "card": {
+    "year": 1475,
+    "what": "Fixture card 8: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: this spot is in Siena.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1475&lat=43.3188&lng=11.3308&z=4"
+   }
+  },
+  {
+   "item_id": "fx-009",
+   "year": 1480,
+   "date_precision": "year",
+   "clue": "Fixture clue 9 (test data, not a real question): an event placed in 1480.",
+   "answer": {
+    "lat": 44.4949,
+    "lng": 11.3426
+   },
+   "atlas": true,
+   "card": {
+    "year": 1480,
+    "what": "Fixture card 9: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Papal States",
+    "polity_feature": "Papal States",
+    "now": "Today: this spot is in Bologna.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1480&lat=44.4949&lng=11.3426&z=4"
+   }
+  },
+  {
+   "item_id": "fx-010",
+   "year": 1479,
+   "date_precision": "year",
+   "clue": "Fixture clue 10 (test data, not a real question): an event placed in 1479.",
+   "answer": {
+    "lat": 43.7228,
+    "lng": 10.4017
+   },
+   "atlas": true,
+   "card": {
+    "year": 1479,
+    "what": "Fixture card 10: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Republic of Florence",
+    "polity_feature": "Republic of Florence",
+    "now": "Today: this spot is in Pisa.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1479&lat=43.7228&lng=10.4017&z=4"
+   }
+  },
+  {
+   "item_id": "fx-011",
+   "year": 1477,
+   "date_precision": "year",
+   "clue": "Fixture clue 11 (test data, not a real question): an event placed in 1477.",
+   "answer": {
+    "lat": 45.4384,
+    "lng": 10.9916
+   },
+   "atlas": true,
+   "card": {
+    "year": 1477,
+    "what": "Fixture card 11: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": "Republic of Venice",
+    "polity_feature": "Republic of Venice",
+    "now": "Today: this spot is in Verona.",
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     },
+     {
+      "kind": "wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1386461638",
+      "title": "Fixture source (rev 1386461638)"
+     }
+    ],
+    "map_link": "/italy?y=1477&lat=45.4384&lng=10.9916&z=4"
+   }
+  }
+ ]
+}

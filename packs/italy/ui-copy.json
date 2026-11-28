@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "schema": "copy/1",
+    "locale": "en",
+    "content_version": "2026-11-28.1"
+  },
+  "brand": {
+    "tagline": "Know the history before you go.",
+    "pitch_short": "Pin historical events on period maps in 5 minutes before your trip.",
+    "og_title": "{brand} | Know the history before you go",
+    "og_description": "Pin real events on historical borders, read the story in 15 seconds, and challenge your travel buddy."
+  },
+  "nav": {
+    "home": "Home",
+    "daily5": "Daily 5",
+    "warmup": "Trip Warmup",
+    "countdown": "Countdown",
+    "atlas": "Atlas",
+    "pricing": "Passes",
+    "account": "Account",
+    "support": "Support",
+    "menu": "Menu",
+    "back": "Back"
+  },
+  "city": {
+    "rome": "Rome",
+    "florence": "Florence",
+    "venice": "Venice",
+    "milan": "Milan",
+    "naples": "Naples",
+    "turin": "Turin",
+    "genoa": "Genoa",
+    "palermo": "Palermo",
+    "bologna": "Bologna",
+    "pisa": "Pisa",
+    "siena": "Siena",
+    "verona": "Verona"
+  },
+  "pack": {
+    "italy": {
+      "name": "Italy",
+      "atlas_title": "Italy Historical Atlas (1300-1871)",
+      "atlas_sub": "Slide across five centuries of shifting states and pinpoint real events."
+    }
+  },
+  "home": {
+    "hero_title": "Know Italy's past in 5 minutes before you go",
+    "hero_sub": "Pin 5 real events on period borders and carry a story to every plaza.",
+    "daily_cta": "Play Daily 5",
+    "daily_done_tpl": "Today's score: {score}",
+    "warmup_line": "Heading to Italy? Take the 5-minute history warmup across five cities.",
+    "warmup_cta": "Start Warmup",
+    "countdown_line": "Set your departure date for one daily history pin until takeoff.",
+    "countdown_cta": "Set Countdown",
+    "atlas_line": "Explore shifting borders across the Italian peninsula from 1300 to 1871.",
+    "atlas_cta": "Explore Atlas"
+  },
+  "quest": {
+    "start_cta": "Start Route",
+    "resume_cta": "View Results",
+    "meta_tpl": "{n} questions · about {min} min",
+    "free_badge": "Free",
+    "locked_badge": "Pass",
+    "locked_cta": "Unlock Route",
+    "list_title": "Italy History Routes"
+  },
+  "play": {
+    "year_tpl": "{year}",
+    "prompt": "Where did this happen?",
+    "tap_hint": "Tap the map to place your pin.",
+    "drag_hint": "Tap again to move your pin before confirming.",
+    "confirm_btn": "Confirm Pin",
+    "cancel_btn": "Clear Pin",
+    "timer_hint": "Take a close look at the borders from this year.",
+    "timer_soft": "No rush: time stays untimed, with zero penalty.",
+    "km_one": "{km} km away",
+    "km_other": "{km} km away",
+    "pts_tpl": "{pts} pts",
+    "perfect": "Spot on.",
+    "next_btn": "Next Question",
+    "finish_btn": "See Results",
+    "progress_tpl": "{i} / {n}",
+    "loading_map": "Loading period borders..."
+  },
+  "card": {
+    "what_label": "What happened",
+    "polity_label": "Whose land was it",
+    "now_label": "Today",
+    "polity_hidden": "Borders here were uncertain then, so no ruler is shown.",
+    "source_label": "Sources",
+    "source_link_tpl": "{title}",
+    "open_map_tpl": "Open the map at {year}",
+    "report_btn": "Report",
+    "report_title": "Flag an issue with this question",
+    "report_thanks": "Thanks. Your flag was logged for automated review.",
+    "report_reason": {
+      "wrong_place": "Wrong location",
+      "wrong_year": "Wrong year",
+      "wrong_polity": "Wrong state or border",
+      "wording": "Unclear wording",
+      "other": "Other issue"
+    }
+  },
+  "result": {
+    "title_tpl": "{kind_label} · {date}",
+    "total_tpl": "{total} / {max}",
+    "percentile_tpl": "Better than {p}% of players",
+    "streak_tpl": "{n}-day streak",
+    "unranked_note": "Unranked run (answered very quickly).",
+    "btn_buddy": "Send to your travel buddy",
+    "btn_calendar": "Add trip countdown to calendar",
+    "btn_map_tpl": "Open the map at {year}",
+    "btn_share": "Share Score",
+    "btn_poster": "View Readiness Card",
+    "copied": "Copied to clipboard.",
+    "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
+    "kind": {
+      "daily5": "Daily 5",
+      "warmup": "Italy Warmup",
+      "quest": "Italy Route",
+      "countdown": "Trip Countdown"
+    }
+  },
+  "rank": {
+    "ladder": {
+      "0": "Just Planned the Trip",
+      "1": "Checking the Map",
+      "2": "Packing the Guidebook",
+      "3": "Plaza Regular",
+      "4": "Seasoned Traveler",
+      "5": "Walking Trip Companion"
+    }
+  },
+  "challenge": {
+    "landing_title": "Your travel buddy challenged you",
+    "landing_sub_tpl": "They scored {score}. Play the exact same 5 questions to compare.",
+    "start_cta": "Accept Challenge",
+    "compare_win": "You edged ahead of your travel buddy.",
+    "compare_lose": "Your travel buddy stays in the lead this round.",
+    "compare_tie": "Dead even with your travel buddy.",
+    "friends_title": "Challenge Board",
+    "friend_row_tpl": "{score} pts · {emoji}",
+    "invite_text_tpl": "Play the same Italy history warmup I took and compare our pins: {url}",
+    "expired": "This challenge link could not be found."
+  },
+  "countdown": {
+    "setup_title": "Daily Trip Countdown",
+    "setup_sub": "Pick your departure date for one Italy history pin each morning until you fly.",
+    "date_label": "Departure date",
+    "date_invalid": "Pick a date after today.",
+    "date_too_far": "Pick a date within 180 days from today.",
+    "days_left_one": "{n} day until departure",
+    "days_left_other": "{n} days until departure",
+    "today_title": "Today's Countdown Pin",
+    "done_title": "Have a pleasant trip",
+    "done_sub": "Your departure day is here. Explore the atlas anytime on the road.",
+    "change_date": "Change Date"
+  },
+  "ics": {
+    "cal_name_tpl": "{brand} · {pack}",
+    "event_title_tpl": "{brand}: today's {pack} history question",
+    "event_desc_tpl": "One minute of pre-trip history: {url}",
+    "alarm_text": "Time for today's 1-minute pre-trip history question.",
+    "download_done": "Calendar file downloaded."
+  },
+  "poster": {
+    "title": "Trip History Readiness",
+    "subtitle_tpl": "{pack} · {date}",
+    "rank_label": "Readiness Rank",
+    "score_tpl": "{total} / {max}",
+    "footer_tpl": "{domain}/c/{code}",
+    "attribution": "Schematic borders: Cliopatria (Seshat) CC BY 4.0",
+    "save_btn": "Save PNG",
+    "share_btn": "Share Card",
+    "close_btn": "Close"
+  },
+  "paywall": {
+    "title": "Unlock all Italy routes",
+    "sub": "Pick a one-time pass for this trip or go Pro across all countries.",
+    "pass_name": "Italy Trip Pass",
+    "pass_price_tpl": "{price} one-time",
+    "pass_b1": "Unlocks all Italy themed routes permanently.",
+    "pass_b2": "Includes past Italy Daily and Countdown archives.",
+    "pass_b3": "One-time payment for Italy, no recurring billing.",
+    "pro_name": "{brand} Pro",
+    "pro_monthly_tpl": "{price} / month",
+    "pro_annual_tpl": "{price} / year",
+    "pro_b1": "All current and future country atlases and routes.",
+    "pro_b2": "Monthly streak shields and complete Daily archive.",
+    "pro_b3": "Clean reading space across every country pack.",
+    "upgrade_credit_tpl": "Pass buyers get {amount} off annual Pro within {days} days.",
+    "cta_pass": "Get Italy Pass",
+    "cta_pro_monthly": "Start Pro Monthly",
+    "cta_pro_annual": "Start Pro Annual",
+    "tax_note": "Applicable local taxes are calculated at checkout.",
+    "refund_note": "7-day refund, no questions asked.",
+    "restore_link": "Already purchased? Restore access",
+    "close": "Not Now"
+  },
+  "account": {
+    "title": "Your Account",
+    "entitlements_title": "Active Access",
+    "ent": {
+      "pass_italy": "Italy Trip Pass (Lifetime)",
+      "pro": "Pro Membership"
+    },
+    "restore_title": "Restore Purchase on This Device",
+    "restore_email_label": "Checkout email",
+    "restore_btn": "Send Restore Link",
+    "restore_sent": "If a purchase matches that email, a restore link is on its way.",
+    "refund_btn": "Request Refund",
+    "refund_confirm": "Confirm full refund? Access ends once processed.",
+    "refund_pending": "Refund submitted and processing.",
+    "refund_done": "Refund completed.",
+    "refund_ineligible": "Outside the 7-day refund window.",
+    "manage_sub_btn": "Manage Subscription",
+    "upgrade_offer_tpl": "Apply your {amount} credit toward annual Pro before {date}."
+  },
+  "err": {
+    "network": "Connection dropped. Check your internet and try again.",
+    "locked": "This route requires an Italy Trip Pass or Pro access.",
+    "token_expired": "This round timed out. Reload to start a fresh run.",
+    "token_invalid": "Session mismatch. Refresh the page and try again.",
+    "already_played": "You already submitted a pin for this question.",
+    "not_found": "That page or route could not be found.",
+    "rate_limited": "Too many requests. Pause a moment and retry.",
+    "bad_request": "Invalid input. Check your selection and retry.",
+    "server": "Something went wrong on our side. Try again shortly.",
+    "offline": "You appear offline. Reconnect to submit your pin.",
+    "payment_unavailable": "Checkout is temporarily unavailable. Try again shortly.",
+    "refund_failed": "Refund request failed. Email support for automated help."
+  },
+  "empty": {
+    "no_daily": "No Daily 5 is scheduled for this date yet.",
+    "no_countdown": "No countdown question is scheduled for today.",
+    "no_quests": "No themed routes are live for this country yet.",
+    "no_friends": "No travel buddies have finished this challenge yet."
+  },
+  "legal": {
+    "attr_cliopatria": "Schematic borders: Cliopatria (Seshat), CC BY 4.0, clipped and simplified.",
+    "attr_istat": "Modern boundaries: ISTAT 2026, CC BY 4.0, reprojected and simplified.",
+    "attr_wikidata": "Structured event data: Wikidata, CC0 1.0.",
+    "attr_wikipedia": "Reference revisions linked to English Wikipedia (CC BY-SA 4.0).",
+    "attr_upstream": "Frontend derived from Jiangshan Atlas under GNU GPL-3.0.",
+    "footer": {
+      "privacy": "Privacy",
+      "refund": "Refunds",
+      "attribution": "Attribution",
+      "source": "Source Code",
+      "support": "Support"
+    },
+    "borders_disclaimer": "Historical borders shown here are schematic approximations, not surveyed boundaries."
+  },
+  "a11y": {
+    "map_label": "Interactive historical map",
+    "pin_label": "Your placed map pin",
+    "close": "Close dialog",
+    "timeline_label": "Historical year timeline",
+    "year_slider": "Select historical year",
+    "sheet_toggle": "Toggle question drawer"
+  }
+}

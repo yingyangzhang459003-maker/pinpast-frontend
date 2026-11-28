@@ -1,0 +1,82 @@
+{
+ "daily": [
+  "fx-001",
+  "fx-002",
+  "fx-003",
+  "fx-004",
+  "fx-005"
+ ],
+ "countdown": [
+  "fx-006"
+ ],
+ "quests": [
+  {
+   "slug": "italy-warmup",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-005",
+    "fx-001",
+    "fx-003",
+    "fx-002",
+    "fx-004"
+   ],
+   "meta": {
+    "title": "Fixture warmup route",
+    "subtitle": "Test data",
+    "intro": "Fixture intro for automated tests.",
+    "cities": [
+     "rome",
+     "florence",
+     "venice",
+     "milan",
+     "naples"
+    ]
+   }
+  },
+  {
+   "slug": "italy-renaissance-wars",
+   "free": false,
+   "sku": "pass_italy",
+   "items": [
+    "fx-002",
+    "fx-007",
+    "fx-010",
+    "fx-008",
+    "fx-011"
+   ],
+   "meta": {
+    "title": "Fixture paid route A",
+    "subtitle": "Test data",
+    "intro": "Fixture intro for automated tests.",
+    "cities": [
+     "milan",
+     "turin",
+     "pisa"
+    ]
+   }
+  },
+  {
+   "slug": "italy-risorgimento",
+   "free": false,
+   "sku": "pass_italy",
+   "items": [
+    "fx-007",
+    "fx-006",
+    "fx-005",
+    "fx-004",
+    "fx-002"
+   ],
+   "meta": {
+    "title": "Fixture paid route B",
+    "subtitle": "Test data",
+    "intro": "Fixture intro for automated tests.",
+    "cities": [
+     "turin",
+     "genoa",
+     "rome"
+    ]
+   }
+  }
+ ]
+}

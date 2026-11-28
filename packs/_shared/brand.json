@@ -1,0 +1,16 @@
+{
+  "schema": "brand/1",
+  "name": "Pinpast",
+  "domain": "pinpast.app",
+  "base_url_dev": "http://127.0.0.1:8787",
+  "base_url_prod": "https://pinpast.app",
+  "support_email": "support@pinpast.app",
+  "tagline_key": "brand.tagline",
+  "source_code_url": "https://github.com/OWNER/pinpast-frontend",
+  "upstream": {
+    "name": "江山时序 Jiangshan Atlas",
+    "url": "https://github.com/DeanChensj/jiangshan-map",
+    "commit": "b51504d9d5cf8f955b0711f00fd4bb677e13fe55",
+    "license": "GPL-3.0"
+  }
+}

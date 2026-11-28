@@ -1,0 +1,183 @@
+{
+  "schema": "pack/1",
+  "id": "italy",
+  "status": "live",
+  "name_key": "pack.italy.name",
+  "route": "/italy",
+  "bounds": {
+    "west": 6.5,
+    "east": 18.6,
+    "south": 36.5,
+    "north": 47.1
+  },
+  "clip_bounds": {
+    "west": 5.0,
+    "east": 20.0,
+    "south": 35.5,
+    "north": 48.0
+  },
+  "view": {
+    "width": 1000,
+    "height": 700,
+    "min_zoom": 1,
+    "max_zoom": 8,
+    "mobile_initial_zoom": 1.15
+  },
+  "years": {
+    "min": 1300,
+    "max": 1871,
+    "atlas_default": 1478
+  },
+  "score": {
+    "S_km": 150,
+    "max_pts": 1000
+  },
+  "emoji": [
+    {
+      "lt_km": 15,
+      "char": "🟩"
+    },
+    {
+      "lt_km": 50,
+      "char": "🟨"
+    },
+    {
+      "lt_km": 150,
+      "char": "🟧"
+    },
+    {
+      "lt_km": null,
+      "char": "🟥"
+    }
+  ],
+  "timer": {
+    "soft_sec": 45,
+    "hint_sec": 30
+  },
+  "polities": {
+    "manifest": "/data/italy/polities/manifest.json",
+    "attribution_key": "legal.attr_cliopatria"
+  },
+  "modern": {
+    "regions": "/data/italy/modern/regions.topo.json",
+    "attribution_key": "legal.attr_istat"
+  },
+  "cities": [
+    {
+      "id": "rome",
+      "name_key": "city.rome",
+      "lat": 41.8933,
+      "lng": 12.4829
+    },
+    {
+      "id": "florence",
+      "name_key": "city.florence",
+      "lat": 43.7696,
+      "lng": 11.2558
+    },
+    {
+      "id": "venice",
+      "name_key": "city.venice",
+      "lat": 45.438,
+      "lng": 12.3358
+    },
+    {
+      "id": "milan",
+      "name_key": "city.milan",
+      "lat": 45.4643,
+      "lng": 9.1895
+    },
+    {
+      "id": "naples",
+      "name_key": "city.naples",
+      "lat": 40.8518,
+      "lng": 14.2681
+    },
+    {
+      "id": "turin",
+      "name_key": "city.turin",
+      "lat": 45.0703,
+      "lng": 7.6869
+    },
+    {
+      "id": "genoa",
+      "name_key": "city.genoa",
+      "lat": 44.4056,
+      "lng": 8.9463
+    },
+    {
+      "id": "palermo",
+      "name_key": "city.palermo",
+      "lat": 38.1157,
+      "lng": 13.3615
+    },
+    {
+      "id": "bologna",
+      "name_key": "city.bologna",
+      "lat": 44.4949,
+      "lng": 11.3426
+    },
+    {
+      "id": "pisa",
+      "name_key": "city.pisa",
+      "lat": 43.7228,
+      "lng": 10.4017
+    },
+    {
+      "id": "siena",
+      "name_key": "city.siena",
+      "lat": 43.3188,
+      "lng": 11.3308
+    },
+    {
+      "id": "verona",
+      "name_key": "city.verona",
+      "lat": 45.4384,
+      "lng": 10.9916
+    }
+  ],
+  "quests": [
+    {
+      "slug": "italy-warmup",
+      "free": true,
+      "sku": null,
+      "rounds": 5
+    },
+    {
+      "slug": "italy-renaissance-wars",
+      "free": false,
+      "sku": "pass_italy",
+      "rounds": 5
+    },
+    {
+      "slug": "italy-risorgimento",
+      "free": false,
+      "sku": "pass_italy",
+      "rounds": 5
+    }
+  ],
+  "skus": {
+    "pass_italy": {
+      "price_cents": 499,
+      "currency": "USD",
+      "kind": "one_time"
+    },
+    "pro_monthly": {
+      "price_cents": 399,
+      "currency": "USD",
+      "kind": "subscription"
+    },
+    "pro_annual": {
+      "price_cents": 2999,
+      "currency": "USD",
+      "kind": "subscription"
+    },
+    "upgrade_credit": {
+      "amount_cents": 499,
+      "window_days": 30,
+      "applies_to": "pro_annual"
+    }
+  },
+  "copy": "/packs/italy/ui-copy.json",
+  "content_version": "2026-11-28.1"
+}
