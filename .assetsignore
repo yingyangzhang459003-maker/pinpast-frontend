@@ -6,3 +6,6 @@ playwright.config.ts
 package.json
 package-lock.json
 *.md
+test-results
+playwright-report
+.playwright-artifacts-*

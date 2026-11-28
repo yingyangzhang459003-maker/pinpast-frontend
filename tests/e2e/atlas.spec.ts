@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { c, resetBackend, waitReady, isMobile, playRun } from './helpers';
+import { c, resetBackend, waitReady, isMobile, playRun, findAtlasWindowWithEvents } from './helpers';
 
 test.beforeEach(async ({ request }) => resetBackend(request));
 
@@ -24,15 +24,23 @@ test('D7: /italy?y=1478 shows the five H2 polities; clicking one names it; scree
 test('atlas event card → "Open the map at {year}" keeps the year and drops a pin', async ({ page }, info) => {
   await page.goto('/italy?y=1478');
   await waitReady(page);
-  const pin = page.locator('#layer-events [data-event-id="fx-001"]');
+  const { picked } = await findAtlasWindowWithEvents(page, 1);
+  if (picked.year !== 1478) {
+    await page.goto(`/italy?y=${picked.year}`);
+    await waitReady(page);
+  }
+  const pin = page.locator(`#layer-events [data-event-id="${picked.item_id}"]`);
   await expect(pin).toBeAttached();
-  // At 390px the 44px hit areas of Florence, Siena and Pisa overlap; a phone user zooms in first.
-  if (isMobile(info)) await page.evaluate(() => (window as any).ppApp.centerOn(43.7696, 11.2558, 4));
+  // At 390px or dense neighborhoods, overlapping 44px hit areas require zooming in first.
+  if (isMobile(info)) {
+    await page.evaluate(([la, ln]) => (window as any).ppApp.centerOn(la, ln, 6), [picked.lat, picked.lng]);
+  }
   await pin.click();
   const card = page.locator('#atlas-card .learn-card');
   await expect(card).toBeVisible();
   await card.locator('.card-map').click();
-  await expect(page).toHaveURL(/\/italy\?y=1478&lat=43\.7696&lng=11\.2558&z=4$/);
+  const esc = (n: number) => String(n).replace('.', '\\.');
+  await expect(page).toHaveURL(new RegExp(`/italy\\?y=${picked.year}&lat=${esc(picked.lat)}&lng=${esc(picked.lng)}&z=4$`));
   await expect(page.locator('#layer-quiz .answer-pin')).toHaveCount(1);
 });
 

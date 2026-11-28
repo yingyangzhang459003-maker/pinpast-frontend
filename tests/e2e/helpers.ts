@@ -102,3 +102,58 @@ export function parseIcs(text: string) {
   const unfolded = text.replace(/\r\n[ \t]/g, '');
   return unfolded.split('\r\n').filter(Boolean);
 }
+
+export interface AtlasEventItem {
+  item_id: string;
+  year: number;
+  lat: number;
+  lng: number;
+  title: string;
+  card: { year: number; map_link: string };
+}
+
+export async function findAtlasWindowWithEvents(
+  page: Page,
+  minCount = 1
+): Promise<{ from: number; to: number; events: AtlasEventItem[]; picked: AtlasEventItem }> {
+  const windows: Array<[number, number]> = [
+    [1470, 1490],
+    [1490, 1540],
+    [1540, 1590],
+    [1780, 1830],
+    [1830, 1871],
+    [1300, 1350],
+    [1350, 1400],
+    [1400, 1450],
+  ];
+  for (const [from, to] of windows) {
+    const events = await page.evaluate(async ([f, t]) => {
+      const r = await fetch(`/api/atlas/events?pack=italy&from=${f}&to=${t}`);
+      if (!r.ok) return [];
+      const body = await r.json();
+      return body.events || [];
+    }, [from, to]);
+    if (events.length >= minCount) {
+      let picked = events[0] as AtlasEventItem;
+      let bestDist2 = -1;
+      for (const ev of events as AtlasEventItem[]) {
+        const nearby = (events as AtlasEventItem[]).filter(
+          (other) => other.item_id !== ev.item_id && Math.abs(other.year - ev.year) <= 10
+        );
+        if (nearby.length === 0) {
+          picked = ev;
+          break;
+        }
+        const minD2 = Math.min(
+          ...nearby.map((other) => (ev.lat - other.lat) ** 2 + (ev.lng - other.lng) ** 2)
+        );
+        if (minD2 > bestDist2) {
+          bestDist2 = minD2;
+          picked = ev;
+        }
+      }
+      return { from, to, events: events as AtlasEventItem[], picked };
+    }
+  }
+  throw new Error(`No atlas window with >= ${minCount} live events found`);
+}
