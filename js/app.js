@@ -931,7 +931,7 @@
         h('h1', {}, t('account.title')),
         h('h2', {}, t('account.entitlements_title')), ents,
         purchases, offer, portal,
-        ret && q.get('paid') === '1' && ret.startsWith('/') ? h('a', { href: ret, 'data-route': '', class: 'btn primary', id: 'paid-return' }, t('nav.back')) : null,
+        ret && q.get('paid') === '1' && ret.startsWith('/') && !ret.startsWith('//') && !ret.includes('\\') ? h('a', { href: ret, 'data-route': '', class: 'btn primary', id: 'paid-return' }, t('nav.back')) : null,
         form));
       if (location.hash === '#restore') email.focus();
     }
