@@ -223,6 +223,8 @@
         h('p', { class: 'tour-badge' }, s === null ? t('tour.stop_badge_short_tpl', { i: idx + 1, n: TOUR_ITEMS.length, year: item.year }) : badge),
         s === null ? null : h('p', { class: 'tour-stage-text' }, t(`tour.stop.${s}.stage`)));
       panel.prepend(stage);
+      // V2A-1 pre-guess motion is whole-polity only (one breath on the polity the stage card names).
+      if (s !== null && typeof this._fxStageFocus === 'function') this._fxStageFocus(s, item.year);
       if (idx === 0) {
         const coach = h('p', { class: 'tour-coach', id: 'tour-coach' }, t('tour.coach'));
         const hint = this._id('q-hint');
@@ -242,6 +244,59 @@
     }
 
     // ---------- Finale (called from atlas_quiz.js _renderResult) ----------
+    // V2A-2 B1: 16:9 film card. Poster image only until the user clicks play (preload="none", no video bytes
+    // before that). Skip hides the film; Replay after the end. Reduced motion or a load error keeps the poster
+    // plus the caption text.
+    _tourFilm() {
+      const h = this.h;
+      const base = '/media/italy-1861-climax';
+      const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const cap = h('p', { class: 'film-caption small', id: 'film-caption' }, t('tour.finale.clip_caption'));
+      const card = h('figure', { class: 'tour-film', id: 'tour-film', 'data-state': reduce ? 'static' : 'poster' });
+      const img = h('img', { class: 'film-poster', id: 'film-poster', src: `${base}-poster.webp`, alt: t('tour.finale.clip_title'), width: 1280, height: 720, loading: 'lazy', decoding: 'async' });
+      card.append(h('figcaption', { class: 'film-title' }, t('tour.finale.clip_title')), img, cap);
+      if (reduce) return card;
+      const video = h('video', { class: 'film-video', id: 'film-video', preload: 'none', muted: '', playsinline: '', poster: `${base}-poster.webp`, hidden: true, 'aria-label': t('tour.finale.clip_title') },
+        h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
+        h('source', { src: `${base}.webm`, type: 'video/webm' }));
+      video.muted = true;
+      const play = h('button', { type: 'button', class: 'btn primary film-play', id: 'film-play' }, t('tour.finale.clip_play'));
+      const skip = h('button', { type: 'button', class: 'btn chip film-skip', id: 'film-skip', hidden: true }, t('tour.finale.clip_skip'));
+      const replay = h('button', { type: 'button', class: 'btn secondary film-replay', id: 'film-replay', hidden: true }, t('tour.finale.clip_replay'));
+      const setState = (s) => {
+        card.dataset.state = s;
+        const playing = s === 'playing';
+        video.hidden = !(playing || s === 'ended');
+        img.hidden = !video.hidden;
+        play.hidden = s !== 'poster';
+        skip.hidden = !playing;
+        replay.hidden = !(s === 'ended' || s === 'skipped');
+      };
+      const fail = () => {
+        try { video.pause(); } catch (_) {}
+        setState('static');
+        play.hidden = true;
+        replay.hidden = true;
+      };
+      const start = () => {
+        setState('playing');
+        try { video.currentTime = 0; } catch (_) {}
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(fail);
+      };
+      video.addEventListener('ended', () => setState('ended'));
+      video.addEventListener('error', fail, true);
+      const last = video.lastElementChild;
+      if (last) last.addEventListener('error', fail);
+      play.addEventListener('click', start);
+      replay.addEventListener('click', start);
+      skip.addEventListener('click', () => { video.pause(); setState('skipped'); });
+      card.insertBefore(video, cap);
+      card.insertBefore(h('div', { class: 'film-actions' }, play, skip, replay), cap);
+      setState('poster');
+      return card;
+    }
+
     _renderTourFinale(res) {
       if (!this._isTourRun()) return;
       const h = this.h;
@@ -258,8 +313,10 @@
       const finale = h('section', { class: 'tour-finale', id: 'tour-finale' },
         h('p', { class: 'tour-badge' }, t('tour.finale.badge')),
         h('p', { class: 'tour-stage-text' }, t('tour.finale.body')),
+        this._tourFilm(),
         h('p', { class: 'small' }, t('tour.finale.poster_sub')),
         timeline,
+        typeof this._fxTimelapseButton === 'function' ? this._fxTimelapseButton('btn-finale-timelapse') : null,
         h('h2', {}, t('tour.finale.next_title')),
         h('div', { class: 'tour-next' }, buddy,
           h('a', { href: '/italy/daily', 'data-route': '', class: 'btn secondary', id: 'tour-next-countdown' }, t('tour.next.countdown')),

@@ -19,6 +19,7 @@ const NOW = Date.parse(arg('now', '2026-12-01T08:00:00Z')); // fixed dev clock, 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ics': 'text/calendar',
+  '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
 const { createMock } = require(path.join(ROOT, 'tests/mock/mock_core.js'));

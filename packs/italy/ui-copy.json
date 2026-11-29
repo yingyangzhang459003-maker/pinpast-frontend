@@ -98,7 +98,8 @@
     "progress_tpl": "{i} / {n}",
     "loading_map": "Loading period borders...",
     "hint_show": "Show city names (Hint)",
-    "hint_hide": "Hide city names"
+    "hint_hide": "Hide city names",
+    "bullseye_stamp": "Exact mark"
   },
   "card": {
     "what_label": "What happened",
@@ -190,7 +191,13 @@
     "attribution": "Schematic borders: Cliopatria (Seshat) CC BY 4.0",
     "save_btn": "Save PNG",
     "share_btn": "Share Card",
-    "close_btn": "Close"
+    "close_btn": "Close",
+    "export_video_btn": "Export 15s Video",
+    "export_video_busy": "Recording 15s recap ({pct}%)...",
+    "export_video_done": "15s recap video ready.",
+    "export_video_bg_abort": "Recording stopped when tab moved to background. Retry or save PNG.",
+    "export_video_fallback": "Video export is unavailable in this browser. Saved PNG card instead.",
+    "save_video_btn": "Save Video"
   },
   "paywall": {
     "title": "Unlock all Italy routes",
@@ -267,7 +274,8 @@
       "source": "Source Code",
       "support": "Support"
     },
-    "borders_disclaimer": "Historical borders shown here are schematic approximations, not surveyed boundaries."
+    "borders_disclaimer": "Historical borders shown here are schematic approximations, not surveyed boundaries.",
+    "attr_natural_earth": "Shaded relief raster: Natural Earth, Public Domain."
   },
   "a11y": {
     "map_label": "Interactive historical map",
@@ -302,7 +310,18 @@
         "btn": "1861 · One kingdom",
         "line": "The Kingdom of Italy was proclaimed on 17 March 1861. Venetia joined in 1866 and Rome in 1870."
       }
-    }
+    },
+    "sfx_mute": "Mute sound effects",
+    "sfx_unmute": "Enable sound effects",
+    "timelapse_btn": "15s Timelapse (1300 to 1871)",
+    "timelapse_playing": "Playing border timelapse",
+    "timelapse_loading": "Loading timelapse borders ({n} / {total})...",
+    "timelapse_pause": "Pause",
+    "timelapse_resume": "Resume",
+    "timelapse_close": "Exit timelapse",
+    "timelapse_next_era": "Next era",
+    "timelapse_replay": "Replay",
+    "timelapse_scrub_label": "Timelapse year"
   },
   "tour": {
     "title": "The 5-minute Italy tour",
@@ -356,7 +375,12 @@
       "poster_title": "Your 5-minute Italy timeline (1478 → 1861)",
       "poster_sub": "Now you know why Italy was split for centuries.",
       "poster_cta": "View Your Timeline Card",
-      "next_title": "Where to next?"
+      "next_title": "Where to next?",
+      "clip_title": "1861 Unification Climax",
+      "clip_play": "Play 1861 climax film",
+      "clip_skip": "Skip film",
+      "clip_replay": "Replay film",
+      "clip_caption": "From regional states to one kingdom (1859 to 1871). Borders: Cliopatria (Seshat), CC BY 4.0."
     },
     "next": {
       "buddy": "Challenge a travel buddy",

@@ -10,17 +10,12 @@
   'use strict';
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const PALETTE = ['#d9c7a1', '#c9d4b5', '#e3c3b0', '#b9c9cf', '#d8c0d2', '#cfd9a6', '#e6d3a3', '#bfcbb9', '#dcb9a7', '#c5c0dc', '#e0cfb8', '#b8d0c4'];
   const SCRUB_DEBOUNCE_MS = 120;
   const t = (k, v) => root.PP_COPY.t(k, v);
 
-  function hashColor(key) {
-    let h = 2166136261;
-    for (let i = 0; i < key.length; i++) {
-      h ^= key.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return PALETTE[(h >>> 0) % PALETTE.length];
+  // V2A-1: fixed mineral pigments by QID (js/palette.js) replace the hashed pastel palette.
+  function hashColor(key, foreign) {
+    return root.PP_PALETTE.fillFor({ q: key }, foreign);
   }
 
   // DOM builder. Strings become text nodes (never parsed as HTML).
@@ -231,7 +226,7 @@
         extLink(this.brand.source_code_url, t('legal.footer.source'), 'footer-ext'),
         h('a', { href: `mailto:${this.brand.support_email}` }, t('legal.footer.support')));
       const attr = h('ul', { class: 'attr-lines' },
-        ['legal.attr_cliopatria', 'legal.attr_istat', 'legal.attr_wikidata', 'legal.attr_wikipedia', 'legal.attr_upstream']
+        ['legal.attr_cliopatria', 'legal.attr_istat', 'legal.attr_natural_earth', 'legal.attr_wikidata', 'legal.attr_wikipedia', 'legal.attr_upstream']
           .map((k) => h('li', { 'data-attr': k }, t(k))));
       f.append(links, attr, h('p', { class: 'disclaimer' }, t('legal.borders_disclaimer')));
     }
@@ -293,7 +288,11 @@
       this._bindMapInput();
       window.addEventListener('resize', () => this._rescalePins());
       this._initScrubber();
-      root.PP_PACK.regions().then((fc) => this._renderModern(fc)).catch((e) => console.warn('map: regions unavailable', e && e.code));
+      if (typeof this._fxInit === 'function') this._fxInit();
+      root.PP_PACK.regions().then((fc) => {
+        this._renderModern(fc);
+        if (typeof this._fxWaterlines === 'function') this._fxWaterlines(fc);
+      }).catch((e) => console.warn('map: regions unavailable', e && e.code));
       this.setYear(this.pack.years.atlas_default, { immediate: true });
     }
 
@@ -320,6 +319,7 @@
       this.grpWorld.classList.toggle('is-flying', Boolean(animate) && !reduce);
       this.grpWorld.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(4)})`);
       this.svg.dataset.zoom = k.toFixed(2);
+      this.svg.classList.toggle('is-deep', k >= 3); // V2A-1: softer fills and hatch when zoomed in
       this._rescalePins();
       if (typeof this._onCameraChange === 'function') this._onCameraChange();
     }
@@ -334,6 +334,9 @@
       const s = this._pxPerWorld();
       this.svg.querySelectorAll('[data-r]').forEach((el) => el.setAttribute('r', (Number(el.dataset.r) / s).toFixed(3)));
       this.svg.querySelectorAll('[data-fs]').forEach((el) => el.setAttribute('font-size', (Number(el.dataset.fs) / s).toFixed(3)));
+      // V2A-1: screen-sized groups (wax seal): data-sx / data-sy anchor in world units, data-k animation scale.
+      this.svg.querySelectorAll('[data-sx]').forEach((el) => el.setAttribute('transform',
+        `translate(${el.dataset.sx} ${el.dataset.sy}) scale(${(Number(el.dataset.k || 1) / s).toFixed(5)})`));
     }
 
     // lat/lng → client pixels (used by E2E and keyboard helpers).
@@ -371,10 +374,12 @@
     }
 
     // Fit a world-space box (with 20% padding) — used by the reveal framing.
-    frameBox(x0, y0, x1, y1, animate) {
+    // V2A-1: minSpan (world units) is a floor on the framed box, so a near-exact hit never zooms to 1–2 polygons.
+    frameBox(x0, y0, x1, y1, animate, minSpan) {
       const v = this.pack.view;
-      const w = Math.max(30, (x1 - x0) * 1.4);
-      const hgt = Math.max(30, (y1 - y0) * 1.4);
+      const floor = Math.max(30, Number(minSpan) || 0);
+      const w = Math.max(floor, (x1 - x0) * 1.4);
+      const hgt = Math.max(floor, (y1 - y0) * 1.4);
       const k = Math.min(v.width / w, v.height / hgt, 4);
       const cx = (x0 + x1) / 2;
       const cy = (y0 + y1) / 2;
@@ -524,7 +529,7 @@
         this._svgNode('path', {
           d,
           class: sub ? 'polity is-sub' : 'polity',
-          fill: sub ? 'url(#hatch)' : hashColor(p.q || p.n),
+          fill: sub ? 'url(#hatch)' : root.PP_PALETTE.fillFor(p, false),
           'data-n': p.n,
           'data-q': p.q || '',
           'fill-rule': 'evenodd',
@@ -560,6 +565,7 @@
       }
       const name = String(p.n).replace(/^\((.*)\)$/, '$1');
       bubble.append(
+        typeof this._fxBubbleSeal === 'function' ? this._fxBubbleSeal() : null,
         h('strong', { class: 'bubble-name', translate: 'no' }, name),
         h('span', { class: 'bubble-years' }, `${p.f}–${p.t}`),
         p.w ? extLink(`https://en.wikipedia.org/wiki/${encodeURIComponent(String(p.w).replace(/ /g, '_'))}`, 'Wikipedia', 'bubble-link') : null,

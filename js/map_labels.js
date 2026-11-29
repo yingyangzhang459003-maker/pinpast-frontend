@@ -11,8 +11,11 @@
   // Era jump years; each must have ui-copy keys map.era.<year>.btn / .line (sourced in v1.1-copy-fact-verified.md).
   const ERAS = [1300, 1478, 1559, 1797, 1861];
   const MASK_STEP = 0.1; // degrees, Italy land mask resolution
-  const LABEL_FS = 13;
+  // V2A-1: three label tiers (major Italian powers by area, other Italian states, foreign periphery).
+  const LABEL_FS_MAJOR = 15;
+  const LABEL_FS = 12.5;
   const LABEL_FS_FOREIGN = 11;
+  const MAJOR_TIER_N = 4;
   const CITY_FS = 12;
 
   // ---------- pure helpers (unit-tested in tests/unit/map_labels.test.mjs) ----------
@@ -95,6 +98,12 @@
       }
     }
     return keep;
+  }
+
+  // Tier per label: 'major' for the MAJOR_TIER_N largest Italian polities, 'mid' for other Italian ones, 'foreign'.
+  function labelTiers(list, n) {
+    const top = list.filter((x) => !x.foreign).sort((a, b) => b.weight - a.weight).slice(0, n || MAJOR_TIER_N).map((x) => x.id);
+    return list.map((x) => (x.foreign ? 'foreign' : top.includes(x.id) ? 'major' : 'mid'));
   }
 
   function displayName(n) {
@@ -182,10 +191,14 @@
       const g = this.grpCities;
       if (!g) return;
       g.textContent = '';
+      const major = (root.PP_FX && root.PP_FX.MAJOR_CITIES) || [];
       for (const c of this.pack.cities || []) {
         const p = this.geoToWorld(c.lat, c.lng);
-        const cg = this._svgNode('g', { class: 'city', 'data-city': c.id }, g);
-        this._svgNode('circle', { class: 'city-dot', cx: p.x, cy: p.y, 'data-r': 3.5, r: 3.5 }, cg);
+        const big = major.includes(c.id);
+        const cg = this._svgNode('g', { class: big ? 'city is-major' : 'city', 'data-city': c.id }, g);
+        // V2A-1: the five main cities get a double-ring mark; the rest stay inked dots.
+        if (big) this._svgNode('circle', { class: 'city-ring', cx: p.x, cy: p.y, 'data-r': 6.5, r: 6.5 }, cg);
+        this._svgNode('circle', { class: 'city-dot', cx: p.x, cy: p.y, 'data-r': big ? 3 : 3.5, r: 3.5 }, cg);
         const tx = this._svgNode('text', { class: 'city-name', x: p.x, y: p.y, dx: '0.55em', dy: '0.35em', 'data-fs': CITY_FS, 'font-size': CITY_FS }, cg);
         tx.textContent = t(c.name_key);
       }
@@ -200,6 +213,7 @@
       const inItaly = this._italyMask || (() => false);
       const paths = new Map();
       this.grpPolities.querySelectorAll('path.polity').forEach((el) => paths.set(el.dataset.n, el));
+      const pending = [];
       for (const f of this._features) {
         const p = f.properties;
         if (Number(p.sub) === 1) continue;
@@ -207,15 +221,24 @@
         if (!a || !a.at) continue;
         const foreign = Boolean(this._italyMask) && !a.italian;
         const el = paths.get(p.n);
-        if (el) el.classList.toggle('is-foreign', foreign);
+        if (el) {
+          el.classList.toggle('is-foreign', foreign);
+          if (root.PP_PALETTE) el.setAttribute('fill', root.PP_PALETTE.fillFor(p, foreign));
+        }
+        pending.push({ id: pending.length, p, a, foreign, weight: a.weight });
+      }
+      const tiers = labelTiers(pending);
+      for (const it of pending) {
+        const { p, a, foreign } = it;
+        const tier = tiers[it.id];
         const w = this.geoToWorld(a.at.lat, a.at.lng);
-        const fs = foreign ? LABEL_FS_FOREIGN : LABEL_FS;
+        const fs = tier === 'major' ? LABEL_FS_MAJOR : tier === 'foreign' ? LABEL_FS_FOREIGN : LABEL_FS;
         const tx = this._svgNode('text', {
-          class: `polity-label${foreign ? ' is-foreign' : ''}`, x: w.x, y: w.y, 'text-anchor': 'middle', dy: '0.35em',
+          class: `polity-label tier-${tier}${foreign ? ' is-foreign' : ''}`, x: w.x, y: w.y, 'text-anchor': 'middle', dy: '0.35em',
           'data-fs': fs, 'font-size': fs, 'data-n': p.n,
         }, g);
         tx.textContent = displayName(p.n);
-        this._labelItems.push({ el: tx, wx: w.x, wy: w.y, fs, chars: tx.textContent.length, prio: (foreign ? 0 : 1e6) + a.weight * 1000 + a.depth });
+        this._labelItems.push({ el: tx, wx: w.x, wy: w.y, fs, chars: tx.textContent.length, prio: (foreign ? 0 : tier === 'major' ? 2e6 : 1e6) + a.weight * 1000 + a.depth });
       }
       this._rescalePins();
       this._layoutLabels();
@@ -252,7 +275,7 @@
           nCities++;
         }
       }
-      for (const id of ['year-badge', 'map-tools', 'era-bar']) {
+      for (const id of ['year-badge', 'map-tools', 'era-bar', 'tl-entry']) {
         const el = this._id(id);
         if (!el || el.hidden || !el.offsetParent) continue;
         const r = el.getBoundingClientRect();
@@ -300,7 +323,18 @@
       const lbl = this._id('year-label');
       if (lbl) lbl.textContent = t('play.year_tpl', { year: this.year });
       const badge = this._id('year-badge');
-      if (badge) badge.textContent = t('map.shown_tpl', { year: this.year });
+      if (badge) {
+        const txt = t('map.shown_tpl', { year: this.year });
+        const changed = badge.textContent !== '' && badge.textContent !== txt;
+        let inner = badge.querySelector('.year-badge-in');
+        if (!inner) {
+          inner = this.h('span', { class: 'year-badge-in' });
+          badge.textContent = '';
+          badge.appendChild(inner);
+        }
+        inner.textContent = txt;
+        if (typeof this._fxFlip === 'function') this._fxFlip(badge, changed);
+      }
       const bar = this._id('era-bar');
       if (bar) bar.querySelectorAll('.era-btn').forEach((b) => b.classList.toggle('is-on', Number(b.dataset.year) === this.year));
       const line = this._id('era-line');
@@ -318,7 +352,10 @@
         type: 'button', class: 'era-btn', 'data-year': y,
         onclick: () => this.setYear(y, { immediate: true }),
       }, t(`map.era.${y}.btn`))));
-      bar.append(row, this.h('p', { class: 'era-line', id: 'era-line', 'aria-live': 'polite' }));
+      // V2A-1: the timelapse entry sits in the era bar's footer, next to the era line (never over the bar).
+      const line = this.h('p', { class: 'era-line', id: 'era-line', 'aria-live': 'polite' });
+      const tl = typeof this._fxTimelapseButton === 'function' ? this._fxTimelapseButton('era-tl-btn') : null;
+      bar.append(row, tl ? this.h('div', { class: 'era-foot' }, line, tl) : line);
     }
 
     // Top-right tools: hatch legend everywhere on the map; hint toggle only in scored, non-tour runs.
@@ -331,6 +368,11 @@
       if (showLegend) {
         box.append(h('p', { class: 'legend-hatch', id: 'legend-hatch' }, h('span', { class: 'legend-swatch', 'aria-hidden': 'true' }), t('map.legend_hatch')));
       }
+      if (typeof this._fxSoundButton === 'function' && this.mode !== 'page') {
+        const sb = this._fxSoundButton();
+        if (sb) box.append(sb);
+      }
+      this._syncTimelapseEntry();
       const scored = this.mode === 'play' && this.challenge && !(this._isTourRun && this._isTourRun());
       if (scored) {
         const btn = h('button', { type: 'button', class: 'btn chip hint-btn', id: 'btn-hint', 'aria-pressed': String(Boolean(this._hintOn)) },
@@ -338,6 +380,24 @@
         btn.addEventListener('click', () => this.toggleHint());
         box.append(btn);
       }
+    }
+
+    // V2A-1: "15s Timelapse" entry for the atlas map (top-left, where the hidden year pill sits);
+    // the home map carries it in the era row (_renderEraBar).
+    _syncTimelapseEntry() {
+      const vf = this._id('viewport-frame');
+      if (!vf || typeof this._fxTimelapseButton !== 'function') return;
+      let box = this._id('tl-entry');
+      const show = this.mode === 'atlas';
+      if (!show) {
+        if (box) box.hidden = true;
+        return;
+      }
+      if (!box) {
+        box = this.h('div', { class: 'tl-entry', id: 'tl-entry' }, this._fxTimelapseButton());
+        vf.appendChild(box);
+      }
+      box.hidden = false;
     }
 
     toggleHint(on) {
@@ -352,7 +412,7 @@
     }
   }
 
-  const PP_MAP_LABELS = { ERAS, bboxOf, analysePolity, placeLabels, displayName, MapLabelsMixin };
+  const PP_MAP_LABELS = { ERAS, bboxOf, analysePolity, placeLabels, labelTiers, displayName, MapLabelsMixin };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_MAP_LABELS;
   if (typeof window === 'undefined') return;
   root.PP_MAP_LABELS = PP_MAP_LABELS;

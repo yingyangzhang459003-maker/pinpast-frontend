@@ -1,4 +1,6 @@
 // Size budget: each JS ≤ 120 KB, each CSS ≤ 60 KB, first screen (index.html + its CSS + JS, uncompressed) ≤ 400 KB.
+// V2A-1: lazy assets (injected on demand) must exist, stay within the same per-file limits, and must NOT be
+// referenced by index.html, so they never count toward the first screen.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, listFiles, read, report } from './lib/walk.mjs';
@@ -20,5 +22,30 @@ const refs = [...html.matchAll(/(?:src|href)="\/((?:js|css)\/[^"]+)"/g)].map((m)
 const first = size('index.html') + refs.reduce((s, r) => s + size(r), 0);
 rows.push(`first screen: index.html + ${refs.length} assets = ${first} B (limit ${LIMITS.first} B)`);
 if (first > LIMITS.first) failures.push(`first screen ${first} B > ${LIMITS.first} B`);
+// V2A-2: js/recap_video.js (Export 15s Video) and js/render_hook.js (?render=1) are lazy too.
+const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'data/italy/relief.webp'];
+const LAZY_LIMIT = { js: LIMITS.js, webp: 256 * KB };
+for (const rel of LAZY) {
+  const ext = rel.split('.').pop();
+  if (html.includes(`/${rel}`)) failures.push(`lazy asset ${rel} is referenced by index.html`);
+  if (!fs.existsSync(path.join(ROOT, rel))) {
+    // data/ is not in the repo (generated on the machine); only the JS lazy assets are mandatory.
+    if (ext === 'js') failures.push(`lazy asset ${rel} missing`);
+    else rows.push(`lazy ${rel} not present in this checkout (skipped)`);
+    continue;
+  }
+  const s = size(rel);
+  rows.push(`lazy ${rel} ${s} B (limit ${LAZY_LIMIT[ext]} B, not in index.html)`);
+  if (s > LAZY_LIMIT[ext]) failures.push(`lazy ${rel} ${s} B > ${LAZY_LIMIT[ext]} B`);
+}
+// V2A-2 B1 film files: optional in a checkout, but when present each video ≤ 1 MiB (target 600 KB) and none in index.html.
+for (const rel of ['media/italy-1861-climax.mp4', 'media/italy-1861-climax.webm', 'media/italy-1861-climax-poster.webp']) {
+  if (html.includes(`/${rel}`)) failures.push(`media ${rel} is referenced by index.html`);
+  if (!fs.existsSync(path.join(ROOT, rel))) { rows.push(`media ${rel} not present (skipped)`); continue; }
+  const s = size(rel);
+  const lim = rel.endsWith('.webp') ? 256 * KB : 1024 * KB;
+  rows.push(`media ${rel} ${s} B (limit ${lim} B, target ${rel.endsWith('.webp') ? '-' : 600 * KB} B)`);
+  if (s > lim) failures.push(`media ${rel} ${s} B > ${lim} B`);
+}
 for (const r of rows) console.log(`  ${r}`);
 report('check_sizes', failures);

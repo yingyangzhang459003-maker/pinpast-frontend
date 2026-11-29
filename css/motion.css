@@ -1,0 +1,170 @@
+/*
+ * V2A-1 copperplate look and map motion: parchment sea with fibre tile and corner vignette, relief raster,
+ * translucent multiply fills, coastline waterlines, label tiers, reveal choreography, wax seal, timelapse UI,
+ * sticky reveal layout. The fibre tile below was generated once by scripts/dev/gen_paper.mjs (no live filters).
+ * New file (not upstream code). GPL-3.0, see LICENSE.
+ */
+#viewport-frame {
+  background-color: #d3dcd8;
+  background-image: url("data:image/webp;base64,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"), radial-gradient(120% 95% at 50% 45%, #dfe6e1 0%, #d2dbd7 60%, #c3ccc6 100%);
+  background-size: 256px 256px, 100% 100%;
+  background-blend-mode: multiply, normal;
+}
+#viewport-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(140% 120% at 50% 50%, rgba(60, 44, 24, 0) 58%, rgba(60, 44, 24, 0.16) 100%);
+}
+.sea { fill: transparent; }
+#layer-relief { opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity 600ms ease-out; }
+#layer-relief.is-loaded { opacity: 0.62; }
+#layer-waterlines { pointer-events: none; }
+.waterline { fill: none; stroke: #48697a; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.waterline.w1 { stroke-width: 3px; stroke-opacity: 0.14; }
+.waterline.w2 { stroke-width: 6px; stroke-opacity: 0.08; }
+.waterline.w3 { stroke-width: 10px; stroke-opacity: 0.04; }
+#layer-polities { mix-blend-mode: multiply; }
+#layer-polities.is-fading-in { animation: pp-pol-in 280ms ease-out; }
+@keyframes pp-pol-in { from { opacity: 0.55; } to { opacity: 1; } }
+.polity {
+  fill-opacity: 0.72;
+  stroke: rgba(43, 38, 34, 0.48);
+  stroke-width: 0.7;
+  transition: fill-opacity 200ms ease-out, stroke-width 200ms ease-out;
+}
+.polity:hover { fill-opacity: 0.64; stroke-width: 1.4; }
+.polity.is-sub { opacity: 0.24; }
+#map.is-deep .polity { fill-opacity: 0.58; }
+#map.is-deep .polity.is-sub { opacity: 0.16; }
+.polity.is-stage-focus { stroke: var(--vermilion); stroke-width: 2; animation: pp-breathe 1.6s ease-in-out 1; }
+@keyframes pp-breathe { 0%, 100% { fill-opacity: 0.72; } 50% { fill-opacity: 0.42; } }
+.polity.is-answer-pulse { stroke: var(--vermilion); animation: pp-pulse 600ms ease-in-out 2; }
+@keyframes pp-pulse { 0%, 100% { stroke-width: 0.7; } 50% { stroke-width: 3; } }
+.polity-label.tier-major { font-variant: small-caps; letter-spacing: 0.05em; font-weight: 700; }
+.polity-label.tier-mid { font-weight: 600; }
+.city-ring { fill: rgba(243, 238, 228, 0.7); stroke: var(--text-main); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.city.is-major .city-name { font-family: var(--serif-stack); font-weight: 700; }
+
+/* ---------- reveal ---------- */
+.gc-arc { animation: arc-grow 550ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.answer-pin.is-cinnabar { fill: #a8321f; stroke: #f6efe2; stroke-width: 2.2; }
+.arc-label.is-placed { transition: none; }
+.fx-ripple { fill: none; stroke: var(--text-main); stroke-width: 1.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.fx-ripple.is-ink { stroke: var(--vermilion); }
+.fx-seal { pointer-events: none; }
+.seal-wax { fill: #9b2d20; stroke: #6e1d14; stroke-width: 1.5; }
+.seal-ring { fill: none; stroke: rgba(246, 231, 208, 0.75); stroke-width: 1; }
+.seal-mark { fill: none; stroke: #f6e7d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.seal-ticks line { stroke: #6e1d14; stroke-width: 1.4; stroke-linecap: round; }
+.fx-flakes { position: absolute; width: 160px; height: 160px; pointer-events: none; z-index: 3; }
+.verdict .pts { display: inline-block; font: 700 34px/1 var(--serif-stack); font-variant-numeric: tabular-nums; transform-origin: left center; }
+.emoji-cell { display: inline-flex; align-items: center; }
+.emoji-chip { display: inline-block; width: 18px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(43, 38, 34, 0.25); }
+.emoji-cell[data-tier="0"] .emoji-chip { background: #5f8f4e; }
+.emoji-cell[data-tier="1"] .emoji-chip { background: #d2a62c; }
+.emoji-cell[data-tier="2"] .emoji-chip { background: #d97a2c; }
+.emoji-cell[data-tier="3"] .emoji-chip { background: #b5452f; }
+
+/* ---------- reveal layout: stage card pinned on top, Next pinned at the bottom of the sheet ---------- */
+.play.is-answered > .play-actions,
+.play.is-answered > .play-hint,
+.play.is-answered > .timer-hint,
+.play.is-answered > .tour-coach { display: none; }
+.play .tour-stage {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  background: linear-gradient(rgba(181, 69, 47, 0.06), rgba(181, 69, 47, 0.06)), var(--bg-parchment);
+}
+#reveal-box > .play-actions {
+  position: sticky;
+  bottom: -8px;
+  z-index: 2;
+  margin: 8px 0 0;
+  padding: 10px 0 12px;
+  background: var(--bg-parchment);
+  box-shadow: 0 -10px 12px -10px rgba(43, 38, 34, 0.25);
+  flex-direction: column;
+  align-items: stretch;
+}
+#reveal-box > .play-actions .tour-bridge { margin: 0; font-size: 13px; }
+#reveal-box > .play-actions #btn-next { width: 100%; }
+
+/* ---------- year flip, bubble seal, sound toggle, timelapse entry ---------- */
+.year-badge-in { display: inline-block; }
+.year-badge.is-flip .year-badge-in { animation: pp-flip 260ms ease-out; }
+@keyframes pp-flip { 0% { transform: perspective(300px) rotateX(70deg); opacity: 0.4; } 100% { transform: perspective(300px) rotateX(0); opacity: 1; } }
+.bubble-seal { width: 22px; height: 22px; float: left; margin: 0 8px 0 0; }
+.bubble-seal .seal-ring { stroke-width: 0.8; }
+.sfx-btn { align-self: flex-end; min-width: var(--tap); pointer-events: auto; }
+.era-foot { display: flex; align-items: center; gap: 10px; }
+.era-foot .era-line { flex: 1; }
+.era-tl-btn { flex: 0 0 auto; margin-top: 4px; border-color: var(--vermilion); color: var(--vermilion); white-space: nowrap; }
+.fade-stop-solid, .fade-stop-clear { stop-color: #d3dcd8; }
+.tl-entry { position: absolute; top: 12px; left: 12px; z-index: 4; }
+.tl-entry[hidden] { display: none; }
+.btn-finale-timelapse { width: 100%; margin-top: 8px; }
+
+/* ---------- timelapse player (js/timelapse.js, injected on demand) ---------- */
+.tl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.tl-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.tl-label { pointer-events: none; transition: opacity 300ms ease-out; }
+.tl-label.is-in { animation: pp-pol-in 300ms ease-out; }
+.tl-label.is-out { opacity: 0; }
+body.is-timelapse #map { pointer-events: none; }
+body.is-timelapse #layer-polities, body.is-timelapse #layer-labels, body.is-timelapse #layer-quiz, body.is-timelapse #layer-events { visibility: hidden; }
+body.is-timelapse .era-bar, body.is-timelapse .tl-entry, body.is-timelapse .year-badge, body.is-timelapse .scrubber-dock, body.is-timelapse .map-tools { visibility: hidden; }
+.tl-panel {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 8px 12px 10px;
+  background: rgba(243, 238, 228, 0.95);
+  border: 1px solid var(--hairline);
+  border-radius: var(--corner-radius);
+  box-shadow: var(--card-shadow);
+}
+.tl-year { position: absolute; top: 12px; left: 12px; z-index: 5; padding: 4px 14px; border-radius: 999px; background: rgba(243, 238, 228, 0.95); border: 1px solid var(--hairline); font: 700 22px/1.3 var(--serif-stack); font-variant-numeric: tabular-nums; }
+.tl-caption { margin: 0 0 6px; min-height: 2.6em; font: 15px/1.35 var(--serif-stack); transition: opacity 300ms; }
+.tl-row { display: flex; align-items: center; gap: 8px; }
+.tl-track { position: relative; flex: 1; }
+.tl-track input { width: 100%; height: var(--tap); margin: 0; accent-color: var(--vermilion); }
+.tl-ticks { position: absolute; left: 0; right: 0; top: 2px; height: 8px; pointer-events: none; }
+.tl-ticks span { position: absolute; width: 2px; height: 8px; background: var(--text-main); opacity: 0.5; }
+.tl-status { margin: 0; font-size: 13px; color: var(--text-secondary); }
+.tl-status:empty { display: none; }
+
+@media (max-width: 900px) {
+  /* The sticky Next bar cannot leave #reveal-box: keep the footer out of the half sheet while a reveal is open. */
+  #sheet:has(.play.is-answered) #legal { display: none; }
+  .play .tour-stage { position: static; top: auto; }
+  .tl-entry { top: 8px; left: 8px; }
+  .tl-panel { left: 8px; right: 8px; bottom: 8px; }
+  .tl-year { top: 8px; left: 8px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #layer-polities.is-fading-in, .polity.is-stage-focus, .polity.is-answer-pulse, .year-badge.is-flip .year-badge-in { animation: none; }
+  .polity, #layer-relief { transition: none; }
+  .gc-arc { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- V2A-2: ?render=1 offline video hook (js/render_hook.js) ---------- */
+body.is-render > *:not(#pp-render) { visibility: hidden !important; }
+body.is-render { margin: 0; overflow: hidden; background: #efe8da; }
+#pp-render { position: fixed; left: 0; top: 0; z-index: 99999; visibility: visible; }
+
+/* ---------- V2A-2 B1: tour finale film card ---------- */
+.tour-film { margin: 12px 0; padding: 0; }
+.tour-film .film-title { font-variant: small-caps; letter-spacing: .04em; margin-bottom: 6px; }
+.tour-film .film-poster, .tour-film .film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #efe8da; box-shadow: 0 1px 0 rgba(43, 38, 34, .18); object-fit: cover; }
+.tour-film .film-poster[hidden], .tour-film .film-video[hidden] { display: none; }
+.tour-film .film-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.tour-film .film-caption { margin-top: 6px; }
+
+/* ---------- V2A-2 B2: recap video export status ---------- */
+.poster-video-status { min-height: 1.4em; margin: 6px 0 0; text-align: center; }

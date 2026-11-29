@@ -20,7 +20,9 @@ export function c(key: string, vars: Record<string, string | number> = {}): stri
 export async function resetBackend(request: APIRequestContext) {
   const r = await request.post('/api/dev/reset', { data: {} });
   expect(r.ok()).toBeTruthy();
-  await request.post('/api/dev/clock', { data: { now: Date.parse('2026-12-01T08:00:00Z') } });
+  // Real Worker requires |clock - localDate| > 1d so playDate() resolves to the seeded UTC date even on 2026-11-30+.
+  const devClock = process.env.E2E_BASE_URL ? '2026-12-03T08:00:00Z' : '2026-12-01T08:00:00Z';
+  await request.post('/api/dev/clock', { data: { now: Date.parse(devClock) } });
 }
 
 export const isMobile = (info: TestInfo) => info.project.name === 'mobile';

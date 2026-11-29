@@ -21,6 +21,13 @@
   const KEY_STEP = 8; // screen pixels per arrow-key press
 
   // Same curve as the Worker; used only by tests/unit to assert both sides agree on the fixtures.
+  // V2A-1 square colour chip: index of the pack.emoji band for a distance (0 = closest).
+  function emojiTier(km, bands) {
+    const list = bands || [];
+    for (let i = 0; i < list.length; i++) if (list[i].lt_km === null || Number(km) < list[i].lt_km) return i;
+    return Math.max(0, list.length - 1);
+  }
+
   function scoreLocateKm(km, S) {
     return Math.round(1000 * Math.exp(-km / S));
   }
@@ -197,7 +204,7 @@
         : { x: (v.width / 2 - this.camera.x) / this.camera.k, y: (v.height / 2 - this.camera.y) / this.camera.k };
       const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
       if (moves[e.key]) {
-        this._previewLocatePin(cur.x + (q.pending ? moves[e.key][0] : 0), cur.y + (q.pending ? moves[e.key][1] : 0));
+        this._previewLocatePin(cur.x + (q.pending ? moves[e.key][0] : 0), cur.y + (q.pending ? moves[e.key][1] : 0), Boolean(q.pending));
         return true;
       }
       if (e.key === 'Enter' || e.key === ' ') {
@@ -215,13 +222,15 @@
       return g;
     }
 
-    _previewLocatePin(svgX, svgY) {
+    // quiet: keyboard nudges move the pin without replaying the V2A-1 drop.
+    _previewLocatePin(svgX, svgY, quiet) {
       const q = this.challenge;
       if (!q || q.answered) return;
       const geo = this.worldToGeo(svgX, svgY);
       q.pending = { x: svgX, y: svgY, lat: geo.lat, lng: geo.lng };
       this.grpChallenge.textContent = '';
-      this._drawQuizMark(svgX, svgY, false);
+      const mark = this._drawQuizMark(svgX, svgY, false);
+      if (!quiet && typeof this._fxPinDrop === 'function') this._fxPinDrop(mark, svgX, svgY);
       this._syncChallengeMobileDock();
     }
 
@@ -261,6 +270,7 @@
       if (confirm) confirm.classList.remove('is-loading');
       q.answered = true;
       q.reveals[q.idx] = reveal;
+      (q.guesses = q.guesses || [])[q.idx] = { lat: guess.lat, lng: guess.lng }; // V2A-2 recap video arcs
       if (res && res.next_token) q.token = res.next_token;
       else q.stale = true;
       q.done = Boolean(res && res.done);
@@ -269,8 +279,9 @@
       this.grpChallenge.textContent = '';
       this._drawArc(guess, reveal, ans);
       this._drawQuizMark(guess.x, guess.y, true);
-      this._frameChallengeReveal(guess.x, guess.y, ans.x, ans.y);
+      this._frameChallengeReveal(guess.x, guess.y, ans.x, ans.y, reveal.answer);
       this._renderChallengeAnsweredVerdict(reveal);
+      if (typeof this._fxReveal === 'function') this._fxReveal(guess, ans, reveal);
       this._syncChallengeMobileDock();
       const nextBtn = this._id('btn-next');
       if (nextBtn && typeof nextBtn.scrollIntoView === 'function') nextBtn.scrollIntoView({ block: 'nearest' });
@@ -281,7 +292,7 @@
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join('');
       const g = this._svgNode('g', { class: 'reveal' }, this.grpChallenge);
       this._svgNode('path', { class: 'gc-arc', d, pathLength: 1 }, g);
-      const answerPin = this._svgNode('circle', { class: 'pin answer-pin', cx: ans.x, cy: ans.y, 'data-r': 8, r: 8 / this._pxPerWorld() }, g);
+      const answerPin = this._svgNode('circle', { class: 'pin answer-pin is-cinnabar', cx: ans.x, cy: ans.y, 'data-r': 8, r: 8 / this._pxPerWorld() }, g);
       answerPin.style.animationDelay = '600ms';
       const mid = pts[pts.length >> 1];
       const label = this._svgNode('text', { class: 'arc-label', x: mid.x, y: mid.y, 'data-fs': 15, 'font-size': 15 / this._pxPerWorld(), 'text-anchor': 'middle', dy: '-0.6em' }, g);
@@ -289,8 +300,10 @@
     }
 
     // Frame both pins with 20% padding (upstream _frameChallengeReveal semantics).
-    _frameChallengeReveal(svgX, svgY, ax, ay) {
-      this.frameBox(Math.min(svgX, ax), Math.min(svgY, ay), Math.max(svgX, ax), Math.max(svgY, ay), true);
+    // V2A-1: never tighter than about 120 km around the answer (PP_FX.MIN_REVEAL_KM).
+    _frameChallengeReveal(svgX, svgY, ax, ay, answer) {
+      const min = answer && typeof this._fxMinRevealSpan === 'function' ? this._fxMinRevealSpan(answer.lat, answer.lng) : 0;
+      this.frameBox(Math.min(svgX, ax), Math.min(svgY, ay), Math.max(svgX, ax), Math.max(svgY, ay), true, min);
       return true;
     }
 
@@ -318,7 +331,8 @@
         h('div', { class: 'verdict' },
           h('span', { class: 'km', id: 'q-km' }, t('play.km', { n: reveal.km, km: reveal.km })),
           ptsEl,
-          h('span', { class: 'emoji-cell' }, reveal.emoji),
+          h('span', { class: 'emoji-cell', 'data-tier': emojiTier(reveal.km, this.pack.emoji), role: 'img', 'aria-label': reveal.emoji },
+            h('i', { class: 'emoji-chip', 'aria-hidden': 'true' })),
           reveal.pts >= 990 ? h('span', { class: 'perfect' }, t('play.perfect')) : null),
         this.renderCard(reveal.card, { itemId: reveal.item_id, allowMap: false }),
         h('div', { class: 'play-actions' }, next));
@@ -327,6 +341,7 @@
     }
 
     _countUp(el, target) {
+      if (typeof this._fxCountUp === 'function') return this._fxCountUp(el, target, (n) => t('play.pts_tpl', { pts: n }));
       const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) {
         el.textContent = t('play.pts_tpl', { pts: target });
@@ -457,7 +472,7 @@
     Ctrl._extendPrototype(AtlasQuizMixin);
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, AtlasQuizMixin };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, emojiTier, AtlasQuizMixin };
   if (typeof window === 'undefined') return;
   window.PP_scoreLocateKm = scoreLocateKm;
   const readyCtrl = window.HistoricalAtlasController;

@@ -181,10 +181,10 @@
     }
   }
 
-  function drawSeal(ctx, data) {
-    const s = 64;
-    const x = POSTER_W - 48 - s;
-    const y = POSTER_H - 150 - s;
+  function drawSeal(ctx, data, at) {
+    const s = (at && at.size) || 64;
+    const x = at ? at.x - s / 2 : POSTER_W - 48 - s;
+    const y = at ? at.y - s / 2 : POSTER_H - 150 - s;
     ctx.save();
     ctx.translate(x + s / 2, y + s / 2);
     ctx.rotate(-0.06);
@@ -341,8 +341,13 @@
     const saveBtn = h('button', { type: 'button', class: 'btn primary', id: 'poster-save' });
     const shareBtn = h('button', { type: 'button', class: 'btn secondary', id: 'poster-share', hidden: true });
     const closeBtn = h('button', { type: 'button', class: 'btn secondary', id: 'poster-close' });
+    // V2A-2 B2: 15 s 9:16 recap video. js/recap_video.js is injected on the first click only.
+    const videoBtn = h('button', { type: 'button', class: 'btn secondary', id: 'poster-video' });
+    const videoSave = h('button', { type: 'button', class: 'btn primary', id: 'poster-video-save', hidden: true });
+    const videoStatus = h('p', { class: 'poster-video-status small', id: 'poster-video-status', role: 'status', 'aria-live': 'polite' });
     const root = h('div', { class: 'poster-modal', id: 'poster-modal', role: 'dialog', 'aria-modal': 'true', hidden: true },
-      h('div', { class: 'poster-inner' }, canvas, h('div', { class: 'poster-actions' }, saveBtn, shareBtn, closeBtn)));
+      h('div', { class: 'poster-inner' }, canvas, h('div', { class: 'poster-actions' }, saveBtn, shareBtn, videoBtn, videoSave, closeBtn), videoStatus));
+    videoBtn.addEventListener('click', () => exportVideo(ctrl));
     document.body.appendChild(root);
     saveBtn.addEventListener('click', () => {
       if (!lastRenderState) return;
@@ -367,7 +372,7 @@
         if (e.key === 'Escape' && modalRefs && !modalRefs.root.hidden) close();
       });
     }
-    modalRefs = { root, canvas, saveBtn, shareBtn, closeBtn };
+    modalRefs = { root, canvas, saveBtn, shareBtn, closeBtn, videoBtn, videoSave, videoStatus };
     return modalRefs;
   }
 
@@ -375,6 +380,8 @@
     refs.saveBtn.textContent = t('poster.save_btn');
     refs.shareBtn.textContent = t('poster.share_btn');
     refs.closeBtn.textContent = t('poster.close_btn');
+    refs.videoBtn.textContent = t('poster.export_video_btn');
+    refs.videoSave.textContent = t('poster.save_video_btn');
     refs.closeBtn.setAttribute('aria-label', t('a11y.close'));
     refs.canvas.setAttribute('aria-label', `${t('poster.title')} · ${t('poster.score_tpl', { total: data.total, max: data.max })}`);
     refs.root.setAttribute('aria-label', t('poster.title'));
@@ -393,8 +400,55 @@
 
   function close() {
     if (modalRefs && modalRefs.root) modalRefs.root.hidden = true;
+    if (window.PP_RECAP) window.PP_RECAP.abort('close');
   }
 
-  const PP_QuizPoster = { POSTER_W, POSTER_H, buildPosterData, render, open, close, lastRenderInfo: null };
+  function loadRecap() {
+    if (window.PP_RECAP) return Promise.resolve(window.PP_RECAP);
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/js/recap_video.js';
+      s.onload = () => resolve(window.PP_RECAP);
+      s.onerror = () => reject(new Error('recap_video.js'));
+      document.head.appendChild(s);
+    });
+  }
+
+  function savePng() {
+    if (!lastRenderState) return;
+    canvasToBlob(lastRenderState.canvas).then((blob) => blob && downloadBlob(blob, fileName(lastRenderState.data)));
+  }
+
+  // Record → status line 0..100 % → "Save Video". Unsupported browser: PNG download + fallback note.
+  async function exportVideo(ctrl) {
+    const refs = modalRefs;
+    if (!refs || refs.videoBtn.disabled) return;
+    refs.videoBtn.disabled = true;
+    refs.videoSave.hidden = true;
+    refs.videoStatus.textContent = t('poster.export_video_busy', { pct: 0 });
+    try {
+      const R = await loadRecap();
+      const out = await R.record(ctrl, { onProgress: (pct) => { refs.videoStatus.textContent = t('poster.export_video_busy', { pct }); } });
+      refs.videoStatus.textContent = t('poster.export_video_done');
+      refs.videoSave.hidden = false;
+      refs.videoSave.onclick = () => downloadBlob(out.blob, fileName(lastRenderState.data).replace(/\.png$/, out.ext));
+      refs.root.dataset.videoMime = out.mime;
+    } catch (e) {
+      const code = e && e.code;
+      if (code === 'bg_abort') refs.videoStatus.textContent = t('poster.export_video_bg_abort');
+      else if (code === 'closed') refs.videoStatus.textContent = '';
+      else {
+        savePng();
+        refs.videoStatus.textContent = t('poster.export_video_fallback');
+      }
+      refs.root.dataset.videoMime = code || 'error';
+    } finally {
+      refs.videoBtn.disabled = false;
+    }
+  }
+
+  // Shared with js/recap_video.js (same paper, fonts, seal, colour chips and map projection).
+  const kit = { SERIF, SANS, INK, INK_2, PARCHMENT, VERMILION, GOLD, EMOJI_COLORS, seededRandom, drawParchmentBase, drawSeal, t };
+  const PP_QuizPoster = { POSTER_W, POSTER_H, buildPosterData, render, open, close, exportVideo, kit, lastRenderInfo: null };
   window.PP_QuizPoster = PP_QuizPoster;
 })();
