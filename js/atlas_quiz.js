@@ -60,6 +60,7 @@
         throw e;
       }
       this.grpEvents.textContent = '';
+      this._hintOn = false;
       this.challenge = {
         kind: o.kind,
         slug: o.slug || run.slug || null,
@@ -75,6 +76,7 @@
         busy: false,
         finished: false,
         result: null,
+        hintUsed: false,
       };
       const vf = this._id('viewport-frame');
       if (vf) vf.classList.add('has-active-challenge');
@@ -97,6 +99,8 @@
       if (vf) vf.classList.remove('has-active-challenge', 'is-challenge-answered', 'is-challenge-finished');
       this._syncChallengeScrubberState(false);
       if (window.PP_QuizPoster) window.PP_QuizPoster.close();
+      this._hintOn = false;
+      if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
     }
 
     presentChallengeRound() {
@@ -108,6 +112,8 @@
       this.setYear(item.year, { immediate: true });
       this._resetCamera(true);
       this._renderChallengeQuestionText();
+      if (typeof this._tourDecorate === 'function') this._tourDecorate(item, q.idx);
+      if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
       this._syncChallengeMobileDock();
       this._startChallengeTimers();
     }
@@ -252,6 +258,7 @@
       }
       if (this.challenge !== q) return;
       q.busy = false;
+      if (confirm) confirm.classList.remove('is-loading');
       q.answered = true;
       q.reveals[q.idx] = reveal;
       if (res && res.next_token) q.token = res.next_token;
@@ -265,6 +272,8 @@
       this._frameChallengeReveal(guess.x, guess.y, ans.x, ans.y);
       this._renderChallengeAnsweredVerdict(reveal);
       this._syncChallengeMobileDock();
+      const nextBtn = this._id('btn-next');
+      if (nextBtn && typeof nextBtn.scrollIntoView === 'function') nextBtn.scrollIntoView({ block: 'nearest' });
     }
 
     _drawArc(guess, reveal, ans) {
@@ -313,6 +322,7 @@
           reveal.pts >= 990 ? h('span', { class: 'perfect' }, t('play.perfect')) : null),
         this.renderCard(reveal.card, { itemId: reveal.item_id, allowMap: false }),
         h('div', { class: 'play-actions' }, next));
+      if (typeof this._tourAfterReveal === 'function') this._tourAfterReveal(q.idx);
       next.focus({ preventScroll: true });
     }
 
@@ -401,7 +411,9 @@
       const mapBtn = h('a', { href: `/italy?y=${res.atlas_year}`, 'data-route': '', class: 'btn secondary', id: 'btn-map' }, t('result.btn_map_tpl', { year: res.atlas_year }));
       const share = h('button', { type: 'button', class: 'btn secondary', id: 'btn-share' }, t('result.btn_share'));
       share.addEventListener('click', async () => {
-        const text = S.shareText(t, { kindLabel: this._kindLabel(), date: q.date, emoji, total: res.total, max: res.max, url });
+        // V1.1: a client-only hint is disclosed in the share line (💡), never deducted from the server score.
+        const marker = typeof this.hintMarker === 'function' ? this.hintMarker() : '';
+        const text = S.shareText(t, { kindLabel: this._kindLabel(), date: q.date, emoji: `${emoji}${marker}`, total: res.total, max: res.max, url });
         const r = await S.share({ text, url });
         if (r === 'copied') this.toast(t('result.copied'));
       });
@@ -426,11 +438,15 @@
         q.kind === 'daily' && res.streak ? h('p', { id: 'result-streak' }, t('result.streak_tpl', { n: res.streak.cur })) : null,
         res.ranked === false ? h('p', { class: 'small muted' }, t('result.unranked_note')) : null,
         h('div', { class: 'result-actions secondary-row' }, share, poster)));
+      if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
+      if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
       this._syncChallengeMobileDock();
       this.setSheet('full');
     }
 
     _openQuizPoster() {
+      // Tour runs: the readiness card becomes the 1478 → 1861 timeline card.
+      if (window.PP_QuizPoster && typeof this._isTourRun === 'function' && this._isTourRun()) return window.PP_QuizPoster.open(this, { variant: 'timeline' });
       if (window.PP_QuizPoster) return window.PP_QuizPoster.open(this);
       return null;
     }

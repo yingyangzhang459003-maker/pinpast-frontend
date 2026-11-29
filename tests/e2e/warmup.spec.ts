@@ -8,7 +8,7 @@ test('Warmup is free, 5 questions with 20 s reading each finish within 4 minutes
   await page.goto('/q/italy-warmup');
   await waitReady(page);
   const t0 = Date.now();
-  await page.locator('#quest-start').click();
+  await page.locator('#tour-skip').click(); // V1.1: tour landing; the 1478 warm-up is optional
   const { finish } = await playRun(page, info, READ_WAIT_MS);
   const elapsed = Date.now() - t0;
   test.info().annotations.push({ type: 'elapsed_ms', description: String(elapsed) });

@@ -3,13 +3,17 @@ import { c, resetBackend, waitReady, brand } from './helpers';
 
 test.beforeEach(async ({ request }) => resetBackend(request));
 
-test('home: Daily 5 CTA, warmup row, countdown row; no missing copy', async ({ page }) => {
+test('home (V1.1 first visit): one primary CTA to the tour, steps, More ways to play; no missing copy', async ({ page }) => {
   await page.goto('/');
   await waitReady(page);
-  await expect(page.locator('#cta-daily')).toHaveText(c('home.daily_cta'));
-  await expect(page.locator('#row-warmup')).toContainText(c('home.warmup_line'));
+  await expect(page.locator('#cta-tour')).toHaveText(c('home.tour_cta'));
+  await expect(page.locator('#cta-tour')).toHaveAttribute('href', '/q/italy-warmup');
+  await expect(page.locator('#view .btn.primary')).toHaveCount(1);
+  await expect(page.locator('.hero-title')).toHaveText(c('home.hero_title'));
+  await expect(page.locator('#row-daily')).toContainText(c('home.daily_line'));
   await expect(page.locator('#row-countdown')).toContainText(c('home.countdown_line'));
   await expect(page.locator('#row-atlas')).toContainText(c('home.atlas_line'));
+  expect(await page.locator('#view').innerText()).not.toMatch(/\$\s?\d/);
   await expect(page).toHaveTitle(c('brand.og_title'));
   await expect(page.locator('#brand-mark')).toHaveText(brand.name);
   expect(await page.locator('body').innerText()).not.toContain('⟦');

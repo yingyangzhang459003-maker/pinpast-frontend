@@ -6,7 +6,7 @@ test.beforeEach(async ({ request }) => resetBackend(request));
 test('A finishes warmup → B plays /c/{code} → compare text; A sees B on the board', async ({ browser, page }, info) => {
   await page.goto('/q/italy-warmup');
   await waitReady(page);
-  await page.locator('#quest-start').click();
+  await page.locator('#tour-skip').click(); // V1.1: tour landing; the 1478 warm-up is optional
   const a = await playRun(page, info);
   const code = await page.locator('#result').getAttribute('data-challenge-code');
   expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);

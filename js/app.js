@@ -174,22 +174,50 @@
       const nav = this._id('nav-links');
       if (nav) {
         nav.textContent = '';
-        const items = [
-          ['/', 'nav.home'], ['/daily', 'nav.daily5'], ['/q/italy-warmup', 'nav.warmup'], ['/italy/daily', 'nav.countdown'],
-          ['/italy', 'nav.atlas'], ['/pricing', 'nav.pricing'], ['/account', 'nav.account'],
-        ];
-        for (const [href, key] of items) nav.appendChild(h('a', { href, 'data-route': '', class: 'nav-link' }, t(key)));
-        nav.appendChild(h('a', { href: `mailto:${this.brand.support_email}`, class: 'nav-link nav-support' }, t('nav.support')));
-      }
-      const menu = this._id('menu-btn');
-      if (menu) {
-        menu.addEventListener('click', () => {
-          const open = document.body.classList.toggle('nav-open');
-          menu.setAttribute('aria-expanded', String(open));
+        // V1.1: three primary entries + one More menu (Countdown / Pass / Account / Support). Routes unchanged.
+        const primary = [['/q/italy-warmup', 'nav.warmup', 'nav-tour'], ['/daily', 'nav.daily5', 'nav-daily'], ['/italy', 'nav.atlas', 'nav-map']];
+        for (const [href, key, id] of primary) nav.appendChild(h('a', { href, 'data-route': '', class: 'nav-link', id }, t(key)));
+        const moreMenu = h('div', { class: 'nav-more-menu', id: 'nav-more-menu', role: 'menu' },
+          [['/italy/daily', 'nav.countdown'], ['/pricing', 'nav.pricing'], ['/account', 'nav.account']]
+            .map(([href, key]) => h('a', { href, 'data-route': '', class: 'nav-link', role: 'menuitem' }, t(key))),
+          h('a', { href: `mailto:${this.brand.support_email}`, class: 'nav-link nav-support', role: 'menuitem' }, t('nav.support')));
+        const moreBtn = h('button', {
+          type: 'button', class: 'nav-link nav-more-btn', id: 'nav-more-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'nav-more-menu',
+        }, t('nav.more'));
+        moreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this._setMoreOpen(!moreMenu.classList.contains('is-open'));
+        });
+        nav.appendChild(h('div', { class: 'nav-more' }, moreBtn, moreMenu));
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest || !e.target.closest('.nav-more')) this._setMoreOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (moreMenu.classList.contains('is-open')) {
+            this._setMoreOpen(false);
+            moreBtn.focus();
+          }
+          if (document.body.classList.contains('nav-open')) this._setNavOpen(false);
         });
       }
+      const menu = this._id('menu-btn');
+      if (menu) menu.addEventListener('click', () => this._setNavOpen(!document.body.classList.contains('nav-open')));
       this._renderFooter();
       this._initSheet();
+    }
+
+    _setMoreOpen(open) {
+      const m = this._id('nav-more-menu');
+      const b = this._id('nav-more-btn');
+      if (m) m.classList.toggle('is-open', Boolean(open));
+      if (b) b.setAttribute('aria-expanded', String(Boolean(open)));
+    }
+
+    _setNavOpen(open) {
+      document.body.classList.toggle('nav-open', Boolean(open));
+      const menu = this._id('menu-btn');
+      if (menu) menu.setAttribute('aria-expanded', String(Boolean(open)));
     }
 
     _renderFooter() {
@@ -293,6 +321,7 @@
       this.grpWorld.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(4)})`);
       this.svg.dataset.zoom = k.toFixed(2);
       this._rescalePins();
+      if (typeof this._onCameraChange === 'function') this._onCameraChange();
     }
 
     // data-r / data-fs are screen pixels: pins and labels keep their on-screen size at any zoom and viewport width.
@@ -421,15 +450,19 @@
 
     _onMapTap(p, e) {
       if (this.challenge && typeof this._onChallengeTap === 'function') {
-        this._onChallengeTap(p);
+        const q = this.challenge;
+        if ((q.answered || q.finished) && !q.busy) this._showPolityBubble(this.worldToGeo(p.x, p.y));
+        else this._onChallengeTap(p);
         return;
       }
+      if (typeof this._onTourTap === 'function' && this._onTourTap(p)) return;
       const target = e && e.target && e.target.closest ? e.target.closest('[data-event-id]') : null;
       if (target) {
         this._openAtlasEvent(target.dataset.eventId);
         return;
       }
-      if (this.mode === 'atlas') this._showPolityBubble(this.worldToGeo(p.x, p.y));
+      // V1.1: the home map is clickable too; during a run the bubble only opens once the pin is revealed.
+      if (this.mode === 'atlas' || this.mode === 'home' || this.mode === 'tour') this._showPolityBubble(this.worldToGeo(p.x, p.y));
     }
 
     // Keyboard: arrows move the cursor pin, Enter places / confirms (quiz) — see a11y.spec.
@@ -527,7 +560,7 @@
       }
       const name = String(p.n).replace(/^\((.*)\)$/, '$1');
       bubble.append(
-        h('strong', { class: 'bubble-name' }, name),
+        h('strong', { class: 'bubble-name', translate: 'no' }, name),
         h('span', { class: 'bubble-years' }, `${p.f}–${p.t}`),
         p.w ? extLink(`https://en.wikipedia.org/wiki/${encodeURIComponent(String(p.w).replace(/ /g, '_'))}`, 'Wikipedia', 'bubble-link') : null,
         h('small', { class: 'bubble-attr' }, t(this.pack.polities.attribution_key)),
@@ -586,8 +619,10 @@
       if (this.challenge && typeof this.stopChallenge === 'function') this.stopChallenge();
       const bubble = this._id('bubble');
       if (bubble) bubble.hidden = true;
+      if (typeof this._stopTourPractice === 'function') this._stopTourPractice();
       this.grpEvents.textContent = '';
-      document.body.classList.remove('nav-open');
+      this._setNavOpen(false);
+      this._setMoreOpen(false);
       const view = this._id('view');
       view.textContent = '';
       view.dataset.route = path;
@@ -618,6 +653,7 @@
       this.mode = mode;
       document.body.dataset.mode = mode;
       this.setSheet(sheetState || 'half');
+      if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
     }
 
     viewError(key) {
@@ -630,27 +666,7 @@
     }
 
     // ---------- views ----------
-    async viewHome() {
-      this._setMode('home', 'half');
-      this.setYear(this.pack.years.atlas_default, { immediate: true });
-      const view = this._id('view');
-      const dailyBox = h('div', { class: 'home-daily' }, h('a', { href: '/daily', 'data-route': '', class: 'btn primary', id: 'cta-daily' }, t('home.daily_cta')));
-      view.append(
-        h('section', { class: 'panel home' },
-          h('p', { class: 'tagline' }, t('brand.tagline')),
-          h('h1', { class: 'hero-title' }, t('home.hero_title')),
-          h('p', { class: 'hero-sub' }, t('home.hero_sub')),
-          dailyBox,
-          h('div', { class: 'home-row', id: 'row-warmup' }, h('p', {}, t('home.warmup_line')), h('a', { href: '/q/italy-warmup', 'data-route': '', class: 'btn secondary' }, t('home.warmup_cta'))),
-          h('div', { class: 'home-row', id: 'row-countdown' }, h('p', {}, t('home.countdown_line')), h('a', { href: '/italy/daily', 'data-route': '', class: 'btn secondary' }, t('home.countdown_cta'))),
-          h('div', { class: 'home-row', id: 'row-atlas' }, h('p', {}, t('home.atlas_line')), h('a', { href: '/italy', 'data-route': '', class: 'btn secondary' }, t('home.atlas_cta')))));
-      try {
-        const run = await root.PP_API.get('/api/daily', { pack: this.pack.id, d: this.playDate() });
-        if (run.played) dailyBox.prepend(h('p', { class: 'daily-done' }, t('home.daily_done_tpl', { score: run.played.total })));
-      } catch (e) {
-        if (e.code === 'NOT_FOUND') dailyBox.prepend(h('p', { class: 'muted' }, t('empty.no_daily')));
-      }
-    }
+    // viewHome() lives in js/tour_guide.js (V1.1 first-visit / returning / countdown states).
 
     async viewDaily(challengeCode) {
       this._setMode('play', 'peek');
@@ -687,6 +703,7 @@
       const meta = run.meta || {};
       const start = () => this.startChallenge({ kind: 'quest', slug, challengeCode, preloaded: run });
       if (challengeCode) return start();
+      if (typeof this._isTourSlug === 'function' && this._isTourSlug(slug) && !run.played) return this._renderTourLanding(view, run, start);
       view.append(h('section', { class: 'panel quest-landing' },
         h('h1', {}, meta.title || ''),
         meta.subtitle ? h('p', { class: 'hero-sub' }, meta.subtitle) : null,

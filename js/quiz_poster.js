@@ -25,6 +25,8 @@
   const GOLD = '#c6952b';
   const EMOJI_COLORS = { '🟩': '#5f8f55', '🟨': '#d8b33f', '🟧': '#d9822b', '🟥': '#b5452f' };
   const MAP_BOX = { x: 115, y: 250, w: 520, h: 400 };
+  // V1.1 tour variant: smaller map (1861 borders) + a 1478 → 1861 timeline instead of the rank block.
+  const TIMELINE_MAP_BOX = { x: 155, y: 220, w: 440, h: 330 };
   const t = (k, v) => window.PP_COPY.t(k, v);
 
   let modalRefs = null;
@@ -58,6 +60,7 @@
       emoji: window.PP_SHARE.reconcile(res.emoji, res.kms, ctrl.pack.emoji),
       atlasYear: res.atlas_year,
       answers: (q.reveals || []).filter(Boolean).map((r) => r.answer),
+      items: (q.items || []).map((i) => ({ item_id: i.item_id, year: i.year })),
     };
   }
 
@@ -98,8 +101,8 @@
     ctx.fillText(t('poster.subtitle_tpl', { pack: data.packName, date: data.date }), POSTER_W / 2, 192);
   }
 
-  function drawMapSection(ctx, data, fc) {
-    const box = MAP_BOX;
+  function drawMapSection(ctx, data, fc, mapBox) {
+    const box = mapBox || MAP_BOX;
     const proj = window.PP_Projector.fitBounds(box.w, box.h, data.pack.bounds);
     ctx.save();
     ctx.beginPath();
@@ -209,11 +212,72 @@
     ctx.fillText(t('poster.attribution'), POSTER_W / 2, POSTER_H - 44);
   }
 
+  function drawTimelineHeader(ctx, data) {
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = INK;
+    ctx.font = `600 22px ${SANS}`;
+    ctx.textAlign = 'left';
+    ctx.fillText(data.brand.name, 48, 70);
+    ctx.textAlign = 'center';
+    let size = 38;
+    const title = t('tour.finale.poster_title');
+    do {
+      ctx.font = `${size}px ${SERIF}`;
+      size -= 2;
+    } while (ctx.measureText(title).width > POSTER_W - 96 && size > 24);
+    ctx.fillText(title, POSTER_W / 2, 140);
+    ctx.fillStyle = INK_2;
+    ctx.font = `22px ${SERIF}`;
+    ctx.fillText(t('poster.score_tpl', { total: data.total, max: data.max }), POSTER_W / 2, 184);
+  }
+
+  // Rows: 1478 warm-up map, the 5 pinned stops (with their emoji cell), 1861 finale.
+  function timelineRows(data) {
+    const T = window.PP_TOUR;
+    const cells = Array.from(data.emoji || '');
+    const rows = [{ year: T.WARMUP_YEAR, label: t(`map.era.${T.WARMUP_YEAR}.btn`), cell: null }];
+    data.items.forEach((it, i) => {
+      const s = T.stageFor(i, it.item_id);
+      rows.push({ year: it.year, label: s === null ? t('play.progress_tpl', { i: i + 1, n: data.items.length }) : t(`tour.stop.${s}.title`), cell: cells[i] || null });
+    });
+    rows.push({ year: T.FINALE_YEAR, label: t(`map.era.${T.FINALE_YEAR}.btn`), cell: null });
+    return rows;
+  }
+
+  function drawTimeline(ctx, data) {
+    const rows = timelineRows(data);
+    const x0 = 120;
+    const y0 = 600;
+    const dy = 44;
+    ctx.strokeStyle = 'rgba(43,38,34,0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x0, y0 + dy * (rows.length - 1));
+    ctx.stroke();
+    rows.forEach((r, i) => {
+      const y = y0 + i * dy;
+      ctx.beginPath();
+      ctx.fillStyle = r.cell ? (EMOJI_COLORS[r.cell] || VERMILION) : GOLD;
+      ctx.arc(x0, y, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = INK;
+      ctx.font = `700 24px ${SERIF}`;
+      ctx.fillText(String(r.year), x0 + 26, y);
+      ctx.fillStyle = INK_2;
+      ctx.font = `20px ${SANS}`;
+      ctx.fillText(r.label, x0 + 112, y);
+    });
+  }
+
   async function render(ctrl, opts) {
     const data = buildPosterData(ctrl);
+    const timeline = Boolean(opts && opts.variant === 'timeline' && window.PP_TOUR);
     let fc = null;
     try {
-      fc = (await window.PP_PACK.polities(data.atlasYear)).fc;
+      fc = (await window.PP_PACK.polities(timeline ? window.PP_TOUR.FINALE_YEAR : data.atlasYear)).fc;
     } catch (_) {}
     const canvas = (opts && opts.canvas) || document.createElement('canvas');
     canvas.width = POSTER_W;
@@ -222,20 +286,29 @@
     const layers = [];
     drawParchmentBase(ctx, POSTER_W, POSTER_H, data.code || data.runId);
     layers.push('parchment');
-    drawHeader(ctx, data);
-    layers.push('header');
-    drawMapSection(ctx, data, fc);
-    layers.push('map');
-    drawRank(ctx, data);
-    layers.push('rank');
-    drawEmojiCells(ctx, data);
-    layers.push('emoji');
+    if (timeline) {
+      drawTimelineHeader(ctx, data);
+      layers.push('header');
+      drawMapSection(ctx, data, fc, TIMELINE_MAP_BOX);
+      layers.push('map');
+      drawTimeline(ctx, data);
+      layers.push('timeline');
+    } else {
+      drawHeader(ctx, data);
+      layers.push('header');
+      drawMapSection(ctx, data, fc);
+      layers.push('map');
+      drawRank(ctx, data);
+      layers.push('rank');
+      drawEmojiCells(ctx, data);
+      layers.push('emoji');
+    }
     drawSeal(ctx, data);
     layers.push('seal');
     drawFooter(ctx, data);
     layers.push('footer-link');
     lastRenderState = { canvas, data, layers };
-    PP_QuizPoster.lastRenderInfo = { width: canvas.width, height: canvas.height, layers: layers.slice() };
+    PP_QuizPoster.lastRenderInfo = { width: canvas.width, height: canvas.height, layers: layers.slice(), variant: timeline ? 'timeline' : 'readiness' };
     return lastRenderState;
   }
 
@@ -308,10 +381,10 @@
     refs.shareBtn.hidden = !(typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && typeof File === 'function');
   }
 
-  async function open(ctrl) {
+  async function open(ctrl, opts) {
     if (!ctrl || !ctrl.challenge || !ctrl.challenge.finished) return null;
     const refs = ensureModalDom(ctrl);
-    const res = await render(ctrl, { canvas: refs.canvas });
+    const res = await render(ctrl, Object.assign({}, opts || {}, { canvas: refs.canvas }));
     applyModalLocale(refs, res.data);
     refs.root.hidden = false;
     refs.saveBtn.focus();

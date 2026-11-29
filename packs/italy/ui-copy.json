@@ -12,15 +12,16 @@
   },
   "nav": {
     "home": "Home",
-    "daily5": "Daily 5",
-    "warmup": "Trip Warmup",
-    "countdown": "Countdown",
-    "atlas": "Atlas",
-    "pricing": "Passes",
+    "daily5": "Daily Challenge",
+    "warmup": "5-Min Tour",
+    "countdown": "Trip Countdown",
+    "atlas": "Map",
+    "pricing": "Italy Pass",
     "account": "Account",
     "support": "Support",
     "menu": "Menu",
-    "back": "Back"
+    "back": "Back",
+    "more": "More"
   },
   "city": {
     "rome": "Rome",
@@ -44,16 +45,31 @@
     }
   },
   "home": {
-    "hero_title": "Know Italy's past in 5 minutes before you go",
-    "hero_sub": "Pin 5 real events on period borders and carry a story to every plaza.",
-    "daily_cta": "Play Daily 5",
+    "hero_title": "Italy was split for centuries. See why in 5 minutes.",
+    "hero_sub": "See who ruled where, then pin real events on the borders of their time.",
+    "daily_cta": "Play Daily Challenge",
     "daily_done_tpl": "Today's score: {score}",
     "warmup_line": "Heading to Italy? Take the 5-minute history warmup across five cities.",
     "warmup_cta": "Start Warmup",
     "countdown_line": "Set your departure date for one daily history pin until takeoff.",
     "countdown_cta": "Set Countdown",
     "atlas_line": "Explore shifting borders across the Italian peninsula from 1300 to 1871.",
-    "atlas_cta": "Explore Atlas"
+    "atlas_cta": "Open the Map",
+    "eyebrow": "Before you visit Italy",
+    "step_1": "See who ruled where in 1478",
+    "step_2": "Pin 5 turning points on the map",
+    "step_3": "Keep your 1478 → 1861 timeline card",
+    "tour_cta": "Start the 5-minute tour",
+    "tour_meta": "Quick 1478 map warm-up + 5 pins · about 5 min",
+    "returning_prompt": "Already played?",
+    "map_link": "Explore the map",
+    "daily_cta_v11": "Play Today's Daily Challenge",
+    "countdown_cta_pin_one": "Play today's countdown pin (1 day left)",
+    "countdown_cta_pin_other": "Play today's countdown pin ({n} days left)",
+    "more_title": "More ways to play",
+    "daily_line": "Five new places to pin, every day.",
+    "tour_again_line": "Replay the 5-minute tour with city names on.",
+    "tour_again_cta": "Replay the Tour"
   },
   "quest": {
     "start_cta": "Start Route",
@@ -80,7 +96,9 @@
     "next_btn": "Next Question",
     "finish_btn": "See Results",
     "progress_tpl": "{i} / {n}",
-    "loading_map": "Loading period borders..."
+    "loading_map": "Loading period borders...",
+    "hint_show": "Show city names (Hint)",
+    "hint_hide": "Hide city names"
   },
   "card": {
     "what_label": "What happened",
@@ -258,5 +276,93 @@
     "timeline_label": "Historical year timeline",
     "year_slider": "Select historical year",
     "sheet_toggle": "Toggle question drawer"
+  },
+  "map": {
+    "shown_tpl": "Map shown: {year}",
+    "era_label": "Jump to a year",
+    "legend_hatch": "Hatched: a wider realm drawn over local states",
+    "era": {
+      "1300": {
+        "btn": "1300 · City-states",
+        "line": "In 1300, city-states ruled much of the north, the Pope held central Italy, and rival crowns split Naples and Sicily."
+      },
+      "1478": {
+        "btn": "1478 · Five powers",
+        "line": "After the Peace of Lodi in 1454, five main states kept a fragile balance: Milan, Venice, Florence, the Papal States and Naples."
+      },
+      "1559": {
+        "btn": "1559 · Spain dominant",
+        "line": "The Peace of Cateau-Cambrésis in 1559 ended the Italian Wars and left Spain the dominant foreign power in Italy."
+      },
+      "1797": {
+        "btn": "1797 · Napoleon",
+        "line": "Napoleon's 1796–97 campaign ended the Republic of Venice and created the French-backed Cisalpine Republic."
+      },
+      "1861": {
+        "btn": "1861 · One kingdom",
+        "line": "The Kingdom of Italy was proclaimed on 17 March 1861. Venetia joined in 1866 and Rome in 1870."
+      }
+    }
+  },
+  "tour": {
+    "title": "The 5-minute Italy tour",
+    "coach": "Tap the map where you think this happened, then press Confirm Pin.",
+    "stop_badge_tpl": "Stop {i} of {n} · {year} · {title}",
+    "finish_cta": "See the 1861 finale",
+    "warmup": {
+      "badge": "Warm-up · 1478 · Meet the five rival powers",
+      "intro": "In the late 1400s, five main states shared much of the peninsula: Milan, Venice, Florence, the Papal States and Naples. Two quick taps to get your bearings.",
+      "prompt_1": "Step 1: Tap the Republic of Venice in northeast Italy.",
+      "wrong_1_tpl": "That's {polity}. Look toward the northeast Adriatic coast for the Republic of Venice.",
+      "hit_1": "Got it, that's the Republic of Venice.",
+      "prompt_2": "Step 2: Now tap the Papal States across central Italy.",
+      "wrong_2_tpl": "That's {polity}. Look across central Italy for the Papal States.",
+      "miss": "That's the sea. Tap one of the coloured areas on land.",
+      "done_title": "Nice, you can read the map now.",
+      "done_body": "Next, pin 5 real turning points that broke this balance and shaped modern Italy.",
+      "start_cta": "Start Stop 1 of 5",
+      "skip_cta": "Skip warm-up"
+    },
+    "stop": {
+      "0": {
+        "title": "Foreign kings march in",
+        "stage": "In 1494 King Charles VIII of France invaded Italy, breaking the balance that had held since the Peace of Lodi. In 1495 a league of Italian states, Spain and the Emperor tried to block his army's march home.",
+        "bridge": "Next: foreign armies kept coming back, and Italy became a battlefield for Europe's great powers."
+      },
+      "1": {
+        "title": "The Papacy is shaken",
+        "stage": "By the 1520s France and Emperor Charles V were fighting over Italy. In 1527 an unpaid imperial army mutinied and marched south.",
+        "bridge": "Next: in 1529 the Pope made peace with the Emperor, and one city-republic was left on its own."
+      },
+      "2": {
+        "title": "The fall of a republic",
+        "stage": "In 1529 France and the Pope each made peace with Emperor Charles V. One city-republic refused to submit and was left to fight the Emperor's army alone.",
+        "bridge": "Next: Spain, and later Austria, dominated Italy for more than two centuries, until a young French general redrew the map."
+      },
+      "3": {
+        "title": "Napoleon redraws the north",
+        "stage": "In 1796–97 the young French general Napoleon Bonaparte swept across northern Italy, toppling old states and setting up French-backed republics.",
+        "bridge": "Next: after Napoleon fell, Austria ruled much of the north from 1815. In 1848 Italians rose up."
+      },
+      "4": {
+        "title": "The push for independence",
+        "stage": "In 1848 revolutions spread across Europe. In Austrian-ruled northern Italy citizens rose up in the streets, and Piedmont-Sardinia went to war with Austria for independence.",
+        "bridge": "Those 1848 uprisings ended in defeat, yet by 1861 much of Italy had united in one kingdom."
+      }
+    },
+    "finale": {
+      "badge": "1861 · One kingdom at last",
+      "body": "The Kingdom of Italy was proclaimed on 17 March 1861, with Victor Emmanuel II as king. Venetia joined in 1866, and Rome was taken in 1870 and became the capital in 1871.",
+      "poster_title": "Your 5-minute Italy timeline (1478 → 1861)",
+      "poster_sub": "Now you know why Italy was split for centuries.",
+      "poster_cta": "View Your Timeline Card",
+      "next_title": "Where to next?"
+    },
+    "next": {
+      "buddy": "Challenge a travel buddy",
+      "countdown": "Going soon? Set a trip countdown",
+      "deeper": "Go deeper: Italian Wars & Unification routes"
+    },
+    "stop_badge_short_tpl": "Stop {i} of {n} · {year}"
   }
 }

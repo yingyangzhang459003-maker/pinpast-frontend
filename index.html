@@ -11,6 +11,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/css/parchment.css">
   <link rel="stylesheet" href="/css/mobile.css">
+  <link rel="stylesheet" href="/css/guide.css">
   <script defer src="/js/core/copy.js"></script>
   <script defer src="/js/core/api.js"></script>
   <script defer src="/js/core/projector.js"></script>
@@ -20,12 +21,14 @@
   <script defer src="/js/share.js"></script>
   <script defer src="/js/trip_ics.js"></script>
   <script defer src="/js/app.js"></script>
+  <script defer src="/js/map_labels.js"></script>
+  <script defer src="/js/tour_guide.js"></script>
   <script defer src="/js/atlas_quiz.js"></script>
   <script defer src="/js/quiz_poster.js"></script>
 </head>
 <body data-mode="home">
   <header id="topbar">
-    <a id="brand-mark" class="brand-mark" href="/" data-route></a>
+    <a id="brand-mark" class="brand-mark" href="/" data-route translate="no"></a>
     <nav id="nav-links" class="nav-links" data-copy-attr="aria-label:nav.menu"></nav>
     <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" data-copy-attr="aria-label:nav.menu"><span class="menu-icon" aria-hidden="true">☰</span></button>
   </header>
@@ -42,11 +45,15 @@
         <g id="world">
           <g id="layer-polities"></g>
           <g id="layer-modern"></g>
+          <g id="layer-cities" translate="no"></g>
+          <g id="layer-labels" translate="no"></g>
           <g id="layer-events"></g>
           <g id="layer-quiz"></g>
         </g>
       </svg>
-      <div id="year-badge" class="year-badge" aria-hidden="true"></div>
+      <button id="year-badge" class="year-badge" type="button" aria-controls="era-bar"></button>
+      <div id="map-tools" class="map-tools"></div>
+      <div id="era-bar" class="era-bar" role="group" data-copy-attr="aria-label:map.era_label"></div>
       <div id="map-loading" class="map-loading" role="status" hidden><span data-copy="play.loading_map"></span></div>
       <div id="bubble" class="bubble" role="dialog" hidden></div>
       <div id="scrubber-dock" class="scrubber-dock" role="group" data-copy-attr="aria-label:a11y.timeline_label">
