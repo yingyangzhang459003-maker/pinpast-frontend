@@ -96,7 +96,7 @@ test('first screen stays <= 409,600 B (check_sizes)', () => {
 
 test('copy: og.* and result total-error keys in 6 languages, same placeholders, no em dash', () => {
   const keys = Object.keys(copy.en.og);
-  assert.equal(keys.length, 10);
+  assert.equal(keys.length, 26); // CP7: 10 challenge-card keys; V4 CP9.1: +16 page_* generic-card keys (Worker only)
   for (const l of LANGS) {
     assert.deepEqual(Object.keys(copy[l].og).sort(), [...keys].sort(), l);
     for (const k of keys) {
@@ -110,4 +110,9 @@ test('copy: og.* and result total-error keys in 6 languages, same placeholders, 
     }
   }
   assert.ok(!/\b(only|first|best|most)\b/i.test(JSON.stringify([copy.en.og, copy.en.result.total_err_tpl])));
+  // V4 CP9.1: zh result distances use 公里 like play.km_* and chronicle.km_tpl.
+  for (const k of ['total_err_tpl', 'err_ahead_tpl', 'err_behind_tpl']) {
+    assert.ok(copy.zh.result[k].endsWith('{km} 公里'), `zh.result.${k}`);
+    assert.ok(!/\bkm\b/.test(copy.zh.result[k].replace('{km}', '')), `zh.result.${k}`);
+  }
 });

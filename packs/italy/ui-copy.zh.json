@@ -141,9 +141,9 @@
       "quest": "意大利路线",
       "countdown": "出行倒计时"
     },
-    "total_err_tpl": "累计误差：{km} km",
-    "err_ahead_tpl": "比好友少偏 {km} km",
-    "err_behind_tpl": "比好友多偏 {km} km",
+    "total_err_tpl": "累计误差：{km} 公里",
+    "err_ahead_tpl": "比好友少偏 {km} 公里",
+    "err_behind_tpl": "比好友多偏 {km} 公里",
     "err_tie": "与好友累计误差相同"
   },
   "rank": {
@@ -567,7 +567,23 @@
     "route_warmup": "意大利热身线",
     "route_quest": "一条意大利任务线",
     "route_city_tpl": "城市闪击：{city}",
-    "image_alt_tpl": "{brand} 挑战卡：{route}"
+    "image_alt_tpl": "{brand} 挑战卡：{route}",
+    "page_title_tpl": "{page} | {brand}",
+    "page_home_title_tpl": "{brand} | {page}",
+    "page_image_alt_tpl": "{brand} 卡片：{page}",
+    "page_home": "出发之前，先懂历史",
+    "page_home_desc": "在当年的疆界上标出真实事件，15 秒读完背后的故事，再向旅伴发起挑战。",
+    "page_daily": "每日挑战",
+    "page_daily_desc": "在当年的地图上标出 5 个意大利历史瞬间，再来比比分数。免费，无需注册。",
+    "page_countdown": "出行倒计时",
+    "page_countdown_desc": "选好出发日期，起飞前每天早上推送一道意大利历史落点题。",
+    "page_atlas": "意大利历史地图（1300–1871）",
+    "page_atlas_desc": "拖动时间轴，看五百多年间政权更迭，把真实事件标在地图上。",
+    "page_warmup": "20 个邦国如何变成 1 个意大利（1300–1871）",
+    "page_era_wars": "意大利战争（1494–1559）",
+    "page_era_risorgimento": "意大利统一之路（1848–1871）",
+    "page_quest": "意大利历史路线",
+    "page_route_desc": "先看清当年谁统治哪里，再把真实事件标在那个时代的疆界上。"
   },
   "chronicle": {
     "summary_tpl": "本次历史手账（{from}–{to}）· 展开 {n} 站纪实与地图跳转",

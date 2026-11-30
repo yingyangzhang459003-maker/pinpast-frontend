@@ -92,3 +92,32 @@ test('City Blitz Rome: zoomed opening view, free zoom-out, 0.1 km total error, 3
     test.info().annotations.push({ type: 'note', description: 'mock server: /c/ OG share card is covered by worker/test/og.test.ts' });
   }
 });
+
+// V4 CP9.1: generic per-page cards for non-/c/ pages. Real Worker only; the mock server serves the bare shell
+// (covered by worker/test/og.test.ts).
+test('real Worker: /, /zh/ and /zh/q/city-rome carry og:image, og:locale and their own canonical', async ({ request }) => {
+  const base = process.env.E2E_BASE_URL || '';
+  test.skip(!base || /:4174\b/.test(base), 'mock server: generic OG cards are covered by worker/test/og.test.ts');
+  const cases: Array<[string, string, string, string]> = [
+    ['/', 'en', 'en_US', 'default'],
+    ['/zh/', 'zh-Hans', 'zh_CN', 'default'],
+    ['/zh/q/city-rome', 'zh-Hans', 'zh_CN', 'rome'],
+  ];
+  for (const [p, htmlLang, locale, image] of cases) {
+    const res = await request.get(p, { headers: { 'If-None-Match': '"stale"' } });
+    expect(res.status(), p).toBe(200);
+    expect(res.headers()['etag'], p).toBeUndefined();
+    const html = await res.text();
+    const origin = new URL(res.url()).origin;
+    expect(html, p).toContain(`<html lang="${htmlLang}"`);
+    expect(html, p).toContain(`<meta property="og:locale" content="${locale}">`);
+    expect(html, p).toContain(`<meta property="og:image" content="${origin}/img/og/${image}.png">`);
+    expect(html, p).toContain('name="twitter:card" content="summary_large_image"');
+    const canon = [...html.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]);
+    expect(canon, p).toEqual([`${origin}${p}`]);
+  }
+  // Static assets keep their own response (never rewritten by the Worker).
+  const js = await request.get('/js/app.js');
+  expect(js.status()).toBe(200);
+  expect(js.headers()['content-type'] || '').toContain('javascript');
+});
