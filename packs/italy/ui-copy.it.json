@@ -421,5 +421,39 @@
     "to3": "Eserciti stranieri varcano le Alpi: le guerre d'Italia portano re e imperatori a sud.",
     "to4": "Due secoli dopo, sotto i nuovi re Borbone, gli scavi riportano alla luce una città sepolta dal Vesuvio.",
     "to5": "Dopo che Napoleone ha ridisegnato la mappa, i volontari salpano per unire l'Italia."
+  },
+  "duel": {
+    "hud_tpl": "Punteggio da battere: {score}",
+    "ghost_label": "Segnaposto dello sfidante",
+    "ghost_line_tpl": "Sfidante: {km} km · {pts} pt",
+    "verdict_ahead_tpl": "Avanti di {km} km · +{pts} pt",
+    "verdict_behind_tpl": "Indietro di {km} km · -{pts} pt",
+    "verdict_tie": "Pari in questo turno",
+    "near_miss_tpl": "Per un soffio: {km} km dal punto",
+    "proof_tpl": "Aperta da {opens} · completata da {finishes}",
+    "proof_opens_tpl": "Aperta da {opens}",
+    "rematch_title": "Rivincita",
+    "copy_btn": "Copia testo del duello",
+    "next_btn": "Prossimo duello",
+    "share_win_tpl": "Duello vinto: {you} a {from}",
+    "share_lose_tpl": "Duello perso, per ora: {you} a {from}",
+    "share_tie_tpl": "Duello in parità: {you} a {from}",
+    "share_round_tpl": "T{i}: {delta} km rispetto allo sfidante",
+    "share_link_tpl": "Tocca a te, batti il mio punteggio: {url}",
+    "taunt": {
+      "1": "Il Consiglio del Doge ha esaminato i tuoi segnaposto e chiede la rivincita.",
+      "2": "Un messaggero sulla Via Appia sta già tornando con la tua prossima sfida.",
+      "3": "I cartografi veneziani ridisegnavano spesso le loro carte. Un altro giro?",
+      "4": "I Medici lo chiamerebbero uno scambio equo. Alziamo la posta?",
+      "5": "Le pietre miliari romane contano ancora. Tocca a te.",
+      "6": "Garibaldi ha attraversato la penisola. Un altro giro lo puoi fare."
+    }
+  },
+  "inbox": {
+    "title": "Le tue sfide",
+    "row_tpl_one": "La tua sfida {code}: {n} nuova partita ({wins} battuti, {losses} ti hanno superato)",
+    "row_tpl_other": "La tua sfida {code}: {n} nuove partite ({wins} battuti, {losses} ti hanno superato)",
+    "open_btn": "Apri classifica",
+    "dismiss_btn": "Ignora"
   }
 }

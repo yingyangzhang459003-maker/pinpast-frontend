@@ -421,5 +421,39 @@
     "to3": "外国大军翻越阿尔卑斯山：意大利战争把国王和皇帝引向南方。",
     "to4": "两个世纪后，在新登基的波旁王朝国王治下，人们挖出了一座被维苏威火山掩埋的城市。",
     "to5": "拿破仑重画地图之后，志愿军扬帆出发，去统一意大利。"
+  },
+  "duel": {
+    "hud_tpl": "目标分数：{score}",
+    "ghost_label": "挑战者的标记",
+    "ghost_line_tpl": "挑战者：相差 {km} 公里 · {pts} 分",
+    "verdict_ahead_tpl": "领先 {km} 公里 · +{pts} 分",
+    "verdict_behind_tpl": "落后 {km} 公里 · -{pts} 分",
+    "verdict_tie": "这一题与挑战者打平",
+    "near_miss_tpl": "差一点：离正确位置 {km} 公里",
+    "proof_tpl": "已打开：{opens} 人 · 已完成：{finishes} 人",
+    "proof_opens_tpl": "已打开：{opens} 人",
+    "rematch_title": "再来一局",
+    "copy_btn": "复制对决文字",
+    "next_btn": "下一场对决",
+    "share_win_tpl": "对决获胜：{you} 比 {from}",
+    "share_lose_tpl": "对决暂时落后：{you} 比 {from}",
+    "share_tie_tpl": "对决打平：{you} 比 {from}",
+    "share_round_tpl": "第 {i} 题：比挑战者 {delta} 公里",
+    "share_link_tpl": "轮到你了，来挑战我：{url}",
+    "taunt": {
+      "1": "总督议会审阅了你的标记，请求再赛一局。",
+      "2": "阿庇亚古道上的信使已经快马加鞭，送来下一封战书。",
+      "3": "威尼斯的制图师也常常重画海图。再来一轮？",
+      "4": "美第奇家族会说这是一笔公平的交易。要不要加点筹码？",
+      "5": "罗马的里程碑还在计数。轮到你了。",
+      "6": "加里波第走遍了整个半岛，你再走一轮不在话下。"
+    }
+  },
+  "inbox": {
+    "title": "挑战收件箱",
+    "row_tpl_one": "你的挑战 {code}：新增 {n} 人完成（累计你赢 {wins} 人，{losses} 人超过你）",
+    "row_tpl_other": "你的挑战 {code}：新增 {n} 人完成（累计你赢 {wins} 人，{losses} 人超过你）",
+    "open_btn": "查看挑战榜",
+    "dismiss_btn": "忽略"
   }
 }

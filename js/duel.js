@@ -1,0 +1,289 @@
+/**
+ * V4 CP4 friend duels: challenger ghost pin + round verdict during a /c/{code} run, a target-score HUD pill,
+ * social proof + podium on the challenge landing, a rematch card on the result page, and the Home challenger
+ * inbox. Injected on demand by app.js (_loadDuel); never referenced by index.html. css/duel.css is injected here.
+ * The challenger's coordinates arrive only after your own guess is scored (POST /api/guess ghost); the HUD shows
+ * the target score only, never a location.
+ * New file (not upstream code). GPL-3.0, see LICENSE.
+ */
+(function (root) {
+  'use strict';
+
+  const NEAR_MISS_KM = 35;
+  const TAUNTS = 6;
+  const MEDALS = ['', '\u{1F947}', '\u{1F948}', '\u{1F949}'];
+
+  // ---------- pure helpers (unit-tested in tests/unit/duel.test.mjs) ----------
+  const r1 = (x) => Math.round(Number(x) * 10) / 10;
+  const fmtKm = (x) => r1(x).toFixed(1);
+
+  // Points decide the round (the score is the sum of points); km breaks a points tie.
+  function roundVerdict(youKm, youPts, ghostKm, ghostPts) {
+    const km = r1(Math.abs(r1(youKm) - r1(ghostKm)));
+    const pts = Math.abs(Math.round(Number(youPts) || 0) - Math.round(Number(ghostPts) || 0));
+    let state = 'tie';
+    if (pts > 0) state = Number(youPts) > Number(ghostPts) ? 'ahead' : 'behind';
+    else if (km > 0) state = r1(youKm) < r1(ghostKm) ? 'ahead' : 'behind';
+    return { state, km_delta: km, pts_delta: pts };
+  }
+
+  function isNearMiss(km) {
+    if (km === null || km === undefined || km === '') return false;
+    const n = Number(km);
+    return Number.isFinite(n) && n >= 0 && n < NEAR_MISS_KM;
+  }
+
+  function hash(s) {
+    let x = 2166136261;
+    for (const ch of String(s)) x = Math.imul(x ^ ch.codePointAt(0), 16777619) >>> 0;
+    return x;
+  }
+
+  // Same (outcome, seed) → same taunt key; the seed is usually the challenge code.
+  function pickTaunt(outcome, seed) {
+    return `duel.taunt.${(hash(`${outcome || 'tie'}|${seed || ''}`) % TAUNTS) + 1}`;
+  }
+
+  const signed = (x) => (x > 0 ? `+${fmtKm(x)}` : fmtKm(x));
+
+  // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, youKms?, fromKms? }
+  function buildDuelShare(ctx) {
+    const t = ctx.t;
+    const head = { win: 'duel.share_win_tpl', lose: 'duel.share_lose_tpl', tie: 'duel.share_tie_tpl' }[ctx.outcome] || 'duel.share_tie_tpl';
+    const lines = [t(head, { you: ctx.youTotal, from: ctx.fromTotal })];
+    if (ctx.emoji) lines.push(ctx.emoji);
+    const yk = ctx.youKms || [];
+    const fk = ctx.fromKms || [];
+    if (yk.length && fk.length === yk.length) {
+      yk.forEach((km, i) => lines.push(t('duel.share_round_tpl', { i: i + 1, delta: signed(r1(km) - r1(fk[i])) })));
+    }
+    lines.push(t('duel.share_link_tpl', { url: `${String(ctx.base || '').replace(/\/+$/, '')}/c/${ctx.code}` }));
+    return lines.join('\n');
+  }
+
+  // /api/me/challenges → rows with unseen finishes (most unseen first, at most 3) for the Home inbox card.
+  function inboxSummary(list) {
+    const items = (list && Array.isArray(list.challenges) ? list.challenges : Array.isArray(list) ? list : [])
+      .filter((c) => c && c.code && Number(c.unseen) > 0)
+      .map((c) => ({ code: c.code, n: Number(c.unseen) || 0, wins: Number(c.wins) || 0, losses: Number(c.losses) || 0, ties: Number(c.ties) || 0 }));
+    items.sort((a, b) => b.n - a.n);
+    return { total: items.reduce((s, c) => s + c.n, 0), rows: items.slice(0, 3) };
+  }
+
+  // Bounding box of every finite world point (guess, answer, ghost) so the reveal frame keeps all of them visible.
+  function ghostFrameBox(points) {
+    const ps = (points || []).filter((p) => p && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (!ps.length) return null;
+    return {
+      x0: Math.min(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)),
+      x1: Math.max(...ps.map((p) => p.x)), y1: Math.max(...ps.map((p) => p.y)),
+    };
+  }
+
+  // Landing social proof: real counts only; nothing when nobody opened yet.
+  function proofLine(c) {
+    const opens = Math.max(0, Number(c && c.opens) || 0);
+    const finishes = Math.max(0, Number(c && c.finishes) || 0);
+    if (!opens) return null;
+    return finishes ? { key: 'duel.proof_tpl', vars: { opens, finishes } } : { key: 'duel.proof_opens_tpl', vars: { opens } };
+  }
+
+  // Podium place (1–3, ties share a place, 0 = none) for each friend row; friends arrive sorted desc.
+  function podium(friends) {
+    const totals = (friends || []).map((f) => Number(f && f.total) || 0);
+    return totals.map((x) => {
+      const place = new Set(totals.filter((y) => y > x)).size + 1;
+      return place <= 3 ? place : 0;
+    });
+  }
+
+  function nextDuelPath(dailyPlayed) {
+    return dailyPlayed ? '/q/italy-warmup' : '/daily';
+  }
+
+  function reducedMotion() {
+    try { return Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; }
+  }
+
+  // ---------- DOM (app = the atlas controller) ----------
+  const t = (k, v) => root.PP_COPY.t(k, v);
+  const quiet = (p) => { if (p && typeof p.catch === 'function') p.catch(() => {}); };
+
+  function ensureCss() {
+    if (!root.document || root.document.getElementById('duel-css')) return;
+    const link = root.document.createElement('link');
+    link.id = 'duel-css';
+    link.rel = 'stylesheet';
+    link.href = '/css/duel.css';
+    root.document.head.appendChild(link);
+  }
+
+  function decorateLanding(app, c) {
+    ensureCss();
+    const section = root.document.querySelector('.challenge-landing');
+    if (!section) return;
+    app._duelFrom = { code: c.code, from_total: c.from_total };
+    const p = proofLine(c);
+    if (p && !section.querySelector('#duel-proof')) {
+      const line = app.h('p', { class: 'small duel-proof', id: 'duel-proof', 'data-opens': p.vars.opens, 'data-finishes': p.vars.finishes || 0 }, t(p.key, p.vars));
+      const sub = section.querySelector('h1 + p');
+      if (sub) sub.after(line);
+      else section.append(line);
+    }
+    // Podium: data attribute + CSS medal only, so the #friend-board rows keep their exact text and structure.
+    const rows = [...section.querySelectorAll('#friend-board > li:not(.muted)')];
+    const places = podium(c.friends || []);
+    rows.forEach((li, i) => {
+      if (places[i]) {
+        li.dataset.podium = String(places[i]);
+        li.setAttribute('data-medal', MEDALS[places[i]]);
+      }
+    });
+  }
+
+  function startRun(app, q) {
+    ensureCss();
+    const from = app._duelFrom;
+    const vf = app._id('viewport-frame');
+    const old = app._id('duel-hud');
+    if (old) old.remove();
+    if (!vf || !from || from.code !== q.code || from.from_total === undefined || from.from_total === null) return;
+    vf.append(app.h('div', { class: 'duel-hud', id: 'duel-hud', role: 'status' }, t('duel.hud_tpl', { score: from.from_total })));
+  }
+
+  function drawGhost(app, guess, ans, reveal, ghost) {
+    const g = app.grpChallenge;
+    const gw = app.geoToWorld(ghost.lat, ghost.lng);
+    const s = app._pxPerWorld();
+    const grp = app._svgNode('g', { class: 'duel-ghost' }, g);
+    if (root.PP_GEO && reveal && reveal.answer) {
+      const pts = root.PP_GEO.greatCircle({ lat: ghost.lat, lng: ghost.lng }, reveal.answer, 48).map((p) => app.geoToWorld(p.lat, p.lng));
+      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join('');
+      app._svgNode('path', { class: `ghost-arc${reducedMotion() ? '' : ' is-drawn'}`, d, pathLength: 1, 'data-sw': 1.8, 'stroke-width': (1.8 / s).toFixed(3) }, grp);
+    }
+    app._svgNode('circle', { class: 'pin ghost-pin', cx: gw.x, cy: gw.y, 'data-r': 7, r: 7 / s, role: 'img', 'aria-label': t('duel.ghost_label') }, grp);
+    // Keep the answer + your pin drawn above the ghost.
+    if (g.firstChild !== grp) g.insertBefore(grp, g.firstChild);
+    const box = ghostFrameBox([guess, ans, gw]);
+    if (box && typeof app.frameBox === 'function') {
+      const min = typeof app._fxMinRevealSpan === 'function' ? app._fxMinRevealSpan(reveal.answer.lat, reveal.answer.lng) : 0;
+      app.frameBox(box.x0, box.y0, box.x1, box.y1, !reducedMotion(), min);
+    }
+    return gw;
+  }
+
+  function onReveal(app, q, guess, ans, reveal, ghost) {
+    if (!ghost || !Number.isFinite(Number(ghost.lat)) || !Number.isFinite(Number(ghost.lng))) return null;
+    if (app.challenge !== q || !q.answered || app._id('duel-round')) return null;
+    ensureCss();
+    drawGhost(app, guess, ans, reveal, ghost);
+    const v = roundVerdict(reveal.km, reveal.pts, ghost.km, ghost.pts);
+    (q.duel = q.duel || [])[q.idx] = v.state;
+    const box = app._id('reveal-box');
+    if (box) {
+      const key = { ahead: 'duel.verdict_ahead_tpl', behind: 'duel.verdict_behind_tpl', tie: 'duel.verdict_tie' }[v.state];
+      const lines = [
+        app.h('p', { class: 'small duel-ghost-line' }, t('duel.ghost_line_tpl', { km: fmtKm(ghost.km), pts: Math.round(Number(ghost.pts) || 0) })),
+        app.h('p', { class: `duel-verdict is-${v.state}`, id: 'duel-verdict', 'data-state': v.state }, t(key, { km: fmtKm(v.km_delta), pts: v.pts_delta })),
+      ];
+      if (isNearMiss(reveal.km)) lines.push(app.h('p', { class: 'small duel-near', id: 'duel-near' }, t('duel.near_miss_tpl', { km: fmtKm(reveal.km) })));
+      const verdict = box.querySelector('.verdict');
+      const wrap = app.h('div', { class: 'duel-round', id: 'duel-round' }, ...lines);
+      if (verdict && verdict.nextSibling) box.insertBefore(wrap, verdict.nextSibling);
+      else box.append(wrap);
+    }
+    const S = root.PP_SFX;
+    if (S && typeof S.play === 'function' && !(typeof S.isMuted === 'function' && S.isMuted()) && v.state !== 'tie') {
+      try { S.play(v.state === 'ahead' ? 'seal' : 'paper'); } catch (_) {}
+    }
+    return v;
+  }
+
+  async function copyText(app, text) {
+    const nav = root.navigator || {};
+    if (nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try {
+        await nav.clipboard.writeText(text);
+        app.toast(t('result.copied'));
+        return 'copied';
+      } catch (_) {}
+    }
+    const r = root.PP_SHARE ? await root.PP_SHARE.share({ text }) : 'failed';
+    if (r === 'copied') app.toast(t('result.copied'));
+    return r;
+  }
+
+  function renderResult(app, q, res) {
+    ensureCss();
+    const hud = app._id('duel-hud');
+    if (hud) hud.remove();
+    const result = app._id('result');
+    if (!result || !q || !q.code || app._id('duel-rematch')) return null;
+    const cmp = res.challenge_compare || null;
+    const outcome = cmp ? cmp.outcome : 'tie';
+    const fromTotal = cmp ? cmp.from_total : (app._duelFrom && app._duelFrom.from_total);
+    // Share the player's OWN challenge code for this run, so the next friend duels them (A -> B -> C chain).
+    const shareCode = (res && res.challenge_code) || q.code;
+    const base = root.PP_SHARE ? root.PP_SHARE.challengeUrl(app.brand, shareCode, app.isDev()).replace(/\/c\/[^/]*$/, '') : '';
+    const text = buildDuelShare({
+      t, code: shareCode, base, youTotal: res.total, fromTotal, emoji: res.emoji, outcome,
+      youKms: res.kms, fromKms: cmp && Array.isArray(cmp.from_kms) ? cmp.from_kms : null,
+    });
+    const copy = app.h('button', { type: 'button', class: 'btn primary', id: 'duel-copy' }, t('duel.copy_btn'));
+    copy.addEventListener('click', () => copyText(app, text));
+    const todayDaily = q.kind === 'daily' && q.date === app.playDate();
+    const next = app.h('a', { href: nextDuelPath(todayDaily), 'data-route': '', class: 'btn secondary', id: 'duel-next' }, t('duel.next_btn'));
+    if (!todayDaily && root.PP_API) {
+      root.PP_API.get('/api/daily', { pack: app.pack.id, d: app.playDate() })
+        .then((run) => { if (run && run.played) next.setAttribute('href', nextDuelPath(true)); })
+        .catch(() => {});
+    }
+    const card = app.h('section', { class: 'duel-rematch', id: 'duel-rematch', 'data-outcome': outcome },
+      app.h('h2', {}, t('duel.rematch_title')),
+      app.h('p', { class: 'duel-taunt', id: 'duel-taunt' }, t(pickTaunt(outcome, q.code))),
+      app.h('div', { class: 'duel-actions' }, copy, next));
+    // Outside and after .result-actions (its first-row ids stay buddy / calendar / map).
+    const row = result.querySelector('.result-actions');
+    const anchor = result.querySelector('.cal-box') || row;
+    if (anchor && anchor.parentNode === result) result.insertBefore(card, anchor.nextSibling);
+    else result.append(card);
+    return card;
+  }
+
+  function markSeen(code) {
+    if (root.PP_API) quiet(root.PP_API.post('/api/me/challenges/seen', code ? { code } : {}));
+  }
+
+  function renderInbox(app, data) {
+    const sum = inboxSummary(data);
+    const view = app._id('view');
+    if (!sum.rows.length || !view || app._id('home-inbox')) return null;
+    ensureCss();
+    const card = app.h('section', { class: 'panel home-inbox', id: 'home-inbox', 'aria-live': 'polite' }, app.h('h2', {}, t('inbox.title')));
+    for (const r of sum.rows) {
+      const open = app.h('a', { href: `/c/${r.code}`, 'data-route': '', class: 'btn secondary inbox-open' }, t('inbox.open_btn'));
+      open.addEventListener('click', () => markSeen(r.code));
+      const dismiss = app.h('button', { type: 'button', class: 'btn link inbox-dismiss' }, t('inbox.dismiss_btn'));
+      const row = app.h('div', { class: 'inbox-row', 'data-code': r.code },
+        app.h('p', {}, t('inbox.row_tpl', { code: r.code, n: r.n, wins: r.wins, losses: r.losses })),
+        app.h('div', { class: 'inbox-actions' }, open, dismiss));
+      dismiss.addEventListener('click', () => {
+        markSeen(r.code);
+        row.remove();
+        if (!card.querySelector('.inbox-row')) card.remove();
+      });
+      card.append(row);
+    }
+    const home = view.querySelector('.panel.home');
+    if (home) home.after(card);
+    else view.prepend(card);
+    return card;
+  }
+
+  const PP_DUEL = {
+    NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, inboxSummary, ghostFrameBox,
+    proofLine, podium, nextDuelPath, decorateLanding, startRun, onReveal, renderResult, renderInbox,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PP_DUEL;
+  if (typeof window !== 'undefined') root.PP_DUEL = PP_DUEL;
+})(typeof window !== 'undefined' ? window : globalThis);

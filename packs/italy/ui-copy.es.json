@@ -421,5 +421,39 @@
     "to3": "Ejércitos extranjeros cruzan los Alpes: las guerras de Italia traen reyes y emperadores al sur.",
     "to4": "Dos siglos después, bajo los nuevos reyes Borbones, se desentierra una ciudad sepultada por el Vesubio.",
     "to5": "Después de que Napoleón redibujara el mapa, los voluntarios zarpan para unir Italia."
+  },
+  "duel": {
+    "hud_tpl": "Puntuación a batir: {score}",
+    "ghost_label": "Marcador del rival",
+    "ghost_line_tpl": "Rival: {km} km · {pts} pts",
+    "verdict_ahead_tpl": "Por delante {km} km · +{pts} pts",
+    "verdict_behind_tpl": "Por detrás {km} km · -{pts} pts",
+    "verdict_tie": "Empate en esta ronda",
+    "near_miss_tpl": "Casi: a {km} km del lugar",
+    "proof_tpl": "Abierto por {opens} · terminado por {finishes}",
+    "proof_opens_tpl": "Abierto por {opens}",
+    "rematch_title": "Revancha",
+    "copy_btn": "Copiar texto del duelo",
+    "next_btn": "Siguiente duelo",
+    "share_win_tpl": "Duelo ganado: {you} a {from}",
+    "share_lose_tpl": "Duelo perdido, por ahora: {you} a {from}",
+    "share_tie_tpl": "Duelo empatado: {you} a {from}",
+    "share_round_tpl": "R{i}: {delta} km frente al rival",
+    "share_link_tpl": "Te toca, supera mi puntuación: {url}",
+    "taunt": {
+      "1": "El consejo del Dux ha revisado tus marcadores y pide la revancha.",
+      "2": "Un mensajero en la Via Appia ya vuelve con tu próximo desafío.",
+      "3": "Los cartógrafos venecianos redibujaban sus cartas a menudo. ¿Otra ronda?",
+      "4": "Los Médici lo llamarían un trato justo. ¿Subimos la apuesta?",
+      "5": "Los miliarios romanos siguen contando. Te toca.",
+      "6": "Garibaldi cruzó la península. Una ronda más está a tu alcance."
+    }
+  },
+  "inbox": {
+    "title": "Tus desafíos",
+    "row_tpl_one": "Tu desafío {code}: {n} partida nueva ({wins} ganadas, {losses} te superaron)",
+    "row_tpl_other": "Tu desafío {code}: {n} partidas nuevas ({wins} ganadas, {losses} te superaron)",
+    "open_btn": "Abrir clasificación",
+    "dismiss_btn": "Descartar"
   }
 }

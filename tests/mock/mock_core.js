@@ -109,7 +109,7 @@
       const items = def.ids.map(qitem);
       const base = { run_id: def.rid, kind: def.kind, n: items.length, items, played };
       if (!played) {
-        base.token = token({ v: 1, rid: def.rid, uid: u.uid, nonce: rand(16, CROCKFORD), n: items.length, i: 0, kms: [], pts: [], fast: 0, ch: ch || null, iat: t, ts: t, exp: t + 2 * 3600000 });
+        base.token = token({ v: 1, rid: def.rid, uid: u.uid, nonce: rand(16, CROCKFORD), n: items.length, i: 0, kms: [], pts: [], gl: [], fast: 0, ch: ch || null, iat: t, ts: t, exp: t + 2 * 3600000 });
       } else base.token = null;
       return base;
     }
@@ -175,14 +175,18 @@
         }
         const def = runDef(p.rid);
         const gk = `${p.nonce}:${b.idx}`;
-        if (st.guesses[gk]) return err(409, 'ALREADY_GUESSED', 'err.already_played', { reveal: st.guesses[gk] });
+        // V4 CP4: the challenger's pin for this round, only on a challenge run by someone else.
+        const gc = p.ch && st.challenges[p.ch];
+        const gp = gc && gc.uid !== u.uid && gc.pins && gc.pins[b.idx];
+        const ghost = gp ? { lat: gp[0], lng: gp[1], km: gc.kms[b.idx], pts: gc.pts[b.idx] } : undefined;
+        if (st.guesses[gk]) return err(409, 'ALREADY_GUESSED', 'err.already_played', { reveal: st.guesses[gk], ghost });
         const rv = reveal(bank.get(def.ids[b.idx]), b);
         st.guesses[gk] = rv;
         const t = now();
         const fast = p.fast | (t - p.ts < 1500 ? 1 << b.idx : 0);
-        const next = Object.assign({}, p, { i: p.i + 1, kms: p.kms.concat(rv.km), pts: p.pts.concat(rv.pts), fast, ts: t });
+        const next = Object.assign({}, p, { i: p.i + 1, kms: p.kms.concat(rv.km), pts: p.pts.concat(rv.pts), gl: (p.gl || []).concat([[b.lat, b.lng]]), fast, ts: t });
         save();
-        return ok({ reveal: rv, next_token: token(next), done: next.i === next.n });
+        return ok({ reveal: rv, next_token: token(next), done: next.i === next.n, ghost });
       }],
       ['POST', /^\/api\/finish$/, (u, m, q, b) => {
         const [p, e] = readToken(b.token, u.uid);
@@ -211,12 +215,14 @@
           streak = { cur: s.cur, best: s.best, shield_used: false };
         }
         const chal = challengeFor(u.uid, p.rid, total, emoji, def);
+        if (!chal.pins) Object.assign(chal, { pins: p.gl || [], kms: p.kms, pts: p.pts });
         let compare = null;
         const chCode = b.challenge || p.ch;
         if (chCode && st.challenges[chCode] && st.challenges[chCode].uid !== u.uid) {
           const c = st.challenges[chCode];
-          c.plays[u.uid] = { total, emoji };
+          c.plays[u.uid] = { total, emoji, seen: false };
           compare = { from_total: c.from_total, you_total: total, outcome: total > c.from_total ? 'win' : total < c.from_total ? 'lose' : 'tie' };
+          if (c.kms) compare.from_kms = c.kms;
         }
         const res = {
           run_id: p.rid, total, max, kms: p.kms, emoji, ranked, percentile,
@@ -237,8 +243,33 @@
         if (!c) return err(404, 'NOT_FOUND', 'err.not_found');
         c.opens[u.uid] = 1;
         save();
-        const friends = Object.entries(c.plays).map(([uid, r]) => ({ total: r.total, emoji: r.emoji, is_you: uid === u.uid }));
-        return ok({ code: c.code, run_id: c.rid, kind: c.kind, slug: c.slug, date: c.date, from_total: c.from_total, from_emoji: c.from_emoji, friends, you_played: Boolean(c.plays[u.uid]) || c.uid === u.uid });
+        const friends = Object.entries(c.plays).map(([uid, r]) => ({ total: r.total, emoji: r.emoji, is_you: uid === u.uid }))
+          .sort((a, b) => b.total - a.total).slice(0, 20);
+        return ok({
+          code: c.code, run_id: c.rid, kind: c.kind, slug: c.slug, date: c.date, from_total: c.from_total, from_emoji: c.from_emoji, friends,
+          you_played: Boolean(c.plays[u.uid]) || c.uid === u.uid, opens: Object.keys(c.opens).length, finishes: Object.keys(c.plays).length,
+        });
+      }],
+      // V4 CP4 challenger inbox (owner view; wins = friends below the owner's total).
+      ['GET', /^\/api\/me\/challenges$/, (u) => {
+        const mineC = Object.values(st.challenges).filter((c) => c.uid === u.uid).slice(-10).reverse();
+        const challenges = mineC.map((c) => {
+          const plays = Object.values(c.plays);
+          return {
+            code: c.code, run_id: c.rid, kind: c.kind, slug: c.slug, date: c.date, score: c.from_total, emoji: c.from_emoji,
+            opens: Object.keys(c.opens).length, finishes: plays.length, unseen: plays.filter((r) => !r.seen).length,
+            wins: plays.filter((r) => r.total < c.from_total).length, losses: plays.filter((r) => r.total > c.from_total).length,
+            ties: plays.filter((r) => r.total === c.from_total).length,
+          };
+        });
+        return ok({ challenges, total_unseen: challenges.reduce((s, c) => s + c.unseen, 0) });
+      }],
+      ['POST', /^\/api\/me\/challenges\/seen$/, (u, m, q, b) => {
+        for (const c of Object.values(st.challenges)) {
+          if (c.uid === u.uid && (!b.code || b.code === c.code)) Object.values(c.plays).forEach((r) => { r.seen = true; });
+        }
+        save();
+        return ok({ ok: true });
       }],
       ['GET', /^\/api\/atlas\/events$/, (u, m, q) => {
         const from = Number(q.get('from'));

@@ -421,5 +421,39 @@
     "to3": "Fremde Heere überqueren die Alpen: Die Italienkriege bringen Könige und Kaiser nach Süden.",
     "to4": "Zwei Jahrhunderte später, unter neuen Bourbonen-Königen, legen Ausgräber eine vom Vesuv verschüttete Stadt frei.",
     "to5": "Nachdem Napoleon die Karte neu gezeichnet hat, stechen Freiwillige in See, um Italien zu einen."
+  },
+  "duel": {
+    "hud_tpl": "Zu schlagen: {score}",
+    "ghost_label": "Pin der Herausforderung",
+    "ghost_line_tpl": "Herausforderer: {km} km · {pts} Pkt.",
+    "verdict_ahead_tpl": "Vorn um {km} km · +{pts} Pkt.",
+    "verdict_behind_tpl": "Hinten um {km} km · -{pts} Pkt.",
+    "verdict_tie": "Gleichstand in dieser Runde",
+    "near_miss_tpl": "Knapp daneben: {km} km vom Ziel",
+    "proof_tpl": "Geöffnet: {opens} · beendet: {finishes}",
+    "proof_opens_tpl": "Geöffnet: {opens}",
+    "rematch_title": "Revanche",
+    "copy_btn": "Duelltext kopieren",
+    "next_btn": "Nächstes Duell",
+    "share_win_tpl": "Duell gewonnen: {you} zu {from}",
+    "share_lose_tpl": "Duell vorerst verloren: {you} zu {from}",
+    "share_tie_tpl": "Duell unentschieden: {you} zu {from}",
+    "share_round_tpl": "R{i}: {delta} km gegenüber Herausforderer",
+    "share_link_tpl": "Du bist dran, schlag meine Punkte: {url}",
+    "taunt": {
+      "1": "Der Rat des Dogen hat deine Pins geprüft und bittet um Revanche.",
+      "2": "Ein Bote auf der Via Appia reitet schon mit deiner nächsten Herausforderung zurück.",
+      "3": "Venezianische Kartografen zeichneten ihre Karten ständig neu. Noch eine Runde?",
+      "4": "Die Medici würden das einen fairen Handel nennen. Erhöhen wir den Einsatz?",
+      "5": "Die römischen Meilensteine zählen weiter. Du bist dran.",
+      "6": "Garibaldi hat die Halbinsel durchquert. Eine Runde mehr schaffst du auch."
+    }
+  },
+  "inbox": {
+    "title": "Herausforderungen",
+    "row_tpl_one": "Deine Herausforderung {code}: {n} neuer Abschluss ({wins} besiegt, {losses} waren besser)",
+    "row_tpl_other": "Deine Herausforderung {code}: {n} neue Abschlüsse ({wins} besiegt, {losses} waren besser)",
+    "open_btn": "Rangliste öffnen",
+    "dismiss_btn": "Ausblenden"
   }
 }

@@ -92,6 +92,33 @@
       return h(...args);
     }
 
+    // V4 CP4: js/duel.js (+ css/duel.css) is injected on demand only; every duel hook fails silently.
+    _loadDuel() {
+      if (root.PP_DUEL) return Promise.resolve(root.PP_DUEL);
+      if (!this._duelLoading) {
+        this._duelLoading = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = '/js/duel.js';
+          s.async = true;
+          s.onload = () => resolve(root.PP_DUEL);
+          s.onerror = () => { this._duelLoading = null; reject(new Error('duel')); };
+          document.head.appendChild(s);
+        });
+      }
+      return this._duelLoading;
+    }
+
+    _duel(fn, ...args) {
+      return this._loadDuel().then((D) => D[fn](this, ...args)).catch(() => null);
+    }
+
+    _duelInbox(seq) {
+      root.PP_API.get('/api/me/challenges').then((r) => {
+        if (r && r.total_unseen > 0 && seq === this._routeSeq) return this._duel('renderInbox', r);
+        return null;
+      }).catch(() => {});
+    }
+
     extLink(...args) {
       return extLink(...args);
     }
@@ -670,7 +697,10 @@
       let m;
       try {
         if (ch && playRoute) return await this.viewChallenge(ch.toUpperCase());
-        if (path === '/') return await this.viewHome(seq);
+        if (path === '/') {
+          this._duelInbox(seq);
+          return await this.viewHome(seq);
+        }
         if (path === '/daily') return await this.viewDaily();
         if (path === '/q') return await this.viewQuestList();
         if ((m = /^\/q\/([a-z0-9-]+)$/.exec(path))) return await this.viewQuest(m[1]);
@@ -1112,6 +1142,8 @@
         h('p', { class: 'emoji-line' }, c.from_emoji),
         c.you_played ? null : h('button', { type: 'button', class: 'btn primary', id: 'challenge-accept', onclick: accept }, t('challenge.start_cta')),
         h('h2', {}, t('challenge.friends_title')), board));
+      this._duelFrom = { code, from_total: c.from_total };
+      this._duel('decorateLanding', c);
       return null;
     }
 

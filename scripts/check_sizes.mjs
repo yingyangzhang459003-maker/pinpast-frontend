@@ -23,14 +23,15 @@ const first = size('index.html') + refs.reduce((s, r) => s + size(r), 0);
 rows.push(`first screen: index.html + ${refs.length} assets = ${first} B (limit ${LIMITS.first} B)`);
 if (first > LIMITS.first) failures.push(`first screen ${first} B > ${LIMITS.first} B`);
 // V2A-2: js/recap_video.js (Export 15s Video) and js/render_hook.js (?render=1) are lazy too.
-const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'data/italy/relief.webp'];
-const LAZY_LIMIT = { js: LIMITS.js, webp: 256 * KB };
+// V4 CP4: js/duel.js + css/duel.css (friend duels) are injected on demand by app.js / duel.js.
+const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'js/duel.js', 'css/duel.css', 'data/italy/relief.webp'];
+const LAZY_LIMIT = { js: LIMITS.js, css: 8 * KB, webp: 256 * KB };
 for (const rel of LAZY) {
   const ext = rel.split('.').pop();
   if (html.includes(`/${rel}`)) failures.push(`lazy asset ${rel} is referenced by index.html`);
   if (!fs.existsSync(path.join(ROOT, rel))) {
     // data/ is not in the repo (generated on the machine); only the JS lazy assets are mandatory.
-    if (ext === 'js') failures.push(`lazy asset ${rel} missing`);
+    if (ext === 'js' || ext === 'css') failures.push(`lazy asset ${rel} missing`);
     else rows.push(`lazy ${rel} not present in this checkout (skipped)`);
     continue;
   }

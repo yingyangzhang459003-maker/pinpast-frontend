@@ -421,5 +421,39 @@
     "to3": "Foreign armies cross the Alps: the Italian Wars bring kings and emperors south.",
     "to4": "Two centuries on, under new Bourbon kings, diggers uncover a city buried by Vesuvius.",
     "to5": "After Napoleon redraws the map, volunteers set sail to unite Italy."
+  },
+  "duel": {
+    "hud_tpl": "Score to beat: {score}",
+    "ghost_label": "Challenger's pin",
+    "ghost_line_tpl": "Challenger: {km} km · {pts} pts",
+    "verdict_ahead_tpl": "Ahead by {km} km · +{pts} pts",
+    "verdict_behind_tpl": "Behind by {km} km · -{pts} pts",
+    "verdict_tie": "Level with your challenger this round",
+    "near_miss_tpl": "Near miss: {km} km from the spot",
+    "proof_tpl": "Travelers who opened: {opens} · finished: {finishes}",
+    "proof_opens_tpl": "Travelers who opened: {opens}",
+    "rematch_title": "Rematch",
+    "copy_btn": "Copy duel text",
+    "next_btn": "Next duel",
+    "share_win_tpl": "Duel won: {you} vs {from}",
+    "share_lose_tpl": "Duel lost, for now: {you} vs {from}",
+    "share_tie_tpl": "Duel tied: {you} vs {from}",
+    "share_round_tpl": "R{i}: {delta} km vs challenger",
+    "share_link_tpl": "Your turn, beat my score: {url}",
+    "taunt": {
+      "1": "The Doge's council has reviewed your pins and requests a rematch.",
+      "2": "A messenger on the Via Appia is already riding back with your next challenge.",
+      "3": "Venetian mapmakers redrew their charts all the time. Ready for another round?",
+      "4": "The Medici would call this a fair trade. Shall we raise the stakes?",
+      "5": "The Roman milestones are still counting. Your move.",
+      "6": "Garibaldi crossed the peninsula. You can manage one more round."
+    }
+  },
+  "inbox": {
+    "title": "Challenger inbox",
+    "row_tpl_one": "Your challenge {code}: {n} new finish (you beat {wins}, {losses} beat you)",
+    "row_tpl_other": "Your challenge {code}: {n} new finishes (you beat {wins}, {losses} beat you)",
+    "open_btn": "Open scoreboard",
+    "dismiss_btn": "Dismiss"
   }
 }

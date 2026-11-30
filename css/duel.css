@@ -1,0 +1,32 @@
+/* V4 CP4 friend duels. Injected by js/duel.js only; never referenced by index.html. GPL-3.0, see LICENSE. */
+.ghost-pin { fill: rgba(75, 86, 132, 0.55); stroke: #f6efe2; stroke-width: 2; }
+.ghost-arc { fill: none; stroke: #4b5684; stroke-opacity: 0.7; stroke-dasharray: 0.012 0.01; stroke-linecap: round; }
+.ghost-arc.is-drawn { animation: duel-fade 420ms ease-out both; }
+@keyframes duel-fade { from { opacity: 0; } to { opacity: 1; } }
+.duel-hud {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6;
+  padding: 4px 12px; border-radius: 999px; font: 600 13px/1.4 var(--sans-stack);
+  background: rgba(246, 239, 226, 0.92); color: #3b4470; border: 1px solid rgba(75, 86, 132, 0.35);
+  box-shadow: 0 2px 6px rgba(43, 38, 34, 0.12); pointer-events: none; white-space: nowrap;
+}
+.duel-round { margin: 6px 0 10px; }
+.duel-round p { margin: 2px 0; }
+.duel-ghost-line { color: #4b5684; }
+.duel-verdict { font-weight: 600; }
+.duel-verdict.is-ahead { color: #2f6b3a; }
+.duel-verdict.is-behind { color: #8a5a2b; }
+.duel-near { color: var(--vermilion); }
+.duel-proof { color: var(--text-secondary); }
+#friend-board li[data-podium]::before { content: attr(data-medal) " "; }
+#friend-board li[data-podium="1"] { font-weight: 600; }
+.duel-rematch {
+  margin: 14px 0; padding: 12px 14px; border: 1px solid rgba(75, 86, 132, 0.3);
+  border-radius: var(--corner-radius); background: rgba(75, 86, 132, 0.06);
+}
+.duel-rematch h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.duel-taunt { font-style: italic; color: var(--text-secondary); }
+.duel-actions, .inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-inbox .inbox-row { padding: 6px 0; border-top: 1px solid var(--hairline); }
+.home-inbox .inbox-row:first-of-type { border-top: 0; }
+@media (max-width: 900px) { .duel-hud { top: 50px; left: 10px; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ghost-arc.is-drawn { animation: none; } }

@@ -94,6 +94,7 @@
         return;
       }
       this._syncChallengeScrubberState(true);
+      if (o.challengeCode && typeof this._duel === 'function') this._duel('startRun', this.challenge);
       window.PP_PACK.prefetch(this.challenge.items.map((i) => i.year));
       this.presentChallengeRound();
     }
@@ -101,6 +102,8 @@
     stopChallenge() {
       this._clearChallengeTimers();
       this.challenge = null;
+      const hud = this._id('duel-hud');
+      if (hud) hud.remove();
       if (this.grpChallenge) this.grpChallenge.textContent = '';
       const vf = this._id('viewport-frame');
       if (vf) vf.classList.remove('has-active-challenge', 'is-challenge-answered', 'is-challenge-finished');
@@ -251,6 +254,7 @@
       const guess = q.pending;
       let reveal;
       let res = null;
+      let ghost = null;
       try {
         res = await window.PP_API.post('/api/guess', {
           token: q.token,
@@ -259,10 +263,12 @@
           lng: Math.round(guess.lng * 1e5) / 1e5,
         });
         reveal = res.reveal;
+        ghost = res.ghost || null;
       } catch (e) {
         if (e.code === 'ALREADY_GUESSED' && e.detail && e.detail.reveal) {
           // First guess wins: show the stored result instead of the new click.
           reveal = e.detail.reveal;
+          ghost = e.detail.ghost || null;
           this.toast(t('err.already_played'));
         } else {
           q.busy = false;
@@ -289,6 +295,8 @@
       this._frameChallengeReveal(guess.x, guess.y, ans.x, ans.y, reveal.answer);
       this._renderChallengeAnsweredVerdict(reveal);
       if (typeof this._fxReveal === 'function') this._fxReveal(guess, ans, reveal);
+      // V4 CP4: the challenger's pin for this round (only on /c/{code} runs, only after your guess is scored).
+      if (ghost && q.code && typeof this._duel === 'function') this._duel('onReveal', q, guess, ans, reveal, ghost);
       this._syncChallengeMobileDock();
       const isMobile = Boolean(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
       const target = isMobile ? this._id('reveal-box') : this._id('btn-next');
@@ -468,6 +476,7 @@
         q.kind === 'daily' && res.streak ? h('p', { id: 'result-streak' }, t('result.streak_tpl', { n: res.streak.cur })) : null,
         res.ranked === false ? h('p', { class: 'small muted' }, t('result.unranked_note')) : null,
         h('div', { class: 'result-actions secondary-row' }, share, poster)));
+      if (q.code && typeof this._duel === 'function') this._duel('renderResult', q, res);
       if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
       this._syncChallengeMobileDock();

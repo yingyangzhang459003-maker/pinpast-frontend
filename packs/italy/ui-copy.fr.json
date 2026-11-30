@@ -421,5 +421,39 @@
     "to3": "Des armées étrangères franchissent les Alpes : les guerres d'Italie amènent rois et empereurs au sud.",
     "to4": "Deux siècles plus tard, sous de nouveaux rois Bourbons, on exhume une ville ensevelie par le Vésuve.",
     "to5": "Après que Napoléon a redessiné la carte, des volontaires prennent la mer pour unir l'Italie."
+  },
+  "duel": {
+    "hud_tpl": "Score à battre : {score}",
+    "ghost_label": "Épingle du challenger",
+    "ghost_line_tpl": "Challenger : {km} km · {pts} pts",
+    "verdict_ahead_tpl": "En tête de {km} km · +{pts} pts",
+    "verdict_behind_tpl": "En retard de {km} km · -{pts} pts",
+    "verdict_tie": "Égalité sur cette manche",
+    "near_miss_tpl": "Presque : {km} km du lieu",
+    "proof_tpl": "Ouvert par {opens} · terminé par {finishes}",
+    "proof_opens_tpl": "Ouvert par {opens}",
+    "rematch_title": "Revanche",
+    "copy_btn": "Copier le texte du duel",
+    "next_btn": "Duel suivant",
+    "share_win_tpl": "Duel gagné : {you} contre {from}",
+    "share_lose_tpl": "Duel perdu, pour l'instant : {you} contre {from}",
+    "share_tie_tpl": "Duel à égalité : {you} contre {from}",
+    "share_round_tpl": "M{i} : {delta} km face au challenger",
+    "share_link_tpl": "À toi de jouer, bats mon score : {url}",
+    "taunt": {
+      "1": "Le conseil du Doge a examiné vos épingles et demande une revanche.",
+      "2": "Un messager sur la Via Appia revient déjà avec votre prochain défi.",
+      "3": "Les cartographes vénitiens redessinaient sans cesse leurs cartes. Encore une manche ?",
+      "4": "Les Médicis parleraient d'un échange équitable. On fait monter les enchères ?",
+      "5": "Les bornes romaines comptent toujours. À vous de jouer.",
+      "6": "Garibaldi a traversé la péninsule. Une manche de plus, c'est faisable."
+    }
+  },
+  "inbox": {
+    "title": "Vos défis",
+    "row_tpl_one": "Votre défi {code} : {n} nouvelle partie ({wins} battus, {losses} vous ont dépassé)",
+    "row_tpl_other": "Votre défi {code} : {n} nouvelles parties ({wins} battus, {losses} vous ont dépassé)",
+    "open_btn": "Voir le classement",
+    "dismiss_btn": "Ignorer"
   }
 }
