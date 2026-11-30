@@ -140,7 +140,11 @@
       "warmup": "Italien-Warm-up",
       "quest": "Italien-Route",
       "countdown": "Reise-Countdown"
-    }
+    },
+    "total_err_tpl": "Gesamtabweichung: {km} km",
+    "err_ahead_tpl": "{km} km näher dran als dein Freund",
+    "err_behind_tpl": "{km} km weiter weg als dein Freund",
+    "err_tie": "Gleiche Gesamtabweichung wie dein Freund"
   },
   "rank": {
     "ladder": {
@@ -552,5 +556,17 @@
       "f05": "Napoleon",
       "f06": "Garibaldi"
     }
+  },
+  "og": {
+    "title_tpl": "{who} hat {score} Punkte bei {route}. Du bist dran?",
+    "who_anon": "Eine Reisebegleitung",
+    "who_camp_tpl": "{alias} ({camp})",
+    "desc_tpl": "Setze 5 Momente der italienischen Geschichte auf zeitgenössische Karten und vergleicht eure Punkte. Kostenlos, ohne Anmeldung. {brand}",
+    "route_daily": "den Daily 5",
+    "route_countdown": "dem Reise-Countdown",
+    "route_warmup": "dem Italien-Warm-up",
+    "route_quest": "einer Italien-Route",
+    "route_city_tpl": "City Blitz: {city}",
+    "image_alt_tpl": "{brand} Herausforderung: {route}"
   }
 }

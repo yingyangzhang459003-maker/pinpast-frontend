@@ -41,7 +41,18 @@ export async function waitReady(page: Page, opts?: { keepIntro?: boolean }) {
 
 // Places a pin at lat/lng (touch on the mobile project, mouse on desktop).
 export async function tapGeo(page: Page, info: TestInfo, lat: number, lng: number) {
-  const pt = await page.evaluate(([la, ln]) => (window as any).ppApp.geoToClient(la, ln), [lat, lng]);
+  // V4 CP7: City Blitz opens zoomed in; a far-away target (e.g. a deliberate miss) is off-screen, so zoom out
+  // first, the same as a player would.
+  const pt = await page.evaluate(([la, ln]) => {
+    const app = (window as any).ppApp;
+    let p = app.geoToClient(la, ln);
+    const r = app.svg.getBoundingClientRect();
+    if (p.x < r.left + 4 || p.x > r.right - 4 || p.y < r.top + 4 || p.y > r.bottom - 4) {
+      app._resetCamera(false);
+      p = app.geoToClient(la, ln);
+    }
+    return p;
+  }, [lat, lng]);
   if (isMobile(info)) await page.touchscreen.tap(pt.x, pt.y);
   else await page.mouse.click(pt.x, pt.y);
 }

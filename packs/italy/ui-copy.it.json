@@ -140,7 +140,11 @@
       "warmup": "Riscaldamento Italia",
       "quest": "Percorso Italia",
       "countdown": "Conto alla rovescia"
-    }
+    },
+    "total_err_tpl": "Errore totale: {km} km",
+    "err_ahead_tpl": "{km} km più vicino del tuo amico",
+    "err_behind_tpl": "{km} km più lontano del tuo amico",
+    "err_tie": "Stesso errore totale del tuo amico"
   },
   "rank": {
     "ladder": {
@@ -552,5 +556,17 @@
       "f05": "Napoleone",
       "f06": "Garibaldi"
     }
+  },
+  "og": {
+    "title_tpl": "{who} ha fatto {score} punti su {route}. Tocca a te?",
+    "who_anon": "Un compagno di viaggio",
+    "who_camp_tpl": "{alias} ({camp})",
+    "desc_tpl": "Piazza 5 momenti della storia italiana su mappe d'epoca e confrontate i punteggi. Gratis, senza registrazione. {brand}",
+    "route_daily": "il Daily 5 di oggi",
+    "route_countdown": "il conto alla rovescia del viaggio",
+    "route_warmup": "il riscaldamento sull'Italia",
+    "route_quest": "un percorso italiano",
+    "route_city_tpl": "City Blitz: {city}",
+    "image_alt_tpl": "Sfida {brand}: {route}"
   }
 }

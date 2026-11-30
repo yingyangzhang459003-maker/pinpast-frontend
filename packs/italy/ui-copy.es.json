@@ -140,7 +140,11 @@
       "warmup": "Calentamiento Italia",
       "quest": "Ruta Italia",
       "countdown": "Cuenta atrás"
-    }
+    },
+    "total_err_tpl": "Error total: {km} km",
+    "err_ahead_tpl": "{km} km más cerca que tu amigo",
+    "err_behind_tpl": "{km} km más lejos que tu amigo",
+    "err_tie": "Mismo error total que tu amigo"
   },
   "rank": {
     "ladder": {
@@ -552,5 +556,17 @@
       "f05": "Napoleón",
       "f06": "Garibaldi"
     }
+  },
+  "og": {
+    "title_tpl": "{who} sacó {score} en {route}. ¿Te toca?",
+    "who_anon": "Un compañero de viaje",
+    "who_camp_tpl": "{alias} ({camp})",
+    "desc_tpl": "Sitúa 5 momentos de la historia italiana en mapas de época y comparad puntuaciones. Gratis, sin registro. {brand}",
+    "route_daily": "el Daily 5 de hoy",
+    "route_countdown": "la cuenta atrás del viaje",
+    "route_warmup": "el calentamiento de Italia",
+    "route_quest": "una ruta por Italia",
+    "route_city_tpl": "City Blitz: {city}",
+    "image_alt_tpl": "Reto {brand}: {route}"
   }
 }

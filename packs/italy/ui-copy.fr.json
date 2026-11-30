@@ -140,7 +140,11 @@
       "warmup": "Échauffement Italie",
       "quest": "Parcours Italie",
       "countdown": "Compte à rebours"
-    }
+    },
+    "total_err_tpl": "Écart total : {km} km",
+    "err_ahead_tpl": "{km} km plus près que ton ami",
+    "err_behind_tpl": "{km} km plus loin que ton ami",
+    "err_tie": "Même écart total que ton ami"
   },
   "rank": {
     "ladder": {
@@ -552,5 +556,17 @@
       "f05": "Napoléon",
       "f06": "Garibaldi"
     }
+  },
+  "og": {
+    "title_tpl": "{who} a marqué {score} sur {route}. À toi ?",
+    "who_anon": "Un compagnon de voyage",
+    "who_camp_tpl": "{alias} ({camp})",
+    "desc_tpl": "Place 5 moments de l'histoire italienne sur des cartes d'époque, puis comparez vos scores. Gratuit, sans inscription. {brand}",
+    "route_daily": "le Daily 5 du jour",
+    "route_countdown": "le compte à rebours du voyage",
+    "route_warmup": "l'échauffement Italie",
+    "route_quest": "un parcours italien",
+    "route_city_tpl": "City Blitz : {city}",
+    "image_alt_tpl": "Défi {brand} : {route}"
   }
 }

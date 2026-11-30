@@ -128,7 +128,7 @@
       q.answered = false;
       this.grpChallenge.textContent = '';
       this.setYear(item.year, { immediate: true });
-      this._resetCamera(true);
+      this._routeCamera(q) || this._resetCamera(true);
       this._renderChallengeQuestionText();
       if (typeof this._tourDecorate === 'function') this._tourDecorate(item, q.idx);
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
@@ -404,6 +404,16 @@
       }
     }
 
+    // V4 CP7: City Blitz rounds open on the route's city / region; free zoom-out to all of Italy stays available.
+    _routeCamera(q) {
+      if (!q || q.kind !== 'quest' || !this.projector) return false;
+      const mobile = Boolean(window.matchMedia && window.matchMedia('(max-width: 480px)').matches);
+      const cam = routeView(q.slug, this.pack.view, (lat, lng) => this.projector.project(lat, lng), mobile);
+      if (!cam) return false;
+      this.setCamera(cam, true);
+      return true;
+    }
+
     _kindLabel() {
       const q = this.challenge;
       if (q.kind === 'daily') return t('result.kind.daily5');
@@ -465,6 +475,8 @@
       });
       const poster = h('button', { type: 'button', class: 'btn secondary', id: 'btn-poster' }, t('result.btn_poster'));
       poster.addEventListener('click', () => this._openQuizPoster());
+      const totalErr = sumKm(res.kms);
+      const delta = res.challenge_compare ? errDelta(res.kms, res.challenge_compare.from_kms) : null;
       let compare = null;
       if (res.challenge_compare) {
         const key = { win: 'challenge.compare_win', lose: 'challenge.compare_lose', tie: 'challenge.compare_tie' }[res.challenge_compare.outcome];
@@ -479,6 +491,9 @@
         calBox,
         h('p', { class: 'emoji-line', id: 'result-emoji', 'data-emoji': emoji }, emoji),
         h('p', { class: 'total', id: 'result-total' }, t('result.total_tpl', { total: res.total, max: res.max })),
+        totalErr === null ? null : h('p', { class: 'small', id: 'result-total-err', 'data-km': totalErr.toFixed(1) }, t('result.total_err_tpl', { km: totalErr.toFixed(1) })),
+        delta === null ? null : h('p', { class: 'small', id: 'result-err-delta', 'data-delta': delta.toFixed(1) },
+          delta === 0 ? t('result.err_tie') : t(delta > 0 ? 'result.err_ahead_tpl' : 'result.err_behind_tpl', { km: Math.abs(delta).toFixed(1) })),
         h('p', { class: 'rank-title', 'data-rank': res.rank_index }, t(`rank.ladder.${res.rank_index}`)),
         res.percentile === null || res.percentile === undefined ? null : h('p', { id: 'result-pct' }, t('result.percentile_tpl', { p: res.percentile })),
         q.kind === 'daily' && res.streak ? h('p', { id: 'result-streak' }, t('result.streak_tpl', { n: res.streak.cur })) : null,
@@ -503,12 +518,54 @@
     }
   }
 
+  // V4 CP7: City Blitz opening view (quest:city-* only). Centres from the Wikipedia REST summary coordinates
+  // (checked 2026-11-30); a box spans every city on the route. k stays inside pack.view min/max zoom.
+  const CITY_VIEWS = {
+    'city-rome': { box: [41.893, 12.483, 41.893, 12.483], k: 6 },
+    'city-florence': { box: [43.771, 11.254, 43.771, 11.254], k: 6 },
+    'city-venice': { box: [45.438, 12.336, 45.438, 12.336], k: 6 },
+    'city-south': { box: [38.111, 13.352, 40.836, 14.249] }, // Palermo .. Naples
+    'city-north': { box: [43.319, 7.676, 45.467, 11.343] }, // Siena, Genoa, Turin, Milan, Bologna
+  };
+
+  // Camera {k, x, y} for a route, or null (daily / countdown / warmup keep the default view).
+  // mobile: the bottom sheet covers the lower map, so the focus sits at 40 % of the height instead of 50 %.
+  function routeView(slug, view, project, mobile) {
+    const cfg = CITY_VIEWS[slug];
+    if (!cfg || !view || typeof project !== 'function') return null;
+    const a = project(cfg.box[0], cfg.box[1]);
+    const b = project(cfg.box[2], cfg.box[3]);
+    const w = Math.abs(b.x - a.x) * 1.6;
+    const hgt = Math.abs(b.y - a.y) * 1.6;
+    let k = cfg.k || Math.min(view.width / Math.max(w, 1), view.height / Math.max(hgt, 1));
+    k = Math.max(Math.max(view.min_zoom, 1.5), Math.min(view.max_zoom, k));
+    const cx = (a.x + b.x) / 2;
+    const cy = (a.y + b.y) / 2;
+    return { k, x: view.width / 2 - cx * k, y: view.height * (mobile ? 0.4 : 0.5) - cy * k };
+  }
+
+  // V4 CP7: total error over the rounds, 0.1 km (same precision as the stored ghost km).
+  function sumKm(kms) {
+    if (!Array.isArray(kms) || !kms.length) return null;
+    const total = kms.reduce((acc, v) => acc + (Number(v) || 0), 0);
+    return Math.round(total * 10) / 10;
+  }
+
+  // Positive = you were closer than the friend by that many km; null without a full friend snapshot.
+  function errDelta(kms, fromKms) {
+    if (!Array.isArray(fromKms) || !Array.isArray(kms) || fromKms.length !== kms.length) return null;
+    const you = sumKm(kms);
+    const them = sumKm(fromKms);
+    if (you === null || them === null) return null;
+    return Math.round((them - you) * 10) / 10;
+  }
+
   function install(Ctrl) {
     HistoricalAtlasController = Ctrl;
     Ctrl._extendPrototype(AtlasQuizMixin);
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, emojiTier, AtlasQuizMixin };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, emojiTier, AtlasQuizMixin, CITY_VIEWS, routeView, sumKm, errDelta };
   if (typeof window === 'undefined') return;
   window.PP_scoreLocateKm = scoreLocateKm;
   const readyCtrl = window.HistoricalAtlasController;

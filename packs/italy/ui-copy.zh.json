@@ -140,7 +140,11 @@
       "warmup": "意大利热身",
       "quest": "意大利路线",
       "countdown": "出行倒计时"
-    }
+    },
+    "total_err_tpl": "累计误差：{km} km",
+    "err_ahead_tpl": "比好友少偏 {km} km",
+    "err_behind_tpl": "比好友多偏 {km} km",
+    "err_tie": "与好友累计误差相同"
   },
   "rank": {
     "ladder": {
@@ -552,5 +556,17 @@
       "f05": "拿破仑",
       "f06": "加里波第"
     }
+  },
+  "og": {
+    "title_tpl": "{who} 在{route}拿了 {score} 分，轮到你了？",
+    "who_anon": "一位旅伴",
+    "who_camp_tpl": "{alias}（{camp}）",
+    "desc_tpl": "在当年的地图上标出 5 个意大利历史瞬间，再来比比分数。免费，无需注册。{brand}",
+    "route_daily": "今日五题",
+    "route_countdown": "行前倒计时",
+    "route_warmup": "意大利热身线",
+    "route_quest": "一条意大利任务线",
+    "route_city_tpl": "城市闪击：{city}",
+    "image_alt_tpl": "{brand} 挑战卡：{route}"
   }
 }
