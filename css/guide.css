@@ -147,6 +147,82 @@ body[data-mode="page"] #layer-labels, body[data-mode="page"] #layer-cities { dis
 .film-poster, .film-video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; display: block; object-fit: cover; background: var(--land-fill); border: 1px solid var(--hairline); }
 .film-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
 .film-caption { margin: 4px 0 0; }
+
+/* ---------- cinema lightbox modal (#film-modal) ---------- */
+.film-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 19, 15, 0.84);
+  backdrop-filter: blur(4px);
+}
+.film-modal-box {
+  width: min(1040px, 94vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--bg-parchment);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 16px 20px 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.film-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.film-modal-title { margin: 0; font: 700 20px/1.25 var(--serif-stack); color: var(--text-main); }
+.film-modal-close {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 22px;
+  cursor: pointer;
+}
+.film-modal-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  background: #1e1915;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.film-modal-poster, .film-modal-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.film-modal-poster { cursor: pointer; }
+.film-modal-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 52px;
+  min-width: 200px;
+  padding: 0 24px;
+  font-size: 17px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+.film-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+@media (max-width: 600px) {
+  .film-modal { padding: 10px; }
+  .film-modal-box { width: 100%; max-width: calc(100vw - 20px); padding: 12px; }
+  .film-modal-title { font-size: 17px; }
+  .film-modal-play { min-width: 170px; min-height: 46px; font-size: 15px; padding: 0 16px; }
+}
 .tour-next { display: flex; flex-direction: column; gap: 8px; }
 .tour-next .btn { width: 100%; }
 

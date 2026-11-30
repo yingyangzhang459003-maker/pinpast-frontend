@@ -390,5 +390,11 @@
       "deeper": "Go deeper: Italian Wars & Unification routes"
     },
     "stop_badge_short_tpl": "Stop {i} of {n} · {year}"
+  },
+  "film": {
+    "expand": "Expand video",
+    "fullscreen": "Fullscreen",
+    "close": "Explore map",
+    "dialog_label": "Italy in 30 seconds video player"
   }
 }

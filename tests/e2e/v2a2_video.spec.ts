@@ -51,25 +51,52 @@ test('B1 film: poster only before click, play → ended → Replay; Skip stops i
   }
 });
 
-test('B1 home film: poster only on /, click plays unmuted when SFX unmuted, mute toggle switches audio', async ({ page }) => {
+test('B1 home film: auto-pops cinema lightbox on fresh /, plays unmuted with fullscreen & mute toggle, expands from home & finale', async ({ page }, info) => {
   const hits = trackMedia(page);
   await page.goto('/');
-  await waitReady(page);
-  const card = page.locator('#home-film');
-  await expect(card).toBeVisible();
-  await expect(card).toHaveAttribute('data-state', 'poster');
-  await expect(page.locator('#home-film-video')).toHaveAttribute('preload', 'none');
+  await waitReady(page, { keepIntro: true });
+
+  // 1) Fresh visit automatically opens #film-modal in poster state with zero media requests.
+  const modal = page.locator('#film-modal');
+  await expect(modal).toBeVisible();
+  await expect(modal).toHaveAttribute('data-state', 'poster');
+  await expect(page.locator('#film-modal-video')).toHaveAttribute('preload', 'none');
+  const stageBox = await page.locator('#film-modal-stage').boundingBox();
+  expect(stageBox!.width).toBeGreaterThan(isMobile(info) ? 320 : 700);
   expect(hits).toEqual([]);
+
+  // 2) Clicking Play inside lightbox starts unmuted playback; Mute toggle switches audio; Fullscreen button visible.
+  await page.evaluate(() => { (HTMLMediaElement.prototype as any).play = function () { return Promise.resolve(); }; });
+  await page.locator('#film-modal-play').click();
+  await expect(modal).toHaveAttribute('data-state', 'playing');
+  expect(await page.locator('#film-modal-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await page.locator('#film-modal-mute').click();
+  expect(await page.locator('#film-modal-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  await page.locator('#film-modal-mute').click();
+  expect(await page.locator('#film-modal-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await expect(page.locator('#film-modal-fs')).toHaveText(c('film.fullscreen'));
+  await page.locator('#film-modal-close').click();
+  await expect(modal).toHaveCount(0);
+
+  // 3) Reload in same session does not auto-pop again; clicking #home-film-play opens modal and plays immediately.
+  await page.reload();
+  await waitReady(page, { keepIntro: true });
+  await expect(page.locator('#film-modal')).toHaveCount(0);
+  await expect(page.locator('#home-film')).toBeVisible();
+  await expect(page.locator('#home-film-expand')).toHaveText(c('film.expand'));
   await page.evaluate(() => { (HTMLMediaElement.prototype as any).play = function () { return Promise.resolve(); }; });
   await page.locator('#home-film-play').click();
-  await expect(card).toHaveAttribute('data-state', 'playing');
-  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
-  await page.locator('#home-film-mute').click();
-  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
-  await page.locator('#home-film-mute').click();
-  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
-  await page.locator('#home-film-skip').click();
-  await expect(card).toHaveAttribute('data-state', 'skipped');
+  await expect(page.locator('#film-modal')).toHaveAttribute('data-state', 'playing');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#film-modal')).toHaveCount(0);
+
+  // 4) Tour finale inline card also offers Expand into cinema lightbox.
+  await mountFilm(page);
+  await expect(page.locator('#film-expand')).toHaveText(c('film.expand'));
+  await page.locator('#film-expand').click();
+  await expect(page.locator('#film-modal')).toHaveAttribute('data-state', 'playing');
+  await page.locator('#film-modal-skip').click();
+  await expect(page.locator('#film-modal')).toHaveCount(0);
 });
 
 test('B1 film: Skip button is shown while playing', async ({ page }) => {

@@ -19,6 +19,7 @@
   // Warm-up targets by Wikidata QID (topo property q): Republic of Venice, then Papal States.
   const WARMUP_TARGETS = ['Q4948', 'Q170174'];
   const DONE_KEY = (pack) => `pp.tour_done.${pack}`;
+  const INTRO_KEY = (pack) => `pp.intro_seen.${pack}`;
 
   // ---------- pure helpers (unit-tested in tests/unit/tour_guide.test.mjs) ----------
 
@@ -47,6 +48,14 @@
 
   function writeFlag(storage, pack) {
     try { storage.setItem(DONE_KEY(pack), '1'); } catch (_) {}
+  }
+
+  function readIntroSeen(storage, pack) {
+    try { return storage.getItem(INTRO_KEY(pack)) === '1'; } catch (_) { return false; }
+  }
+
+  function writeIntroSeen(storage, pack) {
+    try { storage.setItem(INTRO_KEY(pack), '1'); } catch (_) {}
   }
 
   // ---------- controller mixin ----------
@@ -115,11 +124,17 @@
         cardId: 'home-film',
         prefix: 'home-film',
         primaryPlay: false,
+        openInModal: true,
         titleKey: 'home.film_title',
         playKey: 'home.film_play',
         captionKey: 'tour.finale.clip_caption',
       });
       view.append(focus, homeFilm, more);
+      const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const isRender = /[?&]render=1(?:&|$)/.test(root.location ? root.location.search : '');
+      if (!this.tourDone() && !readIntroSeen(root.sessionStorage, this.pack.id) && !reduce && !isRender) {
+        this._openFilmModal({ autoplay: false });
+      }
       try {
         const run = await root.PP_API.get('/api/daily', { pack: this.pack.id, d: this.playDate() });
         if (run.played) {
@@ -251,14 +266,145 @@
       if (next && idx === q.items.length - 1) next.textContent = t('tour.finish_cta');
     }
 
+    // ---------- Cinema Lightbox Modal (#film-modal) ----------
+    // Pops on Home first visit (autoplay: false, zero video bytes before Play) or opens zoomed on Play/Expand.
+    _openFilmModal(opts) {
+      const o = Object.assign({ autoplay: false, startTime: 0 }, opts);
+      const prevModal = document.getElementById('film-modal');
+      if (prevModal) prevModal.remove();
+      const h = this.h;
+      const base = '/media/italy-1861-climax';
+      const packId = (this.pack && this.pack.id) || 'italy';
+      const prevFocus = document.activeElement;
+      const modal = h('div', {
+        class: 'film-modal',
+        id: 'film-modal',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': t('film.dialog_label'),
+        'data-state': 'poster',
+      });
+      const closeBtn = h('button', { type: 'button', class: 'film-modal-close', id: 'film-modal-close', 'aria-label': t('film.close') }, '×');
+      const img = h('img', {
+        class: 'film-modal-poster',
+        id: 'film-modal-poster',
+        src: `${base}-poster.webp`,
+        alt: t('tour.finale.clip_title'),
+        width: 1280,
+        height: 720,
+      });
+      const play = h('button', { type: 'button', class: 'btn primary film-modal-play', id: 'film-modal-play' }, t('tour.finale.clip_play'));
+      const video = h('video', {
+        class: 'film-modal-video',
+        id: 'film-modal-video',
+        preload: 'none',
+        playsinline: '',
+        controls: '',
+        poster: `${base}-poster.webp`,
+        hidden: true,
+        'aria-label': t('tour.finale.clip_title'),
+      },
+        h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
+        h('source', { src: `${base}.webm`, type: 'video/webm' }));
+      const stage = h('div', { class: 'film-modal-stage', id: 'film-modal-stage' }, img, play, video);
+      const replay = h('button', { type: 'button', class: 'btn primary film-modal-replay', id: 'film-modal-replay', hidden: true }, t('tour.finale.clip_replay'));
+      const mute = h('button', { type: 'button', class: 'btn chip film-modal-mute', id: 'film-modal-mute', hidden: true }, t('map.sfx_mute'));
+      const fsBtn = h('button', { type: 'button', class: 'btn chip film-modal-fs', id: 'film-modal-fs' }, t('film.fullscreen'));
+      const skip = h('button', { type: 'button', class: 'btn secondary film-modal-skip', id: 'film-modal-skip' }, t('film.close'));
+      const cap = h('p', { class: 'film-caption small', id: 'film-modal-caption' }, t('tour.finale.clip_caption'));
+
+      const syncMute = () => {
+        mute.textContent = t(video.muted ? 'map.sfx_unmute' : 'map.sfx_mute');
+        mute.setAttribute('aria-pressed', String(video.muted));
+      };
+      const setState = (s) => {
+        modal.dataset.state = s;
+        const playing = s === 'playing';
+        video.hidden = !(playing || s === 'ended');
+        img.hidden = !video.hidden;
+        play.hidden = s !== 'poster';
+        mute.hidden = !playing;
+        replay.hidden = s !== 'ended';
+      };
+      const fail = () => {
+        try { video.pause(); } catch (_) {}
+        setState('static');
+        play.hidden = true;
+        mute.hidden = true;
+        replay.hidden = true;
+      };
+      const start = (seekSec) => {
+        const sfxMuted = Boolean(root.PP_SFX && typeof root.PP_SFX.isMuted === 'function' && root.PP_SFX.isMuted());
+        video.muted = sfxMuted;
+        syncMute();
+        setState('playing');
+        try { video.currentTime = Number(seekSec) || 0; } catch (_) {}
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch((err) => {
+            if (!video.muted && err && err.name === 'NotAllowedError') {
+              video.muted = true;
+              syncMute();
+              const retry = video.play();
+              if (retry && typeof retry.catch === 'function') retry.catch(fail);
+            } else {
+              fail();
+            }
+          });
+        }
+      };
+      const close = () => {
+        try { video.pause(); } catch (_) {}
+        document.removeEventListener('keydown', onKey);
+        writeIntroSeen(root.sessionStorage, packId);
+        modal.remove();
+        if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') prevFocus.focus();
+      };
+      const onKey = (e) => {
+        if (e.key === 'Escape') close();
+      };
+
+      play.addEventListener('click', () => start(0));
+      img.addEventListener('click', () => start(0));
+      replay.addEventListener('click', () => start(0));
+      mute.addEventListener('click', () => {
+        video.muted = !video.muted;
+        syncMute();
+      });
+      fsBtn.addEventListener('click', () => {
+        if (modal.dataset.state === 'poster') start(0);
+        const req = stage.requestFullscreen || video.requestFullscreen || video.webkitEnterFullscreen;
+        if (typeof req === 'function') Promise.resolve(req.call(stage.requestFullscreen ? stage : video)).catch(() => {});
+      });
+      video.addEventListener('ended', () => setState('ended'));
+      video.addEventListener('error', fail, true);
+      const last = video.lastElementChild;
+      if (last) last.addEventListener('error', fail);
+      closeBtn.addEventListener('click', close);
+      skip.addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', onKey);
+
+      modal.appendChild(h('div', { class: 'film-modal-box' },
+        h('div', { class: 'film-modal-head' }, h('h2', { class: 'film-modal-title' }, t('tour.finale.clip_title')), closeBtn),
+        stage,
+        h('div', { class: 'film-modal-actions' }, replay, mute, fsBtn, skip),
+        cap));
+      document.body.appendChild(modal);
+      if (o.autoplay) start(o.startTime);
+      else closeBtn.focus({ preventScroll: true });
+      return modal;
+    }
+
     // ---------- Finale & Home 30s Film Card ----------
     // V2A-2 + 30s upgrade: 16:9 film card. Poster image only until click (preload="none", no video bytes before that).
-    // Follows sound toggle (or unmuted by default) with fallback to muted if autoplay policy blocks sound.
+    // Supports inline playback (#tour-film), Expand to Cinema Lightbox (#film-expand), and modal launch on Home.
     _buildFilmCard(opts) {
       const o = Object.assign({
         cardId: 'tour-film',
         prefix: 'film',
         primaryPlay: true,
+        openInModal: false,
         titleKey: 'tour.finale.clip_title',
         playKey: 'tour.finale.clip_play',
         captionKey: 'tour.finale.clip_caption',
@@ -275,6 +421,7 @@
         h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
         h('source', { src: `${base}.webm`, type: 'video/webm' }));
       const play = h('button', { type: 'button', class: `btn ${o.primaryPlay ? 'primary' : 'secondary'} film-play`, id: `${o.prefix}-play` }, t(o.playKey));
+      const expand = h('button', { type: 'button', class: 'btn chip film-expand', id: `${o.prefix}-expand` }, t('film.expand'));
       const mute = h('button', { type: 'button', class: 'btn chip film-mute', id: `${o.prefix}-mute`, hidden: true }, t('map.sfx_mute'));
       const skip = h('button', { type: 'button', class: 'btn chip film-skip', id: `${o.prefix}-skip`, hidden: true }, t('tour.finale.clip_skip'));
       const replay = h('button', { type: 'button', class: 'btn secondary film-replay', id: `${o.prefix}-replay`, hidden: true }, t('tour.finale.clip_replay'));
@@ -300,6 +447,10 @@
         replay.hidden = true;
       };
       const start = () => {
+        if (o.openInModal) {
+          this._openFilmModal({ autoplay: true });
+          return;
+        }
         const sfxMuted = Boolean(root.PP_SFX && typeof root.PP_SFX.isMuted === 'function' && root.PP_SFX.isMuted());
         video.muted = sfxMuted;
         syncMute();
@@ -319,10 +470,20 @@
           });
         }
       };
+      const openExpanded = () => {
+        const curTime = !video.hidden && Number.isFinite(video.currentTime) ? video.currentTime : 0;
+        if (!video.paused) try { video.pause(); } catch (_) {}
+        this._openFilmModal({ autoplay: true, startTime: curTime });
+      };
+      if (o.openInModal) {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', openExpanded);
+      }
       mute.addEventListener('click', () => {
         video.muted = !video.muted;
         syncMute();
       });
+      expand.addEventListener('click', openExpanded);
       video.addEventListener('ended', () => setState('ended'));
       video.addEventListener('error', fail, true);
       const last = video.lastElementChild;
@@ -331,7 +492,7 @@
       replay.addEventListener('click', start);
       skip.addEventListener('click', () => { video.pause(); setState('skipped'); });
       card.insertBefore(video, cap);
-      card.insertBefore(h('div', { class: 'film-actions' }, play, mute, skip, replay), cap);
+      card.insertBefore(h('div', { class: 'film-actions' }, play, mute, expand, skip, replay), cap);
       setState('poster');
       return card;
     }
@@ -371,7 +532,7 @@
     }
   }
 
-  const PP_TOUR = { TOUR_SLUG, TOUR_ITEMS, WARMUP_TARGETS, WARMUP_YEAR, FINALE_YEAR, homeState, warmupStep, stageFor, readFlag, writeFlag, DONE_KEY, TourGuideMixin };
+  const PP_TOUR = { TOUR_SLUG, TOUR_ITEMS, WARMUP_TARGETS, WARMUP_YEAR, FINALE_YEAR, homeState, warmupStep, stageFor, readFlag, writeFlag, readIntroSeen, writeIntroSeen, DONE_KEY, INTRO_KEY, TourGuideMixin };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_TOUR;
   if (typeof window === 'undefined') return;
   root.PP_TOUR = PP_TOUR;

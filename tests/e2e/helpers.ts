@@ -27,8 +27,16 @@ export async function resetBackend(request: APIRequestContext) {
 
 export const isMobile = (info: TestInfo) => info.project.name === 'mobile';
 
-export async function waitReady(page: Page) {
+export async function waitReady(page: Page, opts?: { keepIntro?: boolean }) {
   await page.waitForFunction(() => document.documentElement.classList.contains('is-ready'));
+  await page.waitForFunction(() => document.body.dataset.mode !== 'home' || Boolean(document.querySelector('#view .home')));
+  if (!opts?.keepIntro) {
+    const close = page.locator('#film-modal-close');
+    if (await close.isVisible().catch(() => false)) {
+      await close.click();
+      await page.locator('#film-modal').waitFor({ state: 'hidden' }).catch(() => {});
+    }
+  }
 }
 
 // Places a pin at lat/lng (touch on the mobile project, mouse on desktop).

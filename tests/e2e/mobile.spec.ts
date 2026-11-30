@@ -44,7 +44,14 @@ async function assertNoSmallText(page: Page, where: string) {
 
 test('390px: no horizontal scroll, ≥44×44 tap targets, text ≥12px on home, question, reveal and result', async ({ page }, info) => {
   await page.goto('/');
-  await waitReady(page);
+  await waitReady(page, { keepIntro: true });
+  await expect(page.locator('#film-modal')).toBeVisible();
+  await assertNoHorizontalScroll(page);
+  await assertTapTargets(page, 'film-modal');
+  await assertNoSmallText(page, 'film-modal');
+  await page.locator('#film-modal-close').click();
+  await expect(page.locator('#film-modal')).toHaveCount(0);
+
   await assertNoHorizontalScroll(page);
   await assertTapTargets(page, 'home');
   await assertNoSmallText(page, 'home');
