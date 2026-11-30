@@ -592,7 +592,12 @@
     "km_tpl": "{km} km",
     "map_tpl": "Ver en el mapa de {year} →",
     "badge_aria_tpl": "Año {year}",
-    "photo_alt_tpl": "Foto: {place}"
+    "photo_alt_tpl": "Foto: {place}",
+    "turn_win_tpl": "Punto clave: {stop} (ibas {pts} pts por delante, {km} km más cerca)",
+    "turn_lose_tpl": "Punto clave: {stop} (tu rival iba {pts} pts por delante, {km} km más cerca)",
+    "duel_win_tpl": "+{pts} pts frente a tu rival · {km} km más cerca",
+    "duel_lose_tpl": "-{pts} pts frente a tu rival · {km} km más lejos",
+    "duel_tie": "Empate con tu rival"
   },
   "stamp_banner": {
     "lit_tpl": "Sello {name} conseguido · {done}/{n}",

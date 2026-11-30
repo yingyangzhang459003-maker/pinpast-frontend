@@ -592,7 +592,12 @@
     "km_tpl": "{km} km",
     "map_tpl": "View on the {year} map →",
     "badge_aria_tpl": "Year {year}",
-    "photo_alt_tpl": "Photo: {place}"
+    "photo_alt_tpl": "Photo: {place}",
+    "turn_win_tpl": "Turning point: {stop} (you led by {pts} pts, {km} km closer)",
+    "turn_lose_tpl": "Turning point: {stop} (your challenger led by {pts} pts, {km} km closer)",
+    "duel_win_tpl": "+{pts} pts vs challenger · {km} km closer",
+    "duel_lose_tpl": "-{pts} pts vs challenger · {km} km farther",
+    "duel_tie": "Level with your challenger"
   },
   "stamp_banner": {
     "lit_tpl": "{name} stamp lit · {done}/{n}",

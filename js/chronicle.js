@@ -8,6 +8,8 @@
  *   - stamp banner: on italy-warmup and city-* runs only, "{name} stamp lit · {done}/{n}" linking to the passport.
  *     V4 CP10A: data-fresh="1" (+ a short seal animation) when this run lit the stamp for the first time.
  *   - V4 CP10A #result-pb: "+{delta}" over this device's earlier score on the same route / mode (pp.pb.v1).
+ *   - V4 CP11 duels (/c/{code} runs with challenge_compare.from_kms): each row gets data-duel + a points / km line
+ *     against the challenger (aligned by stop.idx), and #chr-turn above the <details> names the deciding stop.
  * Injected on demand by app.js (_loadChronicle); never referenced by index.html. Styles: css/chronicle.css.
  * New file (not upstream code). GPL-3.0, see LICENSE.
  */
@@ -149,6 +151,41 @@
     return { prev, next: prev === null || beat ? tot : prev, delta: beat ? tot - prev : null };
   }
 
+  /**
+   * V4 CP11 duel rounds. kms / fromKms are indexed by the ORIGINAL round index (stop.idx), never by the year-sorted
+   * chronicle order. Points use the pack score scale: round(max * exp(-km / S)). Returns null when the challenger's
+   * per-round km are missing or do not line up (unranked or pre-V4 challenger run, ghosts purged).
+   * turn = the round that decided the duel: my biggest points lead on a win, the challenger's on a loss; null on a
+   * tie or when no round differs by TURN_MIN_PTS or more.
+   */
+  const TURN_MIN_PTS = 10;
+  function duelRounds(kms, fromKms, S, maxPts, outcome) {
+    if (!Array.isArray(kms) || !Array.isArray(fromKms) || !kms.length || fromKms.length !== kms.length) return null;
+    const s = Number(S) > 0 ? Number(S) : 150;
+    const mx = Number(maxPts) > 0 ? Number(maxPts) : 1000;
+    const pts = (km) => Math.round(mx * Math.exp(-km / s));
+    const rounds = [];
+    for (let idx = 0; idx < kms.length; idx++) {
+      const youKm = numOr(kms[idx], null);
+      const themKm = numOr(fromKms[idx], null);
+      if (youKm === null || themKm === null || youKm < 0 || themKm < 0) return null;
+      const youPts = pts(youKm);
+      const themPts = pts(themKm);
+      const dPts = youPts - themPts;
+      const dKm = Math.round((themKm - youKm) * 10) / 10;
+      rounds.push({ idx, youKm, themKm, youPts, themPts, dPts, dKm, res: dPts > 0 ? 'win' : dPts < 0 ? 'lose' : 'tie' });
+    }
+    const you = rounds.reduce((a, r) => a + r.youPts, 0);
+    const them = rounds.reduce((a, r) => a + r.themPts, 0);
+    const out = ['win', 'lose', 'tie'].includes(outcome) ? outcome : (you > them ? 'win' : you < them ? 'lose' : 'tie');
+    let turn = null;
+    if (out !== 'tie') {
+      const sign = out === 'win' ? 1 : -1;
+      for (const r of rounds) if (sign * r.dPts >= TURN_MIN_PTS && (!turn || sign * r.dPts > sign * turn.dPts)) turn = r;
+    }
+    return { rounds, turn, outcome: out };
+  }
+
   const ERAS = ['italy-renaissance-wars', 'italy-risorgimento'];
 
   /**
@@ -286,7 +323,30 @@
     }).catch(() => {});
   }
 
-  function rowEl(app, stop, credits, bands, packId) {
+  const fmt1 = (x) => (Math.round(Math.abs(Number(x)) * 10) / 10).toFixed(1);
+
+  /** "{year} · {name}" (or the year alone) for a stop; shared by the row title and the turning-point line. */
+  function stopTitle(stop) {
+    const name = stopName(stop);
+    return name ? t('chronicle.title_tpl', { year: stop.year, name }) : String(stop.year);
+  }
+
+  /** Per-round duel line under the row head: points and km difference against the challenger. */
+  function duelEl(app, r) {
+    const key = { win: 'chronicle.duel_win_tpl', lose: 'chronicle.duel_lose_tpl', tie: 'chronicle.duel_tie' }[r.res];
+    return app.h('p', { class: 'chr-duel', 'data-duel': r.res, 'data-dpts': r.dPts }, t(key, { pts: Math.abs(r.dPts), km: fmt1(r.dKm) }));
+  }
+
+  function turnEl(app, duel, stops) {
+    const r = duel && duel.turn;
+    const stop = r && stops.find((s) => s.idx === r.idx);
+    if (!stop) return null;
+    const key = duel.outcome === 'win' ? 'chronicle.turn_win_tpl' : 'chronicle.turn_lose_tpl';
+    return app.h('p', { class: 'chr-turn', id: 'chr-turn', role: 'note', 'data-idx': r.idx, 'data-outcome': duel.outcome, 'data-dpts': r.dPts },
+      t(key, { stop: stopTitle(stop), pts: Math.abs(r.dPts), km: fmt1(r.dKm) }));
+  }
+
+  function rowEl(app, stop, credits, bands, packId, round) {
     const b = badgeFor(credits, stop);
     const badge = badgeEl(app, b, stop);
     if (b.kind === 'year') paintChip(badge, stop);
@@ -295,14 +355,14 @@
       paintChip(y, stop);
       badge.replaceWith(y);
     };
-    const name = stopName(stop);
-    const title = name ? t('chronicle.title_tpl', { year: stop.year, name }) : String(stop.year);
+    const title = stopTitle(stop);
     const km = stop.km === null ? null : app.h('span', { class: 'chr-km', 'data-tier': emojiTier(stop.km, bands) }, t('chronicle.km_tpl', { km: stop.km }));
     const what = stop.reveal.card.what;
-    return app.h('li', { class: 'chr-stop', 'data-year': stop.year, 'data-idx': stop.idx, 'data-badge': b.kind },
+    return app.h('li', { class: 'chr-stop', 'data-year': stop.year, 'data-idx': stop.idx, 'data-badge': b.kind, 'data-duel': round ? round.res : null },
       badge,
       app.h('div', { class: 'chr-body' },
         app.h('p', { class: 'chr-head' }, app.h('strong', { class: 'chr-title' }, title), km),
+        round ? duelEl(app, round) : null,
         typeof what === 'string' && what ? app.h('p', { class: 'chr-what small' }, what) : null,
         app.h('a', { href: mapHref(stop, packId), 'data-route': '', class: 'chr-map' }, t('chronicle.map_tpl', { year: stop.year }))));
   }
@@ -317,6 +377,7 @@
     const span = yearSpan(stops);
     const anchor = anchorOf(result);
     let details = null;
+    let turn = null;
     if (span) {
       const list = app.h('ol', { class: 'chr-list', 'aria-label': t('chronicle.list_label') });
       details = app.h('details', { class: 'result-chronicle', id: 'result-chronicle', 'data-n': stops.length },
@@ -324,10 +385,13 @@
         list);
       const packId = app.pack && app.pack.id;
       const bands = app.pack && app.pack.emoji;
+      const duel = duelOf(app, q, res);
       const fill = (credits) => {
         list.textContent = '';
-        for (const s of stops) list.append(rowEl(app, s, credits, bands, packId));
+        for (const s of stops) list.append(rowEl(app, s, credits, bands, packId, duel ? duel.rounds[s.idx] : null));
       };
+      if (duel) details.dataset.duel = duel.outcome;
+      turn = turnEl(app, duel, stops);
       fill(null);
       if (typeof app._theaterCredits === 'function') {
         app._theaterCredits().then((c) => { if (c && details.isConnected) fill(c); }).catch(() => {});
@@ -338,10 +402,20 @@
     const before = details || (anchor && anchor.nextSibling) || null;
     renderNext(app, q, result, before);
     renderStampBanner(app, q, result, before);
+    // V4 CP11: the turning point sits right above the (closed) chronicle, so it reads without opening it.
+    if (turn) details.before(turn);
     return details;
   }
 
-  const PP_CHRONICLE = { STAMPS, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, stampFresh, pbKey, pbUpdate, nextRoute, render };
+  /** Duel model for a /c/{code} run with the challenger's per-round km, else null. */
+  function duelOf(app, q, res) {
+    const cmp = res && res.challenge_compare;
+    if (!q || !q.code || !cmp) return null;
+    const sc = (app.pack && app.pack.score) || {};
+    return duelRounds(res.kms, cmp.from_kms, sc.S_km, sc.max_pts, cmp.outcome);
+  }
+
+  const PP_CHRONICLE = { STAMPS, TURN_MIN_PTS, duelRounds, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, stampFresh, pbKey, pbUpdate, nextRoute, render };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_CHRONICLE;
   if (typeof window !== 'undefined') root.PP_CHRONICLE = PP_CHRONICLE;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -372,7 +372,7 @@
     "lat": 41.8958,
     "lng": 12.4797
    },
-   "atlas": false,
+   "atlas": true,
    "card": {
     "year": 1568,
     "what": "Fixture card 13: placeholder text for automated tests only. Real cards come from the verified bank.",

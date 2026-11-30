@@ -927,7 +927,8 @@
       const box = this._id('atlas-card');
       if (!ev || !box) return;
       box.textContent = '';
-      box.appendChild(this.renderCard(ev.card, { itemId: ev.item_id, allowMap: true }));
+      const card = box.appendChild(this.renderCard(ev.card, { itemId: ev.item_id, allowMap: true }));
+      this._loadRevealFx().then((R) => R.atlasPhoto(this, card, ev)).catch(() => {});
       this.setSheet('half');
     }
 

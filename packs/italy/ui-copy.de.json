@@ -592,7 +592,12 @@
     "km_tpl": "{km} km",
     "map_tpl": "Auf der Karte von {year} ansehen →",
     "badge_aria_tpl": "Jahr {year}",
-    "photo_alt_tpl": "Foto: {place}"
+    "photo_alt_tpl": "Foto: {place}",
+    "turn_win_tpl": "Wendepunkt: {stop} (du {pts} Pkt. vorn, {km} km näher dran)",
+    "turn_lose_tpl": "Wendepunkt: {stop} (Herausforderer {pts} Pkt. vorn, {km} km näher dran)",
+    "duel_win_tpl": "+{pts} Pkt. gegenüber Herausforderer · {km} km näher",
+    "duel_lose_tpl": "-{pts} Pkt. gegenüber Herausforderer · {km} km weiter weg",
+    "duel_tie": "Gleichstand mit dem Herausforderer"
   },
   "stamp_banner": {
     "lit_tpl": "Stempel {name} leuchtet · {done}/{n}",

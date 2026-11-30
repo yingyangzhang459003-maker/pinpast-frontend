@@ -48,6 +48,17 @@
 
   const signed = (x) => (x > 0 ? `+${fmtKm(x)}` : fmtKm(x));
 
+  // V4 CP11: re-viewing a finished /c/ run returns challenge_compare: null; compare the totals against the landing's
+  // from_total instead of falling back to 'tie'. 'tie' only when both totals are equal or one is unknown.
+  function duelOutcome(cmp, youTotal, from) {
+    if (cmp && ['win', 'lose', 'tie'].includes(cmp.outcome)) return cmp.outcome;
+    const f = from && from.from_total;
+    const y = Number(youTotal);
+    const ft = Number(f);
+    if (f === null || f === undefined || f === '' || youTotal === null || youTotal === undefined || youTotal === '' || !Number.isFinite(y) || !Number.isFinite(ft)) return 'tie';
+    return y > ft ? 'win' : y < ft ? 'lose' : 'tie';
+  }
+
   // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, youKms?, fromKms? }
   function buildDuelShare(ctx) {
     const t = ctx.t;
@@ -274,8 +285,9 @@
     const result = app._id('result');
     if (!result || !q || !q.code || app._id('duel-rematch')) return null;
     const cmp = res.challenge_compare || null;
-    const outcome = cmp ? cmp.outcome : 'tie';
-    const fromTotal = cmp ? cmp.from_total : (app._duelFrom && app._duelFrom.from_total);
+    const from = app._duelFrom && app._duelFrom.code === q.code ? app._duelFrom : null;
+    const fromTotal = cmp ? cmp.from_total : (from && from.from_total);
+    const outcome = duelOutcome(cmp, res.total, from);
     // Share the player's OWN challenge code for this run, so the next friend duels them (A -> B -> C chain).
     const shareCode = (res && res.challenge_code) || q.code;
     const base = root.PP_SHARE ? root.PP_SHARE.challengeUrl(app.brand, shareCode, app.isDev()).replace(/\/c\/[^/]*$/, '') : '';
@@ -385,7 +397,7 @@
   }
 
   const PP_DUEL = {
-    NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, inboxSummary, ghostFrameBox,
+    NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, duelOutcome, inboxSummary, ghostFrameBox,
     proofLine, podium, nextDuelPath, decorateLanding, startRun, onReveal, renderResult, renderInbox,
     BLITZ, BLITZ_KEY, readBlitz, saveBlitz, nextCitySlug, blitzRows, saveBlitzRun, renderCityList,
   };

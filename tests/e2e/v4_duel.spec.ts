@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { c, resetBackend, waitReady, answerQuestion, nextQuestion } from './helpers';
+import { c, resetBackend, waitReady, answerQuestion, nextQuestion, tapGeo } from './helpers';
+
+// V4 CP11: same scale as packs/italy/pack.json score (S_km 150, max 1000) and chronicle.js duelRounds.
+const pts = (km: number) => Math.round(1000 * Math.exp(-km / 150));
 
 // V4 CP4 friend duels: ghost pin + verdict on a /c/{code} run, rematch card, challenger inbox on Home.
 test.beforeEach(async ({ request }) => resetBackend(request));
@@ -68,14 +71,56 @@ test('A challenges B: ghost after the guess only, verdict, rematch card, inbox f
     await nextQuestion(pageB);
     await expect(pageB.locator('.ghost-pin')).toHaveCount(0);
     await tickClock();
-    await answerQuestion(pageB, info, i);
+    if (i === 2) {
+      // V4 CP11: B pins round 3 far from A's spot (the other rounds repeat A's taps), so one round decides the duel.
+      await expect(pageB.locator('#play-panel')).toHaveAttribute('data-idx', '2');
+      await tapGeo(pageB, info, 45.1, 7.7);
+      await expect(pageB.locator('#layer-quiz .guess-pin')).toHaveCount(1);
+      const gP = pageB.waitForResponse((r) => r.url().includes('/api/guess') && r.request().method() === 'POST');
+      await pageB.locator('#btn-confirm').click();
+      await gP;
+    } else {
+      await answerQuestion(pageB, info, i);
+    }
     await expect(pageB.locator('.ghost-pin')).toHaveCount(1);
   }
   await tickClock();
   const finP = pageB.waitForResponse((r) => r.url().includes('/api/finish'));
   await pageB.locator('#btn-next').click();
-  await (await finP).json();
+  const bFinish = await (await finP).json();
   await expect(pageB.locator('#result')).toBeVisible();
+
+  // V4 CP11 chronicle duel: per-stop data-duel aligned by round idx, #chr-turn right above the closed <details>.
+  const cmp = bFinish.challenge_compare;
+  expect(Array.isArray(cmp.from_kms) && cmp.from_kms.length).toBe(5);
+  const d = (bFinish.kms as number[]).map((km, i) => pts(km) - pts(cmp.from_kms[i]));
+  const res = d.map((x) => (x > 0 ? 'win' : x < 0 ? 'lose' : 'tie'));
+  const sign = cmp.outcome === 'win' ? 1 : cmp.outcome === 'lose' ? -1 : 0;
+  let turnIdx = -1;
+  d.forEach((x, i) => { if (sign && sign * x >= 10 && (turnIdx < 0 || sign * x > sign * d[turnIdx])) turnIdx = i; });
+  expect(turnIdx).toBeGreaterThanOrEqual(0);
+  const chr = pageB.locator('#result > #result-chronicle');
+  await expect(chr).toBeAttached();
+  await expect(pageB.locator('#result-chronicle .chr-stop[data-duel]')).toHaveCount(5);
+  for (let i = 0; i < 5; i++) await expect(pageB.locator(`#result-chronicle .chr-stop[data-idx="${i}"]`)).toHaveAttribute('data-duel', res[i]);
+  const turn = pageB.locator('#result > #chr-turn');
+  await expect(turn).toBeVisible();
+  await expect(turn).toHaveAttribute('data-idx', String(turnIdx));
+  await expect(turn).toHaveAttribute('data-outcome', cmp.outcome);
+  expect(await turn.evaluate((el) => el.nextElementSibling && el.nextElementSibling.id)).toBe('result-chronicle');
+  expect(await chr.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
+  await chr.locator('summary').click();
+  await expect(pageB.locator('#result-chronicle .chr-duel').first()).toBeVisible();
+  const overflow = await pageB.evaluate(() => {
+    const doc = document.documentElement;
+    const bad = [...document.querySelectorAll('#chr-turn, #result-chronicle .chr-duel, #result-chronicle .chr-stop')]
+      .filter((el) => el.getBoundingClientRect().right > doc.clientWidth + 1).map((el) => el.className);
+    return { sw: doc.scrollWidth, cw: doc.clientWidth, bad };
+  });
+  expect(overflow.bad).toEqual([]);
+  expect(overflow.sw).toBeLessThanOrEqual(overflow.cw);
+  await turn.scrollIntoViewIfNeeded();
+  await shot(pageB, 'b-chr-turn');
   await expect(pageB.locator('#duel-hud')).toHaveCount(0);
 
   const rematch = pageB.locator('#result > #duel-rematch');
