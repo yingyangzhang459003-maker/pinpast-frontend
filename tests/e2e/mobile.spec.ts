@@ -145,7 +145,7 @@ for (const lang of CP9_LANGS) {
     await expect(page.locator('#stamp-banner')).toBeVisible();
     await expect(page.locator('#result-chronicle')).toBeVisible();
     await assertNoHorizontalScroll(page);
-    expect(await overflowing('#result .btn, #result-next a, .chr-summary, #stamp-banner, .stamp-banner-link'), `${lang} result overflow`).toEqual([]);
+    expect(await overflowing('#result .btn, #result-next a, .chr-summary, #stamp-banner, .stamp-banner-link, #result-pb'), `${lang} result overflow`).toEqual([]);
     const lines = await page.locator('#result .result-actions .btn').evaluateAll((els) => els.map((el) => {
       const st = getComputedStyle(el);
       const lh = parseFloat(st.lineHeight) || parseFloat(st.fontSize) * 1.2;

@@ -604,5 +604,15 @@
     "city_tpl": "Prossima tappa: Blitz in città, {name}",
     "era_wars": "Epoca successiva: percorso delle guerre d’Italia (1494–1559)",
     "era_risorgimento": "Epoca successiva: percorso verso l’Unità (1848–1871)"
+  },
+  "ritual": {
+    "stamp_new_tpl": "Nuovo timbro: {name} · {done}/{n}",
+    "pb_tpl": "Nuovo record personale · +{delta} punti"
+  },
+  "atlas_era": {
+    "label": "Gioca questa epoca",
+    "warmup": "Gioca questa epoca: panoramica dell’Italia (1300–1871)",
+    "wars": "Gioca questa epoca: le Guerre d’Italia (1494–1559)",
+    "risorgimento": "Gioca questa epoca: verso l’Unità d’Italia (1848–1871)"
   }
 }

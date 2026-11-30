@@ -604,5 +604,15 @@
     "city_tpl": "Nächster Halt: Stadt-Blitz {name}",
     "era_wars": "Nächste Epoche: Route Italienische Kriege (1494–1559)",
     "era_risorgimento": "Nächste Epoche: Route Weg zur Einheit (1848–1871)"
+  },
+  "ritual": {
+    "stamp_new_tpl": "Neuer Stempel: {name} · {done}/{n}",
+    "pb_tpl": "Neuer persönlicher Rekord · +{delta} Pkt."
+  },
+  "atlas_era": {
+    "label": "Diese Epoche spielen",
+    "warmup": "Diese Epoche spielen: Italien im Überblick (1300–1871)",
+    "wars": "Diese Epoche spielen: Die Italienischen Kriege (1494–1559)",
+    "risorgimento": "Diese Epoche spielen: Weg zur Einigung (1848–1871)"
   }
 }

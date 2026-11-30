@@ -41,6 +41,12 @@
     return h('a', { href, class: cls || 'ext-link', target: '_blank', rel: 'noopener noreferrer' }, label);
   }
 
+  // V4 CP10A: /italy "play this era" route for an atlas year.
+  function eraRouteForYear(y) {
+    const k = y >= 1494 && y <= 1559 ? 'wars' : y >= 1848 && y <= 1871 ? 'risorgimento' : 'warmup';
+    return { key: k, slug: { wars: 'italy-renaissance-wars', risorgimento: 'italy-risorgimento', warmup: 'italy-warmup' }[k] };
+  }
+
   function localDate() {
     const d = new Date();
     const p = (n) => String(n).padStart(2, '0');
@@ -595,6 +601,13 @@
       const inp = this._id('inp-year');
       if (inp && Number(inp.value) !== y) inp.value = String(y);
       this._syncYearLabels();
+      const era = this._id('atlas-play-era');
+      if (era && this.mode === 'atlas') {
+        const r = eraRouteForYear(y);
+        era.setAttribute('href', `/q/${r.slug}`);
+        era.dataset.era = r.key;
+        era.textContent = t(`atlas_era.${r.key}`);
+      }
       clearTimeout(this._scrubTimer);
       const run = () => {
         this._renderPolities(y);
@@ -845,6 +858,7 @@
       view.append(h('section', { class: 'panel atlas-intro' },
         h('h1', {}, t('pack.italy.atlas_title')),
         h('p', { class: 'hero-sub' }, t('pack.italy.atlas_sub')),
+        h('a', { href: '/q/italy-warmup', 'data-route': '', id: 'atlas-play-era', class: 'atlas-play-era', title: t('atlas_era.label') }),
         h('div', { id: 'atlas-card' })));
       this.setYear(Number.isFinite(y) ? y : this.pack.years.atlas_default, { immediate: true });
       const lat = Number(q.get('lat'));
@@ -1241,6 +1255,8 @@
   root.AtlasController = AtlasController;
   root.HistoricalAtlasController = AtlasController;
   root.PP_hashColor = hashColor;
+  root.PP_eraRouteForYear = eraRouteForYear;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear };
   for (const install of root.__ATLAS_MIXINS || []) install(AtlasController);
   root.__ATLAS_MIXINS = [];
 

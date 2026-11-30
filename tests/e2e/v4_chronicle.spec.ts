@@ -80,7 +80,9 @@ test('City Blitz Rome: closed chronicle after the actions, 5 stops by year with 
 
   const banner = page.locator('#stamp-banner');
   await expect(banner).toBeVisible();
-  await expect(banner.locator('.stamp-banner-text')).toHaveText(c('stamp_banner.lit_tpl', { name: c('blitz.name.rome'), done: 1, n: 6 }));
+  // V4 CP10A: first lighting on this device uses the "new stamp" line and data-fresh="1".
+  await expect(banner).toHaveAttribute('data-fresh', '1');
+  await expect(banner.locator('.stamp-banner-text')).toHaveText(c('ritual.stamp_new_tpl', { name: c('blitz.name.rome'), done: 1, n: 6 }));
   // Banner sits between the actions row and the chronicle.
   expect(await page.evaluate(() => document.getElementById('stamp-banner')!.nextElementSibling!.id)).toBe('result-chronicle');
 

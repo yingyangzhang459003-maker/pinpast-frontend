@@ -6,6 +6,8 @@
  *     km pill in the emoji tier colour, the reveal card text already shown, and a link to the map at that year.
  *     Only data the player has already seen; no new requests besides the cached credits / polity layers.
  *   - stamp banner: on italy-warmup and city-* runs only, "{name} stamp lit · {done}/{n}" linking to the passport.
+ *     V4 CP10A: data-fresh="1" (+ a short seal animation) when this run lit the stamp for the first time.
+ *   - V4 CP10A #result-pb: "+{delta}" over this device's earlier score on the same route / mode (pp.pb.v1).
  * Injected on demand by app.js (_loadChronicle); never referenced by index.html. Styles: css/chronicle.css.
  * New file (not upstream code). GPL-3.0, see LICENSE.
  */
@@ -120,6 +122,33 @@
     return { slug, key: slug === 'italy-warmup' ? 'warmup' : slug.slice(5), done: done.length, n: STAMPS.length };
   }
 
+  const PB_KEY = 'pp.pb.v1';
+  const lit = (rec, s) => Boolean(rec) && rec[s] !== null && rec[s] !== undefined && rec[s] !== '' && Number.isFinite(Number(rec[s]));
+
+  /**
+   * V4 CP10A: true only when this run lit the stamp for the first time. q._preBlitz / q._prePb are the local records
+   * taken in startChallenge before any write; the server had no result for this slug at start (else run.played, and
+   * no snapshot). A later /api/me/profile that already lists the slug cannot change this answer.
+   */
+  function stampFresh(q) {
+    if (!q || q.kind !== 'quest' || !STAMPS.includes(q.slug) || !q._preBlitz || !q._prePb) return false;
+    return !lit(q._preBlitz, q.slug) && !lit(q._prePb, q.slug);
+  }
+
+  /** Personal record key: the route slug, else the mode (daily / countdown). */
+  function pbKey(q) {
+    return (q && (q.slug || q.kind)) || null;
+  }
+
+  /** { prev, next, delta }: delta only when there was an earlier score on this device and this one beats it. */
+  function pbUpdate(prevTable, key, total) {
+    const prev = lit(prevTable, key) ? Math.round(Number(prevTable[key])) : null;
+    const tot = Number.isFinite(Number(total)) && total !== null && total !== '' ? Math.round(Number(total)) : null;
+    if (tot === null) return { prev, next: prev, delta: null };
+    const beat = prev !== null && tot > prev;
+    return { prev, next: prev === null || beat ? tot : prev, delta: beat ? tot - prev : null };
+  }
+
   const ERAS = ['italy-renaissance-wars', 'italy-risorgimento'];
 
   /**
@@ -157,21 +186,45 @@
     return rows.length ? rows[rows.length - 1] : null;
   }
 
-  function readBlitz() {
+  function readRec(k) {
     try {
-      const o = JSON.parse(root.localStorage.getItem(BLITZ_KEY) || '{}');
+      const o = JSON.parse(root.localStorage.getItem(k) || '{}');
       return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
     } catch (_) { return {}; }
+  }
+  const readBlitz = () => readRec(BLITZ_KEY);
+
+  /** Fresh runs only: store the higher score in pp.pb.v1 and show #result-pb when an earlier score was beaten. */
+  function renderPb(app, q, res, result) {
+    const key = pbKey(q);
+    if (!q || !q._prePb || q._pbDone || !key || !res) return null;
+    q._pbDone = true;
+    const u = pbUpdate(q._prePb, key, res.total);
+    if (u.next === null) return null;
+    const cur = readRec(PB_KEY);
+    const now = pbUpdate(cur, key, u.next);
+    if (now.next !== now.prev) {
+      cur[key] = now.next;
+      try { root.localStorage.setItem(PB_KEY, JSON.stringify(cur)); } catch (_) {}
+    }
+    if (u.delta === null || app._id('result-pb')) return null;
+    const el = app.h('p', { class: 'result-pb', id: 'result-pb', role: 'status', 'data-delta': u.delta }, t('ritual.pb_tpl', { delta: u.delta }));
+    const at = result.querySelector(':scope > .rank-title') || app._id('result-total');
+    if (at) at.after(el);
+    else result.append(el);
+    return el;
   }
 
   function stampName(st) {
     return st.key === 'warmup' ? t('pride.stamp_warmup') : t(`blitz.name.${st.key}`);
   }
 
-  function fillBanner(app, el, st) {
+  function fillBanner(app, el, st, fresh) {
     el.textContent = '';
     el.dataset.done = String(st.done);
-    const msg = st.done >= st.n ? t('stamp_banner.all_tpl', { n: st.n }) : t('stamp_banner.lit_tpl', { name: stampName(st), done: st.done, n: st.n });
+    el.dataset.fresh = fresh ? '1' : '0';
+    const vars = { name: stampName(st), done: st.done, n: st.n };
+    const msg = st.done >= st.n ? t('stamp_banner.all_tpl', { n: st.n }) : t(fresh ? 'ritual.stamp_new_tpl' : 'stamp_banner.lit_tpl', vars);
     const go = app.h('a', { href: '/', 'data-route': '', class: 'stamp-banner-link', id: 'stamp-banner-link' }, t('stamp_banner.cta'));
     go.addEventListener('click', () => {
       let n = 0;
@@ -188,14 +241,15 @@
 
   function renderStampBanner(app, q, result, before) {
     if (!q || q.kind !== 'quest' || !STAMPS.includes(q.slug)) return null;
+    const fresh = stampFresh(q);
     const st = stampState(q.slug, [], readBlitz());
     const el = app.h('p', { class: 'stamp-banner', id: 'stamp-banner', role: 'status', 'data-slug': q.slug });
-    fillBanner(app, el, st);
+    fillBanner(app, el, st, fresh);
     if (before) before.before(el);
     else result.append(el);
     if (root.PP_API) {
       root.PP_API.get('/api/me/profile').then((res) => {
-        if (res && el.isConnected) fillBanner(app, el, stampState(q.slug, res.stamps, readBlitz()));
+        if (res && el.isConnected) fillBanner(app, el, stampState(q.slug, res.stamps, readBlitz()), fresh);
       }).catch(() => {});
     }
     return el;
@@ -258,6 +312,7 @@
     const result = app._id('result');
     if (!result || !q || app._id('result-chronicle')) return null;
     ensureCss();
+    renderPb(app, q, res, result);
     const stops = buildStops(q.items, q.reveals, res && res.kms);
     const span = yearSpan(stops);
     const anchor = anchorOf(result);
@@ -286,7 +341,7 @@
     return details;
   }
 
-  const PP_CHRONICLE = { STAMPS, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, nextRoute, render };
+  const PP_CHRONICLE = { STAMPS, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, stampFresh, pbKey, pbUpdate, nextRoute, render };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_CHRONICLE;
   if (typeof window !== 'undefined') root.PP_CHRONICLE = PP_CHRONICLE;
 })(typeof window !== 'undefined' ? window : globalThis);

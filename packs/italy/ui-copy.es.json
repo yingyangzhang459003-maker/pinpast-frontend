@@ -604,5 +604,15 @@
     "city_tpl": "Próxima parada: Blitz urbano {name}",
     "era_wars": "Siguiente época: ruta de las guerras italianas (1494–1559)",
     "era_risorgimento": "Siguiente época: ruta hacia la unificación (1848–1871)"
+  },
+  "ritual": {
+    "stamp_new_tpl": "Nuevo sello: {name} · {done}/{n}",
+    "pb_tpl": "Nuevo récord personal · +{delta} puntos"
+  },
+  "atlas_era": {
+    "label": "Juega esta época",
+    "warmup": "Juega esta época: Italia de un vistazo (1300–1871)",
+    "wars": "Juega esta época: las guerras italianas (1494–1559)",
+    "risorgimento": "Juega esta época: camino hacia la unificación (1848–1871)"
   }
 }

@@ -172,12 +172,17 @@
   }
 
   function ensureCss() {
-    if (!root.document || root.document.getElementById('pride-css')) return;
-    const link = root.document.createElement('link');
-    link.id = 'pride-css';
-    link.rel = 'stylesheet';
-    link.href = '/css/pride.css';
-    root.document.head.appendChild(link);
+    const doc = root.document;
+    if (!doc) return null;
+    let link = doc.getElementById('pride-css');
+    if (!link) {
+      link = doc.createElement('link');
+      link.id = 'pride-css';
+      link.rel = 'stylesheet';
+      link.href = '/css/pride.css';
+      doc.head.appendChild(link);
+    }
+    return link;
   }
 
   // ---------- Home: identity pill + passport ----------
@@ -224,9 +229,16 @@
     const view = app._id('view');
     const home = view && view.querySelector('.panel.home');
     if (!home || app._id('home-identity')) return null;
-    ensureCss();
-    const idCard = app.h('div', { class: 'home-identity', id: 'home-identity' });
-    const pass = app.h('section', { class: 'panel home-passport', id: 'home-passport' });
+    const css = ensureCss();
+    const waitCss = Boolean(css && !css.sheet && typeof css.addEventListener === 'function');
+    const idCard = app.h('div', { class: 'home-identity', id: 'home-identity', hidden: waitCss || null });
+    const pass = app.h('section', { class: 'panel home-passport', id: 'home-passport', hidden: waitCss || null });
+    if (waitCss) {
+      const show = () => { idCard.hidden = false; pass.hidden = false; };
+      css.addEventListener('load', show, { once: true });
+      css.addEventListener('error', show, { once: true });
+      setTimeout(show, 1500);
+    }
     const local = readProfile();
     app._profile = local;
     fillIdentity(app, idCard, local);

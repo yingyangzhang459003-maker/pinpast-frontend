@@ -85,6 +85,12 @@
         result: null,
         hintUsed: false,
       };
+      // V4 CP10A: local records before any finish / saveBlitzRun write (chronicle.js reads them). A re-viewed result
+      // (run.played) gets no snapshot, so it never shows a new stamp or a new record.
+      if (!run.played) {
+        const ls = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (_) { return {}; } };
+        Object.assign(this.challenge, { _preBlitz: ls('pp.blitz'), _prePb: ls('pp.pb.v1') });
+      }
       const vf = this._id('viewport-frame');
       if (vf) vf.classList.add('has-active-challenge');
       if (run.played) {

@@ -604,5 +604,15 @@
     "city_tpl": "Prochaine étape : Blitz urbain {name}",
     "era_wars": "Époque suivante : parcours des guerres d’Italie (1494–1559)",
     "era_risorgimento": "Époque suivante : parcours vers l’unité (1848–1871)"
+  },
+  "ritual": {
+    "stamp_new_tpl": "Nouveau tampon : {name} · {done}/{n}",
+    "pb_tpl": "Nouveau record perso · +{delta} pts"
+  },
+  "atlas_era": {
+    "label": "Jouer cette époque",
+    "warmup": "Jouer cette époque : l’Italie en un coup d’œil (1300–1871)",
+    "wars": "Jouer cette époque : les guerres d’Italie (1494–1559)",
+    "risorgimento": "Jouer cette époque : vers l’unité italienne (1848–1871)"
   }
 }

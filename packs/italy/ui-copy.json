@@ -604,5 +604,15 @@
     "city_tpl": "Next stop: {name} City Blitz",
     "era_wars": "Next era: the Italian Wars route (1494–1559)",
     "era_risorgimento": "Next era: the Road to Unification route (1848–1871)"
+  },
+  "ritual": {
+    "stamp_new_tpl": "New stamp: {name} · {done}/{n}",
+    "pb_tpl": "New personal record · +{delta} pts"
+  },
+  "atlas_era": {
+    "label": "Play this era",
+    "warmup": "Play this era: the Italy overview (1300–1871)",
+    "wars": "Play this era: The Italian Wars (1494–1559)",
+    "risorgimento": "Play this era: Road to Unification (1848–1871)"
   }
 }
