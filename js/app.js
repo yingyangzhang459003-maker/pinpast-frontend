@@ -152,6 +152,21 @@
       return this._loadPride().then((P) => P[fn](this, ...args)).catch(() => null);
     }
 
+    // V4 CP8: js/chronicle.js (+ css/chronicle.css) is injected after a finished run only; fails silently.
+    _chronicle(q, res) {
+      if (!this._chronLoading) {
+        this._chronLoading = root.PP_CHRONICLE ? Promise.resolve(root.PP_CHRONICLE) : new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = '/js/chronicle.js';
+          s.async = true;
+          s.onload = () => resolve(root.PP_CHRONICLE);
+          s.onerror = () => { this._chronLoading = null; reject(new Error('chronicle')); };
+          document.head.appendChild(s);
+        });
+      }
+      return this._chronLoading.then((C) => (this.challenge === q ? C.render(this, q, res) : null)).catch(() => null);
+    }
+
     _duelInbox(seq) {
       root.PP_API.get('/api/me/challenges').then((r) => {
         if (r && r.total_unseen > 0 && seq === this._routeSeq) return this._duel('renderInbox', r);

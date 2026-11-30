@@ -568,5 +568,19 @@
     "route_quest": "一条意大利任务线",
     "route_city_tpl": "城市闪击：{city}",
     "image_alt_tpl": "{brand} 挑战卡：{route}"
+  },
+  "chronicle": {
+    "summary_tpl": "本次历史手账（{from}–{to}）· 展开 {n} 站纪实与地图跳转",
+    "list_label": "按年份排列的各站",
+    "title_tpl": "{year} · {name}",
+    "km_tpl": "{km} km",
+    "map_tpl": "在 {year} 年地图中查看 →",
+    "badge_aria_tpl": "{year} 年",
+    "photo_alt_tpl": "照片：{place}"
+  },
+  "stamp_banner": {
+    "lit_tpl": "{name} 印章已点亮 · {done}/{n}",
+    "all_tpl": "护照已集齐 · {n}/{n} 枚印章",
+    "cta": "打开护照"
   }
 }

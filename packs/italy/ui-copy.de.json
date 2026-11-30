@@ -568,5 +568,19 @@
     "route_quest": "einer Italien-Route",
     "route_city_tpl": "City Blitz: {city}",
     "image_alt_tpl": "{brand} Herausforderung: {route}"
+  },
+  "chronicle": {
+    "summary_tpl": "Dein Geschichtsheft ({from}–{to}) · {n} Stationen und Kartenlinks öffnen",
+    "list_label": "Stationen nach Jahr",
+    "title_tpl": "{year} · {name}",
+    "km_tpl": "{km} km",
+    "map_tpl": "Auf der Karte von {year} ansehen →",
+    "badge_aria_tpl": "Jahr {year}",
+    "photo_alt_tpl": "Foto: {place}"
+  },
+  "stamp_banner": {
+    "lit_tpl": "Stempel {name} leuchtet · {done}/{n}",
+    "all_tpl": "Pass vollständig · {n}/{n} Stempel",
+    "cta": "Pass öffnen"
   }
 }

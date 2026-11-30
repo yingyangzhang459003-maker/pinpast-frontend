@@ -505,6 +505,8 @@
         this._duel('renderResult', q, res).then(() => (typeof this._pride === 'function' ? this._pride('decorateRematch') : null));
       }
       if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
+      // V4 CP8: 5-stop chronicle + passport stamp banner, after the last .result-actions row (lazy).
+      if (typeof this._chronicle === 'function') this._chronicle(q, res);
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
       this._syncChallengeMobileDock();
       this.setSheet('full');

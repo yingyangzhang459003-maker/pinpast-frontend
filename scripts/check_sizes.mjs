@@ -25,8 +25,9 @@ if (first > LIMITS.first) failures.push(`first screen ${first} B > ${LIMITS.firs
 // V2A-2: js/recap_video.js (Export 15s Video) and js/render_hook.js (?render=1) are lazy too.
 // V4 CP4: js/duel.js + css/duel.css (friend duels) are injected on demand by app.js / duel.js.
 // V4 CP5: js/reveal_fx.js (landmark card + streak flame) is injected on demand by app.js (_loadRevealFx).
+// V4 CP8: js/chronicle.js + css/chronicle.css (result chronicle, stamp banner) are injected on demand by app.js (_chronicle).
 // V4 CP6: js/pride.js + css/pride.css (identity, passport, board chips) are injected on demand by app.js (_loadPride).
-const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'js/duel.js', 'css/duel.css', 'js/reveal_fx.js', 'js/pride.js', 'css/pride.css', 'data/italy/relief.webp'];
+const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'js/duel.js', 'css/duel.css', 'js/reveal_fx.js', 'js/pride.js', 'css/pride.css', 'js/chronicle.js', 'css/chronicle.css', 'data/italy/relief.webp'];
 const LAZY_LIMIT = { js: LIMITS.js, css: 8 * KB, webp: 256 * KB };
 for (const rel of LAZY) {
   const ext = rel.split('.').pop();

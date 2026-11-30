@@ -568,5 +568,19 @@
     "route_quest": "un parcours italien",
     "route_city_tpl": "City Blitz : {city}",
     "image_alt_tpl": "Défi {brand} : {route}"
+  },
+  "chronicle": {
+    "summary_tpl": "Ton carnet d'histoire ({from}–{to}) · ouvrir {n} étapes et liens vers la carte",
+    "list_label": "Étapes par année",
+    "title_tpl": "{year} · {name}",
+    "km_tpl": "{km} km",
+    "map_tpl": "Voir sur la carte de {year} →",
+    "badge_aria_tpl": "Année {year}",
+    "photo_alt_tpl": "Photo : {place}"
+  },
+  "stamp_banner": {
+    "lit_tpl": "Tampon {name} obtenu · {done}/{n}",
+    "all_tpl": "Passeport complet · {n}/{n} tampons",
+    "cta": "Ouvrir le passeport"
   }
 }

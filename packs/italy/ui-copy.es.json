@@ -568,5 +568,19 @@
     "route_quest": "una ruta por Italia",
     "route_city_tpl": "City Blitz: {city}",
     "image_alt_tpl": "Reto {brand}: {route}"
+  },
+  "chronicle": {
+    "summary_tpl": "Tu cuaderno de historia ({from}–{to}) · abre {n} paradas y enlaces al mapa",
+    "list_label": "Paradas por año",
+    "title_tpl": "{year} · {name}",
+    "km_tpl": "{km} km",
+    "map_tpl": "Ver en el mapa de {year} →",
+    "badge_aria_tpl": "Año {year}",
+    "photo_alt_tpl": "Foto: {place}"
+  },
+  "stamp_banner": {
+    "lit_tpl": "Sello {name} conseguido · {done}/{n}",
+    "all_tpl": "Pasaporte completo · {n}/{n} sellos",
+    "cta": "Abrir el pasaporte"
   }
 }

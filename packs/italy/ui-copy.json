@@ -568,5 +568,19 @@
     "route_quest": "an Italy quest route",
     "route_city_tpl": "City Blitz: {city}",
     "image_alt_tpl": "{brand} challenge card: {route}"
+  },
+  "chronicle": {
+    "summary_tpl": "Your history notebook ({from}–{to}) · open {n} stops and map links",
+    "list_label": "Stops by year",
+    "title_tpl": "{year} · {name}",
+    "km_tpl": "{km} km",
+    "map_tpl": "View on the {year} map →",
+    "badge_aria_tpl": "Year {year}",
+    "photo_alt_tpl": "Photo: {place}"
+  },
+  "stamp_banner": {
+    "lit_tpl": "{name} stamp lit · {done}/{n}",
+    "all_tpl": "Passport complete · {n}/{n} stamps",
+    "cta": "Open passport"
   }
 }
