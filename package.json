@@ -6,7 +6,7 @@
   "license": "GPL-3.0-only",
   "scripts": {
     "pages": "node scripts/build_pages.mjs",
-    "check": "node scripts/check_strip.mjs && node scripts/check_no_hardcoded_copy.mjs && node scripts/check_copy_keys.mjs && node scripts/check_brand_literal.mjs && node scripts/check_no_secrets.mjs && node scripts/check_no_quote.mjs && node scripts/check_sizes.mjs",
+    "check": "node scripts/check_strip.mjs && node scripts/check_no_hardcoded_copy.mjs && node scripts/check_copy_keys.mjs && node scripts/check_i18n.mjs && node scripts/check_brand_literal.mjs && node scripts/check_no_secrets.mjs && node scripts/check_no_quote.mjs && node scripts/check_sizes.mjs",
     "test": "node --test tests/unit",
     "serve": "node scripts/dev/serve.mjs",
     "e2e": "playwright test"

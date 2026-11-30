@@ -60,11 +60,11 @@
     border: 0;
     background: transparent;
     cursor: grab;
-    margin-bottom: -16px;
+    margin-bottom: -4px;
     touch-action: none;
   }
   .sheet-handle .grip { width: 32px; height: 4px; border-radius: 2px; background: rgba(43, 38, 34, 0.28); }
-  .sheet-scroll { padding: 4px 16px 8px; }
+  .sheet-scroll { padding: 8px 16px 12px; }
 
   /* Peek during play: year chip + first two clue lines + confirm button. */
   #sheet[data-state="peek"] .play-hint,

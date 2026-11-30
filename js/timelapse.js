@@ -427,7 +427,29 @@
   }
 
   // V2A-2: the ?render=1 hook (js/render_hook.js) reuses the same bake path for offline video frames.
-  const PP_TIMELAPSE = { FILES, CHAPTERS, DURATION_MS, frameAt, yearAt, chapterFor, chapterStarts, msForFrame, smoothstep, open, close, state, bake: { fetchFrame, loadBackdrop, rasterise } };
+  // V3 CP3 story theater: epoch start years, and a programmatic from → to sweep of the live polity layer
+  // (ctrl.setYear per epoch, spread over ms). Returns a cancel function; ms <= 0 or reduced motion jumps to `to`.
+  const epochYears = () => FILES.map((f) => Number(f.slice(1, 5)));
+  function sweepYears(from, to) {
+    const lo = Math.min(from, to);
+    const hi = Math.max(from, to);
+    const mid = epochYears().filter((y) => y > lo && y < hi);
+    return [from, ...(from <= to ? mid : mid.reverse()), to];
+  }
+  function sweep(ctrl, from, to, ms, done) {
+    const ys = sweepYears(from, to);
+    if (!(ms > 0) || reduceMotion()) { ctrl.setYear(to, { immediate: true }); if (done) done(); return () => {}; }
+    let i = 0;
+    ctrl.setYear(from, { immediate: true });
+    const id = setInterval(() => {
+      i += 1;
+      ctrl.setYear(ys[i], { immediate: true });
+      if (i >= ys.length - 1) { clearInterval(id); if (done) done(); }
+    }, ms / (ys.length - 1));
+    return () => clearInterval(id);
+  }
+
+  const PP_TIMELAPSE = { epochYears, sweepYears, sweep, FILES, CHAPTERS, DURATION_MS, frameAt, yearAt, chapterFor, chapterStarts, msForFrame, smoothstep, open, close, state, bake: { fetchFrame, loadBackdrop, rasterise } };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_TIMELAPSE;
   if (typeof window !== 'undefined') root.PP_TIMELAPSE = PP_TIMELAPSE;
 })(typeof window !== 'undefined' ? window : globalThis);

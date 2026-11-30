@@ -7,6 +7,7 @@ import { c, resetBackend, waitReady, tapGeo, isMobile, ROOT } from './helpers';
 
 const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/api/bank.json'), 'utf8')).items as Array<{ item_id: string; answer: { lat: number; lng: number } }>;
 const realBankPath = path.resolve(ROOT, '../content/bank/italy.jsonl');
+const v3BankPath = path.resolve(ROOT, '../content/bank/italy_v3_culture.jsonl');
 const realMap = new Map<string, { lat: number; lng: number }>([['ita-00043', { lat: 44.683333, lng: 10.1 }]]);
 if (fs.existsSync(realBankPath)) {
   for (const ln of fs.readFileSync(realBankPath, 'utf8').split(/\r?\n/)) {
@@ -14,6 +15,18 @@ if (fs.existsSync(realBankPath)) {
     const row = JSON.parse(ln);
     if (row.id && row.event && Number.isFinite(row.event.lat) && Number.isFinite(row.event.lng)) {
       realMap.set(row.id, { lat: row.event.lat, lng: row.event.lng });
+    }
+  }
+}
+if (fs.existsSync(v3BankPath)) {
+  for (const ln of fs.readFileSync(v3BankPath, 'utf8').split(/\r?\n/)) {
+    if (!ln.trim()) continue;
+    const row = JSON.parse(ln);
+    if (typeof row.qid === 'string' && /^Q\d+$/.test(row.qid)) {
+      const iid = `itv-${String(Number(row.qid.slice(1)) % 100000).padStart(5, '0')}`;
+      const lat = Number(row.landmark?.lat ?? row.lat);
+      const lng = Number(row.landmark?.lng ?? row.lng);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) realMap.set(iid, { lat, lng });
     }
   }
 }

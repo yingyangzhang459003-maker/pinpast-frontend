@@ -106,8 +106,12 @@
     return list.map((x) => (x.foreign ? 'foreign' : top.includes(x.id) ? 'major' : 'mid'));
   }
 
+  // V3: localized via packs/<id>/polity-names.json (PP_I18N.polityName); falls back to the Cliopatria name.
   function displayName(n) {
-    return String(n || '').replace(/^\((.*)\)$/, '$1');
+    const raw = String(n || '');
+    const I = root.PP_I18N;
+    const name = I && I.polityNames ? I.polityName(raw) : raw;
+    return name.replace(/^\((.*)\)$/, '$1');
   }
 
   // ---------- controller mixin ----------

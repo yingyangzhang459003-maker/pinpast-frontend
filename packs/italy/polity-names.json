@@ -1,0 +1,1220 @@
+{
+ "meta": {
+  "schema": "polity-names/1",
+  "langs": [
+   "en",
+   "zh",
+   "de",
+   "fr",
+   "it",
+   "es"
+  ],
+  "count": 133,
+  "sources": {
+   "manual": 175,
+   "wikidata": 490,
+   "english_fallback": 0
+  },
+  "wikidata_fetched": "2026-11-30",
+  "note": "Cliopatria polity name (property n) -> localized label. Wikidata labels CC0; manual overrides in pipeline/02c_polity_names.py."
+ },
+ "names": {
+  "(Bourbon Kingdom of France)": {
+   "qid": "Q207162",
+   "en": "(Bourbon Kingdom of France)",
+   "zh": "（法兰西王国（波旁复辟））",
+   "de": "(Königreich Frankreich (Restauration))",
+   "fr": "(Royaume de France (Restauration))",
+   "it": "(Regno di Francia (Restaurazione))",
+   "es": "(Reino de Francia (Restauración))"
+  },
+  "(British Empire)": {
+   "qid": "Q8680",
+   "en": "(British Empire)",
+   "zh": "（大英帝国）",
+   "de": "(Britisches Weltreich)",
+   "fr": "(Empire britannique)",
+   "it": "(Impero britannico)",
+   "es": "(Imperio británico)"
+  },
+  "(Dutch Republic)": {
+   "qid": "Q170072",
+   "en": "(Dutch Republic)",
+   "zh": "（荷兰共和国）",
+   "de": "(Republik der Vereinigten Niederlande)",
+   "fr": "(Provinces-Unies)",
+   "it": "(Repubblica delle Sette Province Unite)",
+   "es": "(Provincias Unidas de los Países Bajos)"
+  },
+  "(First French Empire)": {
+   "qid": "Q71084",
+   "en": "(First French Empire)",
+   "zh": "（法兰西第一帝国）",
+   "de": "(Erstes Kaiserreich)",
+   "fr": "(Premier Empire français)",
+   "it": "(Primo Impero francese)",
+   "es": "(Primer Imperio francés)"
+  },
+  "(French Consulate)": {
+   "qid": "Q877619",
+   "en": "(French Consulate)",
+   "zh": "（法兰西执政府）",
+   "de": "(Französisches Konsulat)",
+   "fr": "(Consulat)",
+   "it": "(Consolato francese)",
+   "es": "(Consulado francés)"
+  },
+  "(French Directory)": {
+   "qid": "Q219817",
+   "en": "(French Directory)",
+   "zh": "（法兰西督政府）",
+   "de": "(Direktorium)",
+   "fr": "(Directoire)",
+   "it": "(Direttorio)",
+   "es": "(Directorio Francés)"
+  },
+  "(French First Republic)": {
+   "qid": "Q58296",
+   "en": "(French First Republic)",
+   "zh": "（法兰西第一共和国）",
+   "de": "(Erste Französische Republik)",
+   "fr": "(Première République française)",
+   "it": "(Prima Repubblica francese)",
+   "es": "(Primera República Francesa)"
+  },
+  "(French Second Republic)": {
+   "qid": "Q58326",
+   "en": "(French Second Republic)",
+   "zh": "（法兰西第二共和国）",
+   "de": "(Zweite Französische Republik)",
+   "fr": "(Deuxième République)",
+   "it": "(Seconda Repubblica francese)",
+   "es": "(Segunda República francesa)"
+  },
+  "(French Third Republic)": {
+   "qid": "Q70802",
+   "en": "(French Third Republic)",
+   "zh": "（法兰西第三共和国）",
+   "de": "(Dritte Französische Republik)",
+   "fr": "(Troisième République française)",
+   "it": "(Terza Repubblica francese)",
+   "es": "(Tercera República Francesa)"
+  },
+  "(Habsburg Monarchy)": {
+   "qid": "Q153136",
+   "en": "(Habsburg Monarchy)",
+   "zh": "（哈布斯堡君主国）",
+   "de": "(Habsburgermonarchie)",
+   "fr": "(Monarchie de Habsbourg)",
+   "it": "(Monarchia asburgica)",
+   "es": "(Monarquía Habsburgo)"
+  },
+  "(Holy Roman Empire)": {
+   "qid": "Q12548",
+   "en": "(Holy Roman Empire)",
+   "zh": "（神圣罗马帝国）",
+   "de": "(Heiliges Römisches Reich)",
+   "fr": "(Saint-Empire romain germanique)",
+   "it": "(Sacro Romano Impero)",
+   "es": "(Sacro Imperio Romano Germánico)"
+  },
+  "(Kingdom of Bohemia)": {
+   "qid": "Q42585",
+   "en": "(Kingdom of Bohemia)",
+   "zh": "（波希米亚王国）",
+   "de": "(Königreich Böhmen)",
+   "fr": "(Royaume de Bohême)",
+   "it": "(Regno di Boemia)",
+   "es": "(Reino de Bohemia)"
+  },
+  "(Kingdom of England)": {
+   "qid": "Q179876",
+   "en": "(Kingdom of England)",
+   "zh": "（英格兰王国）",
+   "de": "(Königreich England)",
+   "fr": "(Royaume d'Angleterre)",
+   "it": "(Regno d'Inghilterra)",
+   "es": "(Reino de Inglaterra)"
+  },
+  "(Kingdom of France)": {
+   "qid": "Q70972",
+   "en": "(Kingdom of France)",
+   "zh": "（法兰西王国）",
+   "de": "(Königreich Frankreich)",
+   "fr": "(Royaume de France)",
+   "it": "(Regno di Francia)",
+   "es": "(Reino de Francia)"
+  },
+  "(Second French Empire)": {
+   "qid": "Q71092",
+   "en": "(Second French Empire)",
+   "zh": "（法兰西第二帝国）",
+   "de": "(Zweites Kaiserreich)",
+   "fr": "(Second Empire)",
+   "it": "(Secondo Impero francese)",
+   "es": "(Segundo Imperio francés)"
+  },
+  "(Spanish Empire)": {
+   "qid": "Q80702",
+   "en": "(Spanish Empire)",
+   "zh": "（西班牙帝国）",
+   "de": "(Spanisches Kolonialreich)",
+   "fr": "(Empire espagnol)",
+   "it": "(Impero spagnolo)",
+   "es": "(Imperio español)"
+  },
+  "Albanian Principalities": {
+   "qid": "Q2658979",
+   "en": "Albanian Principalities",
+   "zh": "阿尔巴尼亚诸公国",
+   "de": "Albanische Fürstentümer",
+   "fr": "Principauté albanaise",
+   "it": "Principati albanesi",
+   "es": "Principados albaneses"
+  },
+  "Ambrosian Republic": {
+   "qid": "Q746443",
+   "en": "Ambrosian Republic",
+   "zh": "安布罗西亚共和国",
+   "de": "Ambrosianische Republik",
+   "fr": "République ambrosienne",
+   "it": "Aurea Repubblica Ambrosiana",
+   "es": "República Ambrosiana"
+  },
+  "Austria-Hungary": {
+   "qid": "Q28513",
+   "en": "Austria-Hungary",
+   "zh": "奥匈帝国",
+   "de": "Österreich-Ungarn",
+   "fr": "Autriche-Hongrie",
+   "it": "Austria-Ungheria",
+   "es": "Imperio austrohúngaro"
+  },
+  "Austrian Empire": {
+   "qid": "Q131964",
+   "en": "Austrian Empire",
+   "zh": "奥地利帝国",
+   "de": "Kaisertum Österreich",
+   "fr": "Empire d'Autriche",
+   "it": "Impero austriaco",
+   "es": "Imperio austríaco"
+  },
+  "Banate of Bosnia": {
+   "qid": "Q3627069",
+   "en": "Banate of Bosnia",
+   "zh": "波斯尼亚巴纳特",
+   "de": "Banat Bosnien",
+   "fr": "Banat de Bosnie",
+   "it": "Banato di Bosnia",
+   "es": "Banato de Bosnia"
+  },
+  "Beylik of Tunis": {
+   "qid": "Q4899891",
+   "en": "Beylik of Tunis",
+   "zh": "突尼斯贝伊国",
+   "de": "Beylik Tunis",
+   "fr": "Beylicat de Tunis",
+   "it": "Beilicato di Tunisi",
+   "es": "Beylicato de Túnez"
+  },
+  "Bourbon Kingdom of France": {
+   "qid": "Q207162",
+   "en": "Bourbon Kingdom of France",
+   "zh": "法兰西王国（波旁复辟）",
+   "de": "Königreich Frankreich (Restauration)",
+   "fr": "Royaume de France (Restauration)",
+   "it": "Regno di Francia (Restaurazione)",
+   "es": "Reino de Francia (Restauración)"
+  },
+  "British Empire": {
+   "qid": "Q8680",
+   "en": "British Empire",
+   "zh": "大英帝国",
+   "de": "Britisches Weltreich",
+   "fr": "Empire britannique",
+   "it": "Impero britannico",
+   "es": "Imperio británico"
+  },
+  "Byzantine Empire": {
+   "qid": "Q12544",
+   "en": "Byzantine Empire",
+   "zh": "拜占庭帝国",
+   "de": "Byzantinisches Reich",
+   "fr": "Empire byzantin",
+   "it": "Impero bizantino",
+   "es": "Imperio bizantino"
+  },
+  "Capetian House of Anjou": {
+   "qid": "Q939200",
+   "en": "Capetian House of Anjou",
+   "zh": "安茹-卡佩家族领地",
+   "de": "Haus Anjou (Kapetinger)",
+   "fr": "Maison capétienne d'Anjou-Sicile",
+   "it": "Angioini",
+   "es": "Casa de Anjou-Sicilia"
+  },
+  "Cisalpine Republic": {
+   "qid": "Q213353",
+   "en": "Cisalpine Republic",
+   "zh": "奇萨尔皮尼共和国",
+   "de": "Cisalpinische Republik",
+   "fr": "République cisalpine",
+   "it": "Repubblica Cisalpina",
+   "es": "República Cisalpina"
+  },
+  "Cispadane Republic": {
+   "qid": "Q463289",
+   "en": "Cispadane Republic",
+   "zh": "奇斯帕达纳共和国",
+   "de": "Cispadanische Republik",
+   "fr": "République cispadane",
+   "it": "Repubblica Cispadana",
+   "es": "República Cispadana"
+  },
+  "Comtat Venaissin": {
+   "qid": "Q1122980",
+   "en": "Comtat Venaissin",
+   "zh": "沃奈桑伯爵领地",
+   "de": "Comtat Venaissin",
+   "fr": "Comtat Venaissin",
+   "it": "Contado Venassino",
+   "es": "Condado Venaissin"
+  },
+  "Corsican Republic": {
+   "qid": "Q71234",
+   "en": "Corsican Republic",
+   "zh": "科西嘉共和国",
+   "de": "Korsische Republik",
+   "fr": "République corse",
+   "it": "Repubblica Corsa",
+   "es": "República Corsa"
+  },
+  "County of Savoy": {
+   "qid": "Q1232887",
+   "en": "County of Savoy",
+   "zh": "萨伏依伯国",
+   "de": "Grafschaft Savoyen",
+   "fr": "Comté de Savoie",
+   "it": "Contea di Savoia",
+   "es": "Condado de Saboya"
+  },
+  "Crown of Aragon": {
+   "qid": "Q204920",
+   "en": "Crown of Aragon",
+   "zh": "阿拉贡王室联合王国",
+   "de": "Krone Aragon",
+   "fr": "Couronne d'Aragon",
+   "it": "Corona d'Aragona",
+   "es": "Corona de Aragón"
+  },
+  "Crown of Castile": {
+   "qid": "Q217196",
+   "en": "Crown of Castile",
+   "zh": "卡斯蒂利亚王国",
+   "de": "Kastilien",
+   "fr": "Couronne de Castille",
+   "it": "Regno di Castiglia e León",
+   "es": "Corona de Castilla"
+  },
+  "Dauphiné": {
+   "qid": "Q19955992",
+   "en": "Dauphiné",
+   "zh": "多菲内",
+   "de": "Dauphiné",
+   "fr": "Dauphiné",
+   "it": "Delfinato",
+   "es": "Delfinado"
+  },
+  "Despotate of Epirus": {
+   "qid": "Q187684",
+   "en": "Despotate of Epirus",
+   "zh": "伊庇鲁斯君主国",
+   "de": "Despotat Epirus",
+   "fr": "Despotat d'Épire",
+   "it": "Despotato d'Epiro",
+   "es": "Despotado de Epiro"
+  },
+  "Duchy of Bavaria": {
+   "qid": "Q47261",
+   "en": "Duchy of Bavaria",
+   "zh": "巴伐利亚公国",
+   "de": "Herzogtum Bayern",
+   "fr": "Duché de Bavière",
+   "it": "Ducato di Baviera",
+   "es": "Ducado de Baviera"
+  },
+  "Duchy of Burgundy": {
+   "qid": "Q4712",
+   "en": "Duchy of Burgundy",
+   "zh": "勃艮第公国",
+   "de": "Herzogtum Burgund",
+   "fr": "Duché de Bourgogne",
+   "it": "Ducato di Borgogna",
+   "es": "Ducado de Borgoña"
+  },
+  "Duchy of Lorraine": {
+   "qid": "Q155019",
+   "en": "Duchy of Lorraine",
+   "zh": "洛林公国",
+   "de": "Herzogtum Lothringen",
+   "fr": "Duché de Lorraine",
+   "it": "Ducato di Lorena",
+   "es": "Ducado de Lorena"
+  },
+  "Duchy of Milan": {
+   "qid": "Q153529",
+   "en": "Duchy of Milan",
+   "zh": "米兰公国",
+   "de": "Herzogtum Mailand",
+   "fr": "Duché de Milan",
+   "it": "Ducato di Milano",
+   "es": "Ducado de Milán"
+  },
+  "Duchy of Modena and Reggio": {
+   "qid": "Q252580",
+   "en": "Duchy of Modena and Reggio",
+   "zh": "摩德纳和雷焦公国",
+   "de": "Herzogtum Modena",
+   "fr": "Duché de Modène et Reggio",
+   "it": "Ducato di Modena e Reggio",
+   "es": "Ducado de Módena"
+  },
+  "Duchy of Parma and Piacenza": {
+   "qid": "Q165040",
+   "en": "Duchy of Parma and Piacenza",
+   "zh": "帕尔马和皮亚琴察公国",
+   "de": "Herzogtum Parma",
+   "fr": "Duché de Parme et Plaisance",
+   "it": "Ducato di Parma e Piacenza",
+   "es": "Ducado de Parma"
+  },
+  "Duchy of Saint Sava": {
+   "qid": "Q106311455",
+   "en": "Duchy of Saint Sava",
+   "zh": "圣萨瓦公国",
+   "de": "Herzogtum des heiligen Sava",
+   "fr": "Duché de Saint-Sava",
+   "it": "Ducato di San Sava",
+   "es": "Ducado de San Sava"
+  },
+  "Duchy of Savoy": {
+   "qid": "Q426025",
+   "en": "Duchy of Savoy",
+   "zh": "萨伏依公国",
+   "de": "Herzogtum Savoyen",
+   "fr": "Duché de Savoie",
+   "it": "Ducato di Savoia",
+   "es": "Ducado de Saboya"
+  },
+  "Duchy of Styria": {
+   "qid": "Q580447",
+   "en": "Duchy of Styria",
+   "zh": "施蒂利亚公国",
+   "de": "Herzogtum Steiermark",
+   "fr": "Duché de Styrie",
+   "it": "Ducato di Stiria",
+   "es": "Ducado de Estiria"
+  },
+  "Dutch Republic": {
+   "qid": "Q170072",
+   "en": "Dutch Republic",
+   "zh": "荷兰共和国",
+   "de": "Republik der Vereinigten Niederlande",
+   "fr": "Provinces-Unies",
+   "it": "Repubblica delle Sette Province Unite",
+   "es": "Provincias Unidas de los Países Bajos"
+  },
+  "Eastern Hungarian Kingdom": {
+   "qid": "Q625380",
+   "en": "Eastern Hungarian Kingdom",
+   "zh": "东匈牙利王国",
+   "de": "Ostungarisches Königreich",
+   "fr": "Royaume de Hongrie orientale",
+   "it": "Regno dell'Ungheria orientale",
+   "es": "Reino de Hungría del Este"
+  },
+  "Electorate of Baden": {
+   "qid": "Q637238",
+   "en": "Electorate of Baden",
+   "zh": "巴登选侯国",
+   "de": "Kurfürstentum Baden",
+   "fr": "Électorat de Bade",
+   "it": "Elettorato di Baden",
+   "es": "Electorado de Baden"
+  },
+  "Electorate of Salzburg": {
+   "qid": "Q646390",
+   "en": "Electorate of Salzburg",
+   "zh": "萨尔茨堡选侯国",
+   "de": "Kurfürstentum Salzburg",
+   "fr": "Électorat de Salzbourg",
+   "it": "Granducato di Salisburgo",
+   "es": "Electorado de Salzburgo"
+  },
+  "First French Empire": {
+   "qid": "Q71084",
+   "en": "First French Empire",
+   "zh": "法兰西第一帝国",
+   "de": "Erstes Kaiserreich",
+   "fr": "Premier Empire français",
+   "it": "Primo Impero francese",
+   "es": "Primer Imperio francés"
+  },
+  "Free County of Burgundy": {
+   "qid": "Q642314",
+   "en": "Free County of Burgundy",
+   "zh": "勃艮第自由伯国",
+   "de": "Grafschaft Burgund",
+   "fr": "Comté de Bourgogne",
+   "it": "Contea di Borgogna",
+   "es": "Franco Condado de Borgoña"
+  },
+  "French Africa": {
+   "qid": "Q19951607",
+   "en": "French Africa",
+   "zh": "法属非洲",
+   "de": "Französisch-Afrika",
+   "fr": "Afrique française",
+   "it": "Africa francese",
+   "es": "África francesa"
+  },
+  "French Algeria": {
+   "qid": "Q218272",
+   "en": "French Algeria",
+   "zh": "法属阿尔及利亚",
+   "de": "Französisch-Algerien",
+   "fr": "Algérie française",
+   "it": "Algeria francese",
+   "es": "Argelia francesa"
+  },
+  "French Consulate": {
+   "qid": "Q877619",
+   "en": "French Consulate",
+   "zh": "法兰西执政府",
+   "de": "Französisches Konsulat",
+   "fr": "Consulat",
+   "it": "Consolato francese",
+   "es": "Consulado francés"
+  },
+  "French Directory": {
+   "qid": "Q219817",
+   "en": "French Directory",
+   "zh": "法兰西督政府",
+   "de": "Direktorium",
+   "fr": "Directoire",
+   "it": "Direttorio",
+   "es": "Directorio Francés"
+  },
+  "French First Republic": {
+   "qid": "Q58296",
+   "en": "French First Republic",
+   "zh": "法兰西第一共和国",
+   "de": "Erste Französische Republik",
+   "fr": "Première République française",
+   "it": "Prima Repubblica francese",
+   "es": "Primera República Francesa"
+  },
+  "French Second Republic": {
+   "qid": "Q58326",
+   "en": "French Second Republic",
+   "zh": "法兰西第二共和国",
+   "de": "Zweite Französische Republik",
+   "fr": "Deuxième République",
+   "it": "Seconda Repubblica francese",
+   "es": "Segunda República francesa"
+  },
+  "French Third Republic": {
+   "qid": "Q70802",
+   "en": "French Third Republic",
+   "zh": "法兰西第三共和国",
+   "de": "Dritte Französische Republik",
+   "fr": "Troisième République française",
+   "it": "Terza Repubblica francese",
+   "es": "Tercera República Francesa"
+  },
+  "German Confederation": {
+   "qid": "Q151624",
+   "en": "German Confederation",
+   "zh": "德意志邦联",
+   "de": "Deutscher Bund",
+   "fr": "Confédération germanique",
+   "it": "Confederazione germanica",
+   "es": "Confederación Germánica"
+  },
+  "German Empire": {
+   "qid": "Q43287",
+   "en": "German Empire",
+   "zh": "德意志帝国",
+   "de": "Deutsches Kaiserreich",
+   "fr": "Empire allemand",
+   "it": "Impero tedesco",
+   "es": "Imperio alemán"
+  },
+  "Giudicato of Arborea": {
+   "qid": "Q1241847",
+   "en": "Giudicato of Arborea",
+   "zh": "阿博雷亚法官区",
+   "de": "Judikat Arborea",
+   "fr": "Judicat d'Arborée",
+   "it": "Giudicato di Arborea",
+   "es": "Juzgado de Arborea"
+  },
+  "Grand Duchy of Baden": {
+   "qid": "Q186320",
+   "en": "Grand Duchy of Baden",
+   "zh": "巴登大公国",
+   "de": "Großherzogtum Baden",
+   "fr": "Grand-duché de Bade",
+   "it": "Granducato di Baden",
+   "es": "Gran Ducado de Baden"
+  },
+  "Grand Duchy of Berg": {
+   "qid": "Q249428",
+   "en": "Grand Duchy of Berg",
+   "zh": "贝格大公国",
+   "de": "Großherzogtum Berg",
+   "fr": "Grand-duché de Berg",
+   "it": "Granducato di Berg",
+   "es": "Gran Ducado de Berg"
+  },
+  "Grand Duchy of Tuscany": {
+   "qid": "Q154849",
+   "en": "Grand Duchy of Tuscany",
+   "zh": "托斯卡纳大公国",
+   "de": "Großherzogtum Toskana",
+   "fr": "Grand-duché de Toscane",
+   "it": "Granducato di Toscana",
+   "es": "Gran Ducado de Toscana"
+  },
+  "Habsburg Monarchy": {
+   "qid": "Q153136",
+   "en": "Habsburg Monarchy",
+   "zh": "哈布斯堡君主国",
+   "de": "Habsburgermonarchie",
+   "fr": "Monarchie de Habsbourg",
+   "it": "Monarchia asburgica",
+   "es": "Monarquía Habsburgo"
+  },
+  "Hafsid Dynasty": {
+   "qid": "Q752662",
+   "en": "Hafsid Dynasty",
+   "zh": "哈夫斯王朝",
+   "de": "Hafsiden",
+   "fr": "Hafsides",
+   "it": "Dinastia hafside",
+   "es": "Dinastía hafsí"
+  },
+  "Helvetic Republic": {
+   "qid": "Q206696",
+   "en": "Helvetic Republic",
+   "zh": "海尔维第共和国",
+   "de": "Helvetische Republik",
+   "fr": "République helvétique",
+   "it": "Repubblica Elvetica",
+   "es": "República Helvética"
+  },
+  "Holy Roman Empire Minor States": {
+   "qid": "Q12548",
+   "en": "Holy Roman Empire Minor States",
+   "zh": "神圣罗马帝国诸小邦",
+   "de": "Kleinere Reichsstände",
+   "fr": "Petits États du Saint-Empire",
+   "it": "Stati minori del Sacro Romano Impero",
+   "es": "Estados menores del Sacro Imperio"
+  },
+  "House of Anjou-Sicily": {
+   "qid": "Q939200",
+   "en": "House of Anjou-Sicily",
+   "zh": "安茹-西西里家族领地",
+   "de": "Haus Anjou-Sizilien",
+   "fr": "Maison d'Anjou-Sicile",
+   "it": "Angioini di Sicilia",
+   "es": "Casa de Anjou-Sicilia"
+  },
+  "House of Bourbon": {
+   "qid": "Q58389",
+   "en": "House of Bourbon",
+   "zh": "波旁家族领地",
+   "de": "Haus Bourbon",
+   "fr": "Maison de Bourbon",
+   "it": "Borbone",
+   "es": "Casa de Borbón"
+  },
+  "House of Habsburg": {
+   "qid": "Q65968",
+   "en": "House of Habsburg",
+   "zh": "哈布斯堡家族领地",
+   "de": "Habsburg",
+   "fr": "Maison de Habsbourg",
+   "it": "Casa d'Asburgo",
+   "es": "Casa de Habsburgo"
+  },
+  "House of Savoy": {
+   "qid": "Q200229",
+   "en": "House of Savoy",
+   "zh": "萨伏依家族领地",
+   "de": "Haus Savoyen",
+   "fr": "Maison de Savoie",
+   "it": "Casa Savoia",
+   "es": "Casa de Saboya"
+  },
+  "House of Valois-Anjou": {
+   "qid": "Q1716871",
+   "en": "House of Valois-Anjou",
+   "zh": "瓦卢瓦-安茹家族领地",
+   "de": "Jüngeres Haus Anjou",
+   "fr": "Maison de Valois-Anjou",
+   "it": "Angioini",
+   "es": "Casa de Anjou-Valois"
+  },
+  "House of Wittelsbach": {
+   "qid": "Q131621",
+   "en": "House of Wittelsbach",
+   "zh": "维特尔斯巴赫家族领地",
+   "de": "Wittelsbach",
+   "fr": "Maison de Wittelsbach",
+   "it": "Wittelsbach",
+   "es": "Casa de Wittelsbach"
+  },
+  "Hungarian Nationalists": {
+   "qid": "Q18331029",
+   "en": "Hungarian Nationalists",
+   "zh": "匈牙利革命政权",
+   "de": "Ungarische Revolutionsregierung",
+   "fr": "Révolutionnaires hongrois",
+   "it": "Rivoluzionari ungheresi",
+   "es": "Revolucionarios húngaros"
+  },
+  "Iberian Union": {
+   "qid": "Q377350",
+   "en": "Iberian Union",
+   "zh": "伊比利亚联盟",
+   "de": "Iberische Union",
+   "fr": "Union ibérique",
+   "it": "Unione iberica",
+   "es": "Unión Ibérica"
+  },
+  "Italian Nationalists": {
+   "qid": "Q6093359",
+   "en": "Italian Nationalists",
+   "zh": "意大利革命政权",
+   "de": "Italienische Revolutionäre",
+   "fr": "Révolutionnaires italiens",
+   "it": "Patrioti italiani",
+   "es": "Revolucionarios italianos"
+  },
+  "Italian Republic (Napoleonic)": {
+   "qid": "Q723118",
+   "en": "Italian Republic (Napoleonic)",
+   "zh": "意大利共和国（拿破仑时期）",
+   "de": "Italienische Republik (napoleonisch)",
+   "fr": "République italienne (napoléonienne)",
+   "it": "Repubblica Italiana (napoleonica)",
+   "es": "República Italiana (napoleónica)"
+  },
+  "Kingdom of Arles": {
+   "qid": "Q3271735",
+   "en": "Kingdom of Arles",
+   "zh": "阿尔勒王国",
+   "de": "Königreich Arelat",
+   "fr": "Royaume d'Arles",
+   "it": "Regno di Arles",
+   "es": "Reino de Arlés"
+  },
+  "Kingdom of Bavaria": {
+   "qid": "Q154195",
+   "en": "Kingdom of Bavaria",
+   "zh": "巴伐利亚王国",
+   "de": "Königreich Bayern",
+   "fr": "Royaume de Bavière",
+   "it": "Regno di Baviera",
+   "es": "Reino de Baviera"
+  },
+  "Kingdom of Bohemia": {
+   "qid": "Q42585",
+   "en": "Kingdom of Bohemia",
+   "zh": "波希米亚王国",
+   "de": "Königreich Böhmen",
+   "fr": "Royaume de Bohême",
+   "it": "Regno di Boemia",
+   "es": "Reino de Bohemia"
+  },
+  "Kingdom of Bosnia": {
+   "qid": "Q2980623",
+   "en": "Kingdom of Bosnia",
+   "zh": "波斯尼亚王国",
+   "de": "Königreich Bosnien",
+   "fr": "Royaume de Bosnie",
+   "it": "Regno di Bosnia",
+   "es": "Reino de Bosnia"
+  },
+  "Kingdom of England": {
+   "qid": "Q179876",
+   "en": "Kingdom of England",
+   "zh": "英格兰王国",
+   "de": "Königreich England",
+   "fr": "Royaume d'Angleterre",
+   "it": "Regno d'Inghilterra",
+   "es": "Reino de Inglaterra"
+  },
+  "Kingdom of Etruria": {
+   "qid": "Q223793",
+   "en": "Kingdom of Etruria",
+   "zh": "伊特鲁里亚王国",
+   "de": "Königreich Etrurien",
+   "fr": "Royaume d'Étrurie",
+   "it": "Regno di Etruria",
+   "es": "Reino de Etruria"
+  },
+  "Kingdom of France": {
+   "qid": "Q70972",
+   "en": "Kingdom of France",
+   "zh": "法兰西王国",
+   "de": "Königreich Frankreich",
+   "fr": "Royaume de France",
+   "it": "Regno di Francia",
+   "es": "Reino de Francia"
+  },
+  "Kingdom of Great Britain": {
+   "qid": "Q161885",
+   "en": "Kingdom of Great Britain",
+   "zh": "大不列颠王国",
+   "de": "Königreich Großbritannien",
+   "fr": "Royaume de Grande-Bretagne",
+   "it": "Regno di Gran Bretagna",
+   "es": "Reino de Gran Bretaña"
+  },
+  "Kingdom of Greece": {
+   "qid": "Q209065",
+   "en": "Kingdom of Greece",
+   "zh": "希腊王国",
+   "de": "Königreich Griechenland",
+   "fr": "Royaume de Grèce",
+   "it": "Regno di Grecia",
+   "es": "Reino de Grecia"
+  },
+  "Kingdom of Hungary": {
+   "qid": "Q16056854",
+   "en": "Kingdom of Hungary",
+   "zh": "匈牙利王国",
+   "de": "Königreich Ungarn",
+   "fr": "Royaume de Hongrie",
+   "it": "Regno d'Ungheria",
+   "es": "Reino de Hungría (1301-1526)"
+  },
+  "Kingdom of Italy": {
+   "qid": "Q172579",
+   "en": "Kingdom of Italy",
+   "zh": "意大利王国",
+   "de": "Königreich Italien",
+   "fr": "Royaume d'Italie",
+   "it": "Regno d'Italia",
+   "es": "Reino de Italia"
+  },
+  "Kingdom of Italy (Napoleonic)": {
+   "qid": "Q223936",
+   "en": "Kingdom of Italy (Napoleonic)",
+   "zh": "意大利王国（拿破仑时期）",
+   "de": "Königreich Italien (napoleonisch)",
+   "fr": "Royaume d'Italie (napoléonien)",
+   "it": "Regno d'Italia (napoleonico)",
+   "es": "Reino de Italia (napoleónico)"
+  },
+  "Kingdom of Monaco": {
+   "qid": "Q235",
+   "en": "Kingdom of Monaco",
+   "zh": "摩纳哥",
+   "de": "Monaco",
+   "fr": "Monaco",
+   "it": "Monaco",
+   "es": "Mónaco"
+  },
+  "Kingdom of Naples": {
+   "qid": "Q173065",
+   "en": "Kingdom of Naples",
+   "zh": "那不勒斯王国",
+   "de": "Königreich Neapel",
+   "fr": "Royaume de Naples",
+   "it": "Regno di Napoli",
+   "es": "Reino de Nápoles"
+  },
+  "Kingdom of Naples (Napoleonic)": {
+   "qid": "Q48779892",
+   "en": "Kingdom of Naples (Napoleonic)",
+   "zh": "那不勒斯王国（拿破仑时期）",
+   "de": "Königreich Neapel (napoleonisch)",
+   "fr": "Royaume de Naples (napoléonien)",
+   "it": "Regno di Napoli (napoleonico)",
+   "es": "Reino de Nápoles (napoleónico)"
+  },
+  "Kingdom of Prussia": {
+   "qid": "Q27306",
+   "en": "Kingdom of Prussia",
+   "zh": "普鲁士王国",
+   "de": "Königreich Preußen",
+   "fr": "Royaume de Prusse",
+   "it": "Regno di Prussia",
+   "es": "Reino de Prusia"
+  },
+  "Kingdom of Sardinia": {
+   "qid": "Q2577303",
+   "en": "Kingdom of Sardinia",
+   "zh": "撒丁王国",
+   "de": "Königreich Sardinien (1720-1861)",
+   "fr": "Royaume de Sardaigne",
+   "it": "Regno di Sardegna",
+   "es": "Reino de Cerdeña-Piamonte"
+  },
+  "Kingdom of Serbia": {
+   "qid": "Q2415003",
+   "en": "Kingdom of Serbia",
+   "zh": "塞尔维亚王国",
+   "de": "Königreich Serbien",
+   "fr": "Royaume de Serbie",
+   "it": "Regno di Serbia",
+   "es": "Reino de Serbia (1217-1346)"
+  },
+  "Kingdom of Sicily": {
+   "qid": "Q188586",
+   "en": "Kingdom of Sicily",
+   "zh": "西西里王国",
+   "de": "Königreich Sizilien",
+   "fr": "Royaume de Sicile",
+   "it": "Regno di Sicilia",
+   "es": "Reino de Sicilia"
+  },
+  "Kingdom of Spain": {
+   "qid": "Q29",
+   "en": "Kingdom of Spain",
+   "zh": "西班牙王国",
+   "de": "Königreich Spanien",
+   "fr": "Royaume d'Espagne",
+   "it": "Regno di Spagna",
+   "es": "Reino de España"
+  },
+  "Kingdom of Syrmia": {
+   "qid": "Q6412664",
+   "en": "Kingdom of Syrmia",
+   "zh": "斯雷姆王国",
+   "de": "Königreich Syrmien",
+   "fr": "Royaume de Syrmie",
+   "it": "Regno di Sirmia",
+   "es": "Reino de Sirmia"
+  },
+  "Kingdom of Württemberg": {
+   "qid": "Q159631",
+   "en": "Kingdom of Württemberg",
+   "zh": "符腾堡王国",
+   "de": "Königreich Württemberg",
+   "fr": "Royaume du Wurtemberg",
+   "it": "Regno di Württemberg",
+   "es": "Reino de Wurtemberg"
+  },
+  "Kingdom of the Two Sicilies": {
+   "qid": "Q180393",
+   "en": "Kingdom of the Two Sicilies",
+   "zh": "两西西里王国",
+   "de": "Königreich beider Sizilien",
+   "fr": "Royaume des Deux-Siciles",
+   "it": "Regno delle Due Sicilie",
+   "es": "Reino de las Dos Sicilias"
+  },
+  "Ligurian Republic": {
+   "qid": "Q659312",
+   "en": "Ligurian Republic",
+   "zh": "利古里亚共和国",
+   "de": "Ligurische Republik",
+   "fr": "République ligurienne",
+   "it": "Repubblica Ligure",
+   "es": "República Ligur"
+  },
+  "Margraviate of Brandenburg": {
+   "qid": "Q148499",
+   "en": "Margraviate of Brandenburg",
+   "zh": "勃兰登堡边领",
+   "de": "Mark Brandenburg",
+   "fr": "Marche de Brandebourg",
+   "it": "Marca di Brandeburgo",
+   "es": "Margraviato de Brandeburgo"
+  },
+  "Marinid Sultanate": {
+   "qid": "Q582861",
+   "en": "Marinid Sultanate",
+   "zh": "马林苏丹国",
+   "de": "Sultanat der Meriniden",
+   "fr": "Sultanat mérinide",
+   "it": "Sultanato merinide",
+   "es": "Sultanato benimerín"
+  },
+  "Moravian Serbia": {
+   "qid": "Q2273304",
+   "en": "Moravian Serbia",
+   "zh": "摩拉维亚塞尔维亚",
+   "de": "Morava-Serbien",
+   "fr": "Principauté de Serbie",
+   "it": "Serbia Moravica",
+   "es": "Serbia del Morava"
+  },
+  "North German Confederation": {
+   "qid": "Q150981",
+   "en": "North German Confederation",
+   "zh": "北德意志邦联",
+   "de": "Norddeutscher Bund",
+   "fr": "Confédération de l'Allemagne du Nord",
+   "it": "Confederazione Tedesca del Nord",
+   "es": "Confederación Alemana del Norte"
+  },
+  "Ottoman Empire": {
+   "qid": "Q12560",
+   "en": "Ottoman Empire",
+   "zh": "奥斯曼帝国",
+   "de": "Osmanisches Reich",
+   "fr": "Empire ottoman",
+   "it": "Impero ottomano",
+   "es": "Imperio otomano"
+  },
+  "Papal States": {
+   "qid": "Q170174",
+   "en": "Papal States",
+   "zh": "教皇国",
+   "de": "Kirchenstaat",
+   "fr": "États pontificaux",
+   "it": "Stato Pontificio",
+   "es": "Estados Pontificios"
+  },
+  "Patriarchate of Aquileia": {
+   "qid": "Q836894",
+   "en": "Patriarchate of Aquileia",
+   "zh": "阿奎莱亚宗主教国",
+   "de": "Patriarchat von Aquileja",
+   "fr": "Patriarcat d'Aquilée",
+   "it": "Patriarcato di Aquileia",
+   "es": "Patriarcado de Aquilea"
+  },
+  "Principality of Hohenzollern-Sigmaringen": {
+   "qid": "Q157013",
+   "en": "Principality of Hohenzollern-Sigmaringen",
+   "zh": "霍亨索伦-西格马林根亲王国",
+   "de": "Fürstentum Hohenzollern-Sigmaringen",
+   "fr": "Principauté de Hohenzollern-Sigmaringen",
+   "it": "Hohenzollern-Sigmaringen",
+   "es": "Hohenzollern-Sigmaringen"
+  },
+  "Principality of Liechtenstein": {
+   "qid": "Q347",
+   "en": "Principality of Liechtenstein",
+   "zh": "列支敦士登亲王国",
+   "de": "Fürstentum Liechtenstein",
+   "fr": "Principauté de Liechtenstein",
+   "it": "Principato del Liechtenstein",
+   "es": "Principado de Liechtenstein"
+  },
+  "Principality of Monaco": {
+   "qid": "Q235",
+   "en": "Principality of Monaco",
+   "zh": "摩纳哥亲王国",
+   "de": "Fürstentum Monaco",
+   "fr": "Principauté de Monaco",
+   "it": "Principato di Monaco",
+   "es": "Principado de Mónaco"
+  },
+  "Principality of Montenegro": {
+   "qid": "Q779011",
+   "en": "Principality of Montenegro",
+   "zh": "黑山公国",
+   "de": "Fürstentum Montenegro",
+   "fr": "Principauté du Monténégro",
+   "it": "Principato del Montenegro",
+   "es": "Principado de Montenegro"
+  },
+  "Principality of Orange": {
+   "qid": "Q2281221",
+   "en": "Principality of Orange",
+   "zh": "奥兰治亲王国",
+   "de": "Fürstentum Orange",
+   "fr": "Principauté d'Orange",
+   "it": "Principato di Orange",
+   "es": "Principado de Orange"
+  },
+  "Principality of Serbia": {
+   "qid": "Q684030",
+   "en": "Principality of Serbia",
+   "zh": "塞尔维亚公国",
+   "de": "Fürstentum Serbien",
+   "fr": "Principauté de Serbie",
+   "it": "Principato di Serbia",
+   "es": "Principado de Serbia"
+  },
+  "Principality of Upper Hungary": {
+   "qid": "Q7245120",
+   "en": "Principality of Upper Hungary",
+   "zh": "上匈牙利公国",
+   "de": "Fürstentum Oberungarn",
+   "fr": "Principauté de Haute-Hongrie",
+   "it": "Principato dell'Alta Ungheria",
+   "es": "Principado de Alta Hungría"
+  },
+  "Principality of Valona": {
+   "qid": "Q7245121",
+   "en": "Principality of Valona",
+   "zh": "发罗拉公国",
+   "de": "Fürstentum Valona",
+   "fr": "Principauté de Valona",
+   "it": "Principato di Valona",
+   "es": "Principado de Valona"
+  },
+  "Principality of Valona and Kanina": {
+   "qid": "Q7245121",
+   "en": "Principality of Valona and Kanina",
+   "zh": "发罗拉与卡尼纳公国",
+   "de": "Fürstentum Valona und Kanina",
+   "fr": "Principauté de Valona et Kanina",
+   "it": "Principato di Valona e Kanina",
+   "es": "Principado de Valona y Kanina"
+  },
+  "Regency of Algiers": {
+   "qid": "Q3045696",
+   "en": "Regency of Algiers",
+   "zh": "阿尔及尔摄政国",
+   "de": "Regentschaft Algier",
+   "fr": "Régence d'Alger",
+   "it": "Reggenza di Algeri",
+   "es": "Regencia de Argel"
+  },
+  "Republic of Florence": {
+   "qid": "Q148540",
+   "en": "Republic of Florence",
+   "zh": "佛罗伦萨共和国",
+   "de": "Republik Florenz",
+   "fr": "République florentine",
+   "it": "Repubblica di Firenze",
+   "es": "República de Florencia"
+  },
+  "Republic of Genoa": {
+   "qid": "Q174306",
+   "en": "Republic of Genoa",
+   "zh": "热那亚共和国",
+   "de": "Republik Genua",
+   "fr": "République de Gênes",
+   "it": "Repubblica di Genova",
+   "es": "República de Génova"
+  },
+  "Republic of Pisa": {
+   "qid": "Q1365493",
+   "en": "Republic of Pisa",
+   "zh": "比萨共和国",
+   "de": "Geschichte Pisas",
+   "fr": "République de Pise",
+   "it": "Repubblica di Pisa",
+   "es": "República de Pisa"
+  },
+  "Republic of Ragusa": {
+   "qid": "Q208169",
+   "en": "Republic of Ragusa",
+   "zh": "拉古萨共和国",
+   "de": "Republik Ragusa",
+   "fr": "République de Raguse",
+   "it": "Repubblica di Ragusa",
+   "es": "República de Ragusa"
+  },
+  "Republic of San Marino": {
+   "qid": "Q238",
+   "en": "Republic of San Marino",
+   "zh": "圣马力诺共和国",
+   "de": "Republik San Marino",
+   "fr": "République de Saint-Marin",
+   "it": "Repubblica di San Marino",
+   "es": "República de San Marino"
+  },
+  "Republic of Venice": {
+   "qid": "Q4948",
+   "en": "Republic of Venice",
+   "zh": "威尼斯共和国",
+   "de": "Republik Venedig",
+   "fr": "République de Venise",
+   "it": "Repubblica di Venezia",
+   "es": "República de Venecia"
+  },
+  "Revolutionary Roman Republic": {
+   "qid": "Q175881",
+   "en": "Revolutionary Roman Republic",
+   "zh": "罗马共和国（1798–1799）",
+   "de": "Römische Republik (1798–1799)",
+   "fr": "République romaine (1798-1799)",
+   "it": "Repubblica Romana (1798-1799)",
+   "es": "República Romana (1798-1799)"
+  },
+  "Second French Empire": {
+   "qid": "Q71092",
+   "en": "Second French Empire",
+   "zh": "法兰西第二帝国",
+   "de": "Zweites Kaiserreich",
+   "fr": "Second Empire",
+   "it": "Secondo Impero francese",
+   "es": "Segundo Imperio francés"
+  },
+  "Septinsular Republic": {
+   "qid": "Q1077630",
+   "en": "Septinsular Republic",
+   "zh": "塞普丁修拉共和国",
+   "de": "Republik der Ionischen Inseln",
+   "fr": "République des Sept-Îles",
+   "it": "Repubblica delle Sette Isole Unite",
+   "es": "República de las Islas Jónicas"
+  },
+  "Serbian Despots": {
+   "qid": "Q878319",
+   "en": "Serbian Despots",
+   "zh": "塞尔维亚君主国",
+   "de": "Serbisches Despotat",
+   "fr": "Despotat de Serbie",
+   "it": "Despotato di Serbia",
+   "es": "Despotado de Serbia"
+  },
+  "Serbian Empire": {
+   "qid": "Q1406298",
+   "en": "Serbian Empire",
+   "zh": "塞尔维亚帝国",
+   "de": "Serbisches Reich",
+   "fr": "Empire serbe",
+   "it": "Impero serbo",
+   "es": "Imperio serbio"
+  },
+  "Spanish Empire": {
+   "qid": "Q80702",
+   "en": "Spanish Empire",
+   "zh": "西班牙帝国",
+   "de": "Spanisches Kolonialreich",
+   "fr": "Empire espagnol",
+   "it": "Impero spagnolo",
+   "es": "Imperio español"
+  },
+  "Swedish Empire": {
+   "qid": "Q215443",
+   "en": "Swedish Empire",
+   "zh": "瑞典帝国",
+   "de": "Schwedisches Reich",
+   "fr": "Époque de l’empire suédois",
+   "it": "Impero svedese",
+   "es": "Imperio sueco"
+  },
+  "Swiss Confederation": {
+   "qid": "Q39",
+   "en": "Swiss Confederation",
+   "zh": "瑞士邦联",
+   "de": "Alte Eidgenossenschaft",
+   "fr": "Confédération suisse",
+   "it": "Confederazione svizzera",
+   "es": "Confederación Suiza"
+  },
+  "Union of Utrecht": {
+   "qid": "Q216165",
+   "en": "Union of Utrecht",
+   "zh": "乌得勒支同盟",
+   "de": "Utrechter Union",
+   "fr": "Union d'Utrecht",
+   "it": "Unione di Utrecht",
+   "es": "Unión de Utrecht"
+  }
+ }
+}

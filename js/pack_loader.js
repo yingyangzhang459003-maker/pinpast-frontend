@@ -51,25 +51,45 @@
       return url;
     },
 
-    async load(packId) {
+    polityNames: null,
+    lang: 'en',
+
+    // V3 i18n: ui-copy.<lang>.json next to ui-copy.json (English, always loaded as the fallback).
+    copyUrl(lang) {
+      const base = (this.pack && this.pack.copy) || '/packs/italy/ui-copy.json';
+      return !lang || lang === 'en' ? base : base.replace(/\.json$/, `.${lang}.json`);
+    },
+
+    async load(packId, lang) {
       const id = /^[a-z]{2,16}$/.test(packId) ? packId : 'italy';
       const [brand, pack] = await Promise.all([
         fetchJson('/packs/_shared/brand.json'),
         fetchJson(`/packs/${id}/pack.json`),
       ]);
       if (pack.schema !== 'pack/1') throw new root.PP_API.ApiError(0, 'SERVER', 'err.network');
-      const [copy, manifest] = await Promise.all([
+      const want = lang || (root.PP_I18N && root.PP_I18N.lang) || 'en';
+      const l = /^[a-z]{2}$/.test(want) ? want : 'en';
+      this.pack = pack;
+      const [copyEn, copyLang, polityNames, manifest] = await Promise.all([
         fetchJson(pack.copy),
+        l === 'en' ? Promise.resolve(null) : fetchJson(this.copyUrl(l)).catch(() => {
+          console.warn('pack: ui-copy missing, English fallback for', l);
+          return null;
+        }),
+        fetchJson(`/packs/${id}/polity-names.json`).catch(() => null),
         fetchJson(this.dataUrl(pack.polities.manifest)).catch((e) => {
           console.warn('pack: polity manifest unavailable', e && e.code);
           return { epochs: [] };
         }),
       ]);
-      if (!copy.meta || copy.meta.content_version !== pack.content_version) {
+      if (!copyEn.meta || copyEn.meta.content_version !== pack.content_version) {
         console.warn('pack: ui-copy content_version differs from pack.content_version');
       }
-      Object.assign(this, { brand, pack, copy, manifest });
-      return { brand, pack, copy, manifest };
+      const copy = copyLang || copyEn;
+      const copyLangEff = copyLang ? l : 'en';
+      if (root.PP_I18N) root.PP_I18N.polityNames = polityNames;
+      Object.assign(this, { brand, pack, copy, copyEn, manifest, polityNames, lang: copyLangEff });
+      return { brand, pack, copy, copyEn, lang: copyLangEff, polityNames, manifest };
     },
 
     async polities(year) {

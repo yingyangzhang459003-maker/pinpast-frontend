@@ -99,7 +99,8 @@
   }
 
   async function request(method, path, query, body, retried) {
-    const url = buildUrl(path, query);
+    // V3: the Worker localizes card text from ?lang= (js/i18n.js; absent → English).
+    const url = root.PP_I18N ? root.PP_I18N.withLang(buildUrl(path, query)) : buildUrl(path, query);
     const { status, body: data } = await rawRequest(method, url, body);
     if (status >= 200 && status < 300) return data;
     const err = (data && data.error) || {};

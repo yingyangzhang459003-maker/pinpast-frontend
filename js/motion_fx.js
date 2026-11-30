@@ -435,16 +435,38 @@
 
     openTimelapse() {
       if (root.PP_TIMELAPSE) return root.PP_TIMELAPSE.open(this);
+      return this._loadTimelapse().then((TL) => TL.open(this), (e) => { this.toast(t('err.network')); throw e; });
+    }
+
+    // Injects js/timelapse.js once (also used by the story theater's from → to sweep).
+    _loadTimelapse() {
+      if (root.PP_TIMELAPSE) return Promise.resolve(root.PP_TIMELAPSE);
       if (this._tlLoading) return this._tlLoading;
       this._tlLoading = new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = '/js/timelapse.js';
         s.async = true;
-        s.onload = () => resolve(root.PP_TIMELAPSE.open(this));
-        s.onerror = () => { this._tlLoading = null; this.toast(t('err.network')); reject(new Error('timelapse')); };
+        s.onload = () => resolve(root.PP_TIMELAPSE);
+        s.onerror = () => { this._tlLoading = null; reject(new Error('timelapse')); };
         document.head.appendChild(s);
       });
       return this._tlLoading;
+    }
+
+    // V3 CP3: highlight a whole polity by English name for ms (story theater arrival). No-op under reduced motion.
+    _fxPulsePolity(name, ms) {
+      const g = this.grpPolities;
+      if (!g || !name || reduceMotion()) return false;
+      const apply = () => {
+        const els = g.querySelectorAll(`path[data-n="${CSS.escape(String(name))}"]`);
+        els.forEach((el) => el.classList.add('is-theater-pulse'));
+        setTimeout(() => els.forEach((el) => el.classList.remove('is-theater-pulse')), ms || 1400);
+        return els.length > 0;
+      };
+      if (apply()) return true;
+      const on = () => { this.svg.removeEventListener('pp:polities', on); apply(); };
+      this.svg.addEventListener('pp:polities', on);
+      return true;
     }
   }
 

@@ -107,10 +107,17 @@
       this._syncChallengeScrubberState(false);
       if (window.PP_QuizPoster) window.PP_QuizPoster.close();
       this._hintOn = false;
+      if (typeof this._theaterClear === 'function') this._theaterClear();
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
     }
 
     presentChallengeRound() {
+      // V3 CP3: the tour runs the story-theater transition first (no-op elsewhere).
+      if (typeof this._theaterTransition === 'function' && this._theaterTransition(this.challenge.idx, () => this._presentRoundNow())) return;
+      this._presentRoundNow();
+    }
+
+    _presentRoundNow() {
       const q = this.challenge;
       const item = q.items[q.idx];
       q.pending = null;
@@ -283,8 +290,9 @@
       this._renderChallengeAnsweredVerdict(reveal);
       if (typeof this._fxReveal === 'function') this._fxReveal(guess, ans, reveal);
       this._syncChallengeMobileDock();
-      const nextBtn = this._id('btn-next');
-      if (nextBtn && typeof nextBtn.scrollIntoView === 'function') nextBtn.scrollIntoView({ block: 'nearest' });
+      const isMobile = Boolean(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+      const target = isMobile ? this._id('reveal-box') : this._id('btn-next');
+      if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: isMobile ? 'start' : 'nearest' });
     }
 
     _drawArc(guess, reveal, ans) {
@@ -343,7 +351,7 @@
           reveal.pts >= 990 ? h('span', { class: 'perfect' }, t('play.perfect')) : null),
         this.renderCard(reveal.card, { itemId: reveal.item_id, allowMap: false }),
         h('div', { class: 'play-actions' }, next));
-      if (typeof this._tourAfterReveal === 'function') this._tourAfterReveal(q.idx);
+      if (typeof this._tourAfterReveal === 'function') this._tourAfterReveal(q.idx, reveal);
       next.focus({ preventScroll: true });
     }
 

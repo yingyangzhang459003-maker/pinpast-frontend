@@ -1,0 +1,66 @@
+/* V3 CP3 story theater: transition overlay, era ribbon, reveal-card extras. Parchment + terracotta. GPL-3.0. */
+:root { --terracotta: #b5452f; --terracotta-soft: rgba(181, 69, 47, 0.14); }
+.pp-theater {
+  position: absolute; left: 12px; top: 60px; z-index: 6; max-width: min(360px, calc(100% - 24px));
+  display: flex; gap: 10px; align-items: flex-end; padding: 10px 12px;
+  background: rgba(243, 238, 228, 0.94); border: 1px solid var(--hairline); border-left: 4px solid var(--terracotta);
+  border-radius: var(--corner-radius); box-shadow: var(--card-shadow); animation: pp-theater-in 320ms ease-out;
+}
+.pp-theater .pp-fig { width: 72px; height: auto; flex: none; filter: drop-shadow(0 3px 4px rgba(43, 38, 34, 0.25)); }
+.pp-theater-cap { margin: 0; font-family: var(--serif-stack); font-size: 15px; line-height: 1.35; color: var(--text-main); }
+.pp-theater-cap b { display: block; color: var(--terracotta); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.pp-theater-skip { align-self: flex-start; flex: none; min-height: 32px; padding: 0 12px; white-space: nowrap; }
+@keyframes pp-theater-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.pp-ribbon {
+  position: absolute; left: 28px; right: 28px; bottom: 18px; z-index: 5; height: 30px; pointer-events: none;
+  display: none;
+}
+body[data-mode="play"] .pp-ribbon, body[data-mode="tour"] .pp-ribbon { display: block; }
+.pp-ribbon[hidden] { display: none !important; }
+.pp-ribbon-track {
+  position: absolute; left: 0; right: 0; top: 14px; height: 3px; border-radius: 2px;
+  background: rgba(93, 85, 76, 0.28);
+}
+.pp-ribbon-fill { display: block; height: 100%; border-radius: 2px; background: var(--terracotta); transition: width 2.4s ease-in-out; }
+.pp-ribbon-dot {
+  position: absolute; top: 9px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%;
+  background: var(--bg-parchment); border: 2px solid var(--text-secondary); box-sizing: border-box;
+}
+.pp-ribbon-dot b {
+  position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font: 600 11px/1 var(--sans-stack);
+  color: var(--text-secondary); text-shadow: 0 0 3px var(--bg-parchment);
+}
+.pp-ribbon-dot.is-current { border-color: var(--terracotta); background: var(--terracotta); box-shadow: 0 0 0 4px var(--terracotta-soft); }
+.pp-ribbon-dot.is-current b { color: var(--terracotta); }
+.pp-ribbon-dot.is-done { border-color: var(--terracotta); background: var(--bg-parchment); }
+.pp-stamp {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+  font: 700 11px/1 var(--sans-stack); font-style: normal; color: var(--terracotta);
+}
+.polity.is-theater-pulse { stroke: var(--terracotta); stroke-width: 2.4; animation: pp-pulse 700ms ease-in-out 2; }
+
+.pp-era-banner {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--terracotta); color: #fbf6ec;
+  font: 600 19px/1.25 var(--serif-stack); letter-spacing: 0.01em;
+}
+.pp-lm { margin: 0 0 10px; }
+.pp-lm-photo { display: block; width: 100%; height: auto; max-height: 220px; object-fit: cover; border-radius: 10px; background: var(--land-fill); }
+.pp-lm-credit { margin-top: 4px; color: var(--text-muted); font-size: 12px; }
+.pp-lm-credit:empty { display: none; }
+.pp-fig-badge { float: right; width: 56px; height: auto; margin: -4px 0 4px 8px; }
+.pp-today { clear: both; margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--hairline); font-family: var(--serif-stack); color: var(--text-secondary); }
+.film-modal-tour { margin-right: auto; }
+
+@media (max-width: 900px) {
+  .pp-ribbon { left: 18px; right: 18px; bottom: 12px; }
+  .pp-theater { left: 8px; right: 8px; top: 58px; max-width: none; align-items: center; }
+  .pp-theater .pp-fig { width: 56px; }
+  .pp-lm-photo { max-height: 155px; }
+  #viewport-frame.is-theater-active #map-tools { opacity: 0; pointer-events: none; transition: opacity 150ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-theater { animation: none; }
+  .pp-ribbon-fill { transition: none; }
+  .polity.is-theater-pulse { animation: none; }
+}

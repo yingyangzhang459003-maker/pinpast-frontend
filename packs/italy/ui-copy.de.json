@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "schema": "copy/1",
+    "locale": "de",
+    "content_version": "2026-11-28.1"
+  },
+  "brand": {
+    "tagline": "Kenne die Geschichte, bevor du losfährst.",
+    "pitch_short": "Markiere vor deiner Reise in 5 Minuten historische Ereignisse auf zeitgenössischen Karten.",
+    "og_title": "{brand} | Kenne die Geschichte, bevor du losfährst",
+    "og_description": "Setze echte Ereignisse auf historische Grenzen, lies die Geschichte in 15 Sekunden und fordere deine Reisebegleitung heraus."
+  },
+  "nav": {
+    "home": "Start",
+    "daily5": "Tages-Challenge",
+    "warmup": "5-Minuten-Tour",
+    "countdown": "Reise-Countdown",
+    "atlas": "Karte",
+    "pricing": "Italien-Pass",
+    "account": "Konto",
+    "support": "Hilfe",
+    "menu": "Menü",
+    "back": "Zurück",
+    "more": "Mehr"
+  },
+  "city": {
+    "rome": "Rom",
+    "florence": "Florenz",
+    "venice": "Venedig",
+    "milan": "Mailand",
+    "naples": "Neapel",
+    "turin": "Turin",
+    "genoa": "Genua",
+    "palermo": "Palermo",
+    "bologna": "Bologna",
+    "pisa": "Pisa",
+    "siena": "Siena",
+    "verona": "Verona"
+  },
+  "pack": {
+    "italy": {
+      "name": "Italien",
+      "atlas_title": "Historischer Atlas Italiens (1300–1871)",
+      "atlas_sub": "Reise durch fünf Jahrhunderte wechselnder Staaten und finde echte Ereignisse auf der Karte."
+    }
+  },
+  "home": {
+    "hero_title": "Italien war jahrhundertelang geteilt. Erfahre in 5 Minuten, warum.",
+    "hero_sub": "Sieh, wer wo herrschte, und setze dann echte Ereignisse auf die Grenzen ihrer Zeit.",
+    "daily_cta": "Tages-Challenge spielen",
+    "daily_done_tpl": "Heutige Punktzahl: {score}",
+    "warmup_line": "Bald nach Italien? Mach das 5-minütige Geschichts-Warm-up durch fünf Städte.",
+    "warmup_cta": "Warm-up starten",
+    "countdown_line": "Lege dein Abreisedatum fest und bekomme bis zum Abflug jeden Tag einen Geschichts-Pin.",
+    "countdown_cta": "Countdown einrichten",
+    "atlas_line": "Entdecke die wechselnden Grenzen der Italienischen Halbinsel von 1300 bis 1871.",
+    "atlas_cta": "Karte öffnen",
+    "eyebrow": "Bevor du nach Italien reist",
+    "step_1": "Sieh, wer 1478 wo herrschte",
+    "step_2": "Setze 5 Wendepunkte auf die Karte",
+    "step_3": "Behalte deine Zeitleisten-Karte 1478 → 1861",
+    "tour_cta": "5-Minuten-Tour starten",
+    "tour_meta": "Kurzes Karten-Warm-up 1478 + 5 Pins · ca. 5 Min.",
+    "returning_prompt": "Schon gespielt?",
+    "map_link": "Karte erkunden",
+    "daily_cta_v11": "Heutige Tages-Challenge spielen",
+    "countdown_cta_pin_one": "Heutigen Countdown-Pin spielen (noch 1 Tag)",
+    "countdown_cta_pin_other": "Heutigen Countdown-Pin spielen (noch {n} Tage)",
+    "more_title": "Weitere Spielmodi",
+    "daily_line": "Jeden Tag fünf neue Orte zum Markieren.",
+    "tour_again_line": "Spiel die 5-Minuten-Tour noch einmal, diesmal mit Städtenamen.",
+    "tour_again_cta": "Tour wiederholen",
+    "film_title": "Italiens Geschichte in 30 Sekunden",
+    "film_play": "30-Sekunden-Geschichtsfilm ansehen"
+  },
+  "quest": {
+    "start_cta": "Route starten",
+    "resume_cta": "Ergebnisse ansehen",
+    "meta_tpl": "{n} Fragen · ca. {min} Min.",
+    "free_badge": "Gratis",
+    "locked_badge": "Pass",
+    "locked_cta": "Route freischalten",
+    "list_title": "Routen durch Italiens Geschichte"
+  },
+  "play": {
+    "year_tpl": "{year}",
+    "prompt": "Wo ist das passiert?",
+    "tap_hint": "Tippe auf die Karte, um deinen Pin zu setzen.",
+    "drag_hint": "Tippe erneut, um deinen Pin vor dem Bestätigen zu verschieben.",
+    "confirm_btn": "Pin bestätigen",
+    "cancel_btn": "Pin entfernen",
+    "timer_hint": "Sieh dir die Grenzen aus diesem Jahr genau an.",
+    "timer_soft": "Keine Eile: Es läuft keine Zeit und es gibt keinen Abzug.",
+    "km_one": "{km} km entfernt",
+    "km_other": "{km} km entfernt",
+    "pts_tpl": "{pts} Pkt.",
+    "perfect": "Volltreffer.",
+    "next_btn": "Nächste Frage",
+    "finish_btn": "Ergebnisse ansehen",
+    "progress_tpl": "{i} / {n}",
+    "loading_map": "Historische Grenzen werden geladen …",
+    "hint_show": "Städtenamen anzeigen (Tipp)",
+    "hint_hide": "Städtenamen ausblenden",
+    "bullseye_stamp": "Punktlandung"
+  },
+  "card": {
+    "what_label": "Was geschah",
+    "polity_label": "Wem gehörte das Land",
+    "now_label": "Heute",
+    "polity_hidden": "Die Grenzen waren hier damals unklar, daher wird kein Herrscher angezeigt.",
+    "source_label": "Quellen",
+    "source_link_tpl": "{title}",
+    "open_map_tpl": "Karte im Jahr {year} öffnen",
+    "report_btn": "Melden",
+    "report_title": "Problem mit dieser Frage melden",
+    "report_thanks": "Danke. Deine Meldung wurde zur automatischen Prüfung erfasst.",
+    "report_reason": {
+      "wrong_place": "Falscher Ort",
+      "wrong_year": "Falsches Jahr",
+      "wrong_polity": "Falscher Staat oder falsche Grenze",
+      "wording": "Unklare Formulierung",
+      "other": "Anderes Problem"
+    }
+  },
+  "result": {
+    "title_tpl": "{kind_label} · {date}",
+    "total_tpl": "{total} / {max}",
+    "percentile_tpl": "Besser als {p} % der Spieler",
+    "streak_tpl": "{n}-Tage-Serie",
+    "unranked_note": "Ohne Wertung (sehr schnell beantwortet).",
+    "btn_buddy": "An deine Reisebegleitung senden",
+    "btn_calendar": "Reise-Countdown zum Kalender hinzufügen",
+    "btn_map_tpl": "Karte im Jahr {year} öffnen",
+    "btn_share": "Ergebnis teilen",
+    "btn_poster": "Reisebereit-Karte ansehen",
+    "copied": "In die Zwischenablage kopiert.",
+    "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
+    "kind": {
+      "daily5": "Tages-5er",
+      "warmup": "Italien-Warm-up",
+      "quest": "Italien-Route",
+      "countdown": "Reise-Countdown"
+    }
+  },
+  "rank": {
+    "ladder": {
+      "0": "Reise gerade gebucht",
+      "1": "Wirft einen Blick auf die Karte",
+      "2": "Reiseführer im Gepäck",
+      "3": "Stammgast auf der Piazza",
+      "4": "Erfahrener Reisender",
+      "5": "Wandelnder Reiseführer"
+    }
+  },
+  "challenge": {
+    "landing_title": "Deine Reisebegleitung fordert dich heraus",
+    "landing_sub_tpl": "Ergebnis: {score}. Spiel genau dieselben 5 Fragen und vergleicht euch.",
+    "start_cta": "Herausforderung annehmen",
+    "compare_win": "Du liegst knapp vor deiner Reisebegleitung.",
+    "compare_lose": "Diese Runde bleibt deine Reisebegleitung vorn.",
+    "compare_tie": "Gleichstand mit deiner Reisebegleitung.",
+    "friends_title": "Challenge-Tabelle",
+    "friend_row_tpl": "{score} Pkt. · {emoji}",
+    "invite_text_tpl": "Spiel dasselbe Italien-Geschichts-Warm-up wie ich und vergleich unsere Pins: {url}",
+    "expired": "Dieser Challenge-Link wurde nicht gefunden."
+  },
+  "countdown": {
+    "setup_title": "Täglicher Reise-Countdown",
+    "setup_sub": "Wähle dein Abreisedatum und bekomme bis zum Abflug jeden Morgen einen Pin zur Geschichte Italiens.",
+    "date_label": "Abreisedatum",
+    "date_invalid": "Wähle ein Datum nach heute.",
+    "date_too_far": "Wähle ein Datum innerhalb der nächsten 180 Tage.",
+    "days_left_one": "Noch {n} Tag bis zur Abreise",
+    "days_left_other": "Noch {n} Tage bis zur Abreise",
+    "today_title": "Heutiger Countdown-Pin",
+    "done_title": "Gute Reise!",
+    "done_sub": "Dein Abreisetag ist da. Unterwegs kannst du den Atlas jederzeit erkunden.",
+    "change_date": "Datum ändern"
+  },
+  "ics": {
+    "cal_name_tpl": "{brand} · {pack}",
+    "event_title_tpl": "{brand}: heutige Geschichtsfrage zu {pack}",
+    "event_desc_tpl": "Eine Minute Geschichte vor der Reise: {url}",
+    "alarm_text": "Zeit für die heutige 1-Minuten-Geschichtsfrage vor der Reise.",
+    "download_done": "Kalenderdatei heruntergeladen."
+  },
+  "poster": {
+    "title": "Reisebereit in Geschichte",
+    "subtitle_tpl": "{pack} · {date}",
+    "rank_label": "Reisebereit-Rang",
+    "score_tpl": "{total} / {max}",
+    "footer_tpl": "{domain}/c/{code}",
+    "attribution": "Schematische Grenzen: Cliopatria (Seshat) CC BY 4.0",
+    "save_btn": "PNG speichern",
+    "share_btn": "Karte teilen",
+    "close_btn": "Schließen",
+    "export_video_btn": "15-s-Video exportieren",
+    "export_video_busy": "15-s-Rückblick wird aufgenommen ({pct} %) …",
+    "export_video_done": "15-s-Rückblick-Video ist fertig.",
+    "export_video_bg_abort": "Aufnahme gestoppt, weil der Tab in den Hintergrund gewechselt ist. Versuch es erneut oder speichere das PNG.",
+    "export_video_fallback": "Videoexport ist in diesem Browser nicht verfügbar. Stattdessen wurde die Karte als PNG gespeichert.",
+    "save_video_btn": "Video speichern"
+  },
+  "paywall": {
+    "title": "Alle Italien-Routen freischalten",
+    "sub": "Wähle einen einmaligen Pass für diese Reise oder hol dir Pro für alle Länder.",
+    "pass_name": "Italy Trip Pass",
+    "pass_price_tpl": "{price} einmalig",
+    "pass_b1": "Schaltet alle Italien-Themenrouten dauerhaft frei.",
+    "pass_b2": "Inklusive Archiv früherer Italien-Tages-Challenges und Countdowns.",
+    "pass_b3": "Einmalzahlung für Italien, kein Abo.",
+    "pro_name": "{brand} Pro",
+    "pro_monthly_tpl": "{price} / Monat",
+    "pro_annual_tpl": "{price} / Jahr",
+    "pro_b1": "Alle aktuellen und künftigen Länder-Atlanten und Routen.",
+    "pro_b2": "Monatliche Serienschutz-Schilde und komplettes Tages-Archiv.",
+    "pro_b3": "Ungestörtes Lesen in allen Länderpaketen.",
+    "upgrade_credit_tpl": "Pass-Käufer erhalten innerhalb von {days} Tagen {amount} Rabatt auf Pro (jährlich).",
+    "cta_pass": "Italien-Pass holen",
+    "cta_pro_monthly": "Pro monatlich starten",
+    "cta_pro_annual": "Pro jährlich starten",
+    "tax_note": "Anfallende lokale Steuern werden an der Kasse berechnet.",
+    "refund_note": "7 Tage Geld-zurück, ohne Angabe von Gründen.",
+    "restore_link": "Schon gekauft? Zugang wiederherstellen",
+    "close": "Jetzt nicht"
+  },
+  "account": {
+    "title": "Dein Konto",
+    "entitlements_title": "Aktive Zugänge",
+    "ent": {
+      "pass_italy": "Italy Trip Pass (lebenslang)",
+      "pro": "Pro-Mitgliedschaft"
+    },
+    "restore_title": "Kauf auf diesem Gerät wiederherstellen",
+    "restore_email_label": "E-Mail-Adresse beim Kauf",
+    "restore_btn": "Wiederherstellungslink senden",
+    "restore_sent": "Wenn ein Kauf zu dieser E-Mail-Adresse passt, ist ein Wiederherstellungslink unterwegs.",
+    "refund_btn": "Rückerstattung anfordern",
+    "refund_confirm": "Vollständige Rückerstattung bestätigen? Der Zugang endet nach der Bearbeitung.",
+    "refund_pending": "Rückerstattung eingereicht und in Bearbeitung.",
+    "refund_done": "Rückerstattung abgeschlossen.",
+    "refund_ineligible": "Außerhalb der 7-tägigen Rückerstattungsfrist.",
+    "manage_sub_btn": "Abo verwalten",
+    "upgrade_offer_tpl": "Löse dein Guthaben von {amount} bis {date} für Pro (jährlich) ein."
+  },
+  "err": {
+    "network": "Verbindung unterbrochen. Prüfe deine Internetverbindung und versuch es erneut.",
+    "locked": "Für diese Route brauchst du einen Italy Trip Pass oder Pro.",
+    "token_expired": "Die Zeit für diese Runde ist abgelaufen. Lade neu, um eine neue Runde zu starten.",
+    "token_invalid": "Sitzung stimmt nicht überein. Aktualisiere die Seite und versuch es erneut.",
+    "already_played": "Du hast für diese Frage bereits einen Pin abgegeben.",
+    "not_found": "Diese Seite oder Route wurde nicht gefunden.",
+    "rate_limited": "Zu viele Anfragen. Warte kurz und versuch es erneut.",
+    "bad_request": "Ungültige Eingabe. Prüfe deine Auswahl und versuch es erneut.",
+    "server": "Bei uns ist etwas schiefgelaufen. Versuch es gleich noch einmal.",
+    "offline": "Du scheinst offline zu sein. Verbinde dich erneut, um deinen Pin abzugeben.",
+    "payment_unavailable": "Die Kasse ist vorübergehend nicht verfügbar. Versuch es gleich noch einmal.",
+    "refund_failed": "Rückerstattungsanfrage fehlgeschlagen. Schreib dem Support für automatische Hilfe."
+  },
+  "empty": {
+    "no_daily": "Für dieses Datum ist noch kein Tages-5er geplant.",
+    "no_countdown": "Für heute ist keine Countdown-Frage geplant.",
+    "no_quests": "Für dieses Land sind noch keine Themenrouten verfügbar.",
+    "no_friends": "Noch hat keine Reisebegleitung diese Challenge abgeschlossen."
+  },
+  "legal": {
+    "attr_cliopatria": "Schematische Grenzen: Cliopatria (Seshat), CC BY 4.0, zugeschnitten und vereinfacht.",
+    "attr_istat": "Heutige Grenzen: ISTAT 2026, CC BY 4.0, umprojiziert und vereinfacht.",
+    "attr_wikidata": "Strukturierte Ereignisdaten: Wikidata, CC0 1.0.",
+    "attr_wikipedia": "Referenzversionen verlinkt auf die englischsprachige Wikipedia (CC BY-SA 4.0).",
+    "attr_upstream": "Frontend abgeleitet von Jiangshan Atlas unter GNU GPL-3.0.",
+    "footer": {
+      "privacy": "Datenschutz",
+      "refund": "Rückerstattungen",
+      "attribution": "Quellenangaben",
+      "source": "Quellcode",
+      "support": "Hilfe"
+    },
+    "borders_disclaimer": "Die hier gezeigten historischen Grenzen sind schematische Annäherungen, keine vermessenen Grenzverläufe.",
+    "attr_natural_earth": "Schummerungsraster: Natural Earth, gemeinfrei."
+  },
+  "a11y": {
+    "map_label": "Interaktive historische Karte",
+    "pin_label": "Dein gesetzter Karten-Pin",
+    "close": "Dialog schließen",
+    "timeline_label": "Zeitleiste der historischen Jahre",
+    "year_slider": "Historisches Jahr wählen",
+    "sheet_toggle": "Fragenbereich ein-/ausblenden"
+  },
+  "map": {
+    "shown_tpl": "Angezeigte Karte: {year}",
+    "era_label": "Zu einem Jahr springen",
+    "legend_hatch": "Schraffiert: ein übergeordnetes Reich über lokalen Staaten",
+    "era": {
+      "1300": {
+        "btn": "1300 · Stadtstaaten",
+        "line": "Um 1300 beherrschten Stadtstaaten weite Teile des Nordens, der Papst hielt Mittelitalien, und rivalisierende Kronen teilten Neapel und Sizilien unter sich auf."
+      },
+      "1478": {
+        "btn": "1478 · Fünf Mächte",
+        "line": "Nach dem Frieden von Lodi 1454 hielten fünf Hauptstaaten ein fragiles Gleichgewicht: Mailand, Venedig, Florenz, der Kirchenstaat und Neapel."
+      },
+      "1559": {
+        "btn": "1559 · Spanien dominiert",
+        "line": "Der Frieden von Cateau-Cambrésis 1559 beendete die Italienischen Kriege und machte Spanien zur vorherrschenden Fremdmacht in Italien."
+      },
+      "1797": {
+        "btn": "1797 · Napoleon",
+        "line": "Napoleons Feldzug von 1796–97 beendete die Republik Venedig und schuf die von Frankreich gestützte Cisalpinische Republik."
+      },
+      "1861": {
+        "btn": "1861 · Ein Königreich",
+        "line": "Das Königreich Italien wurde am 17. März 1861 ausgerufen. Venetien kam 1866 hinzu, Rom 1870."
+      }
+    },
+    "sfx_mute": "Soundeffekte stummschalten",
+    "sfx_unmute": "Soundeffekte aktivieren",
+    "timelapse_btn": "15-s-Zeitraffer (1300 bis 1871)",
+    "timelapse_playing": "Grenz-Zeitraffer läuft",
+    "timelapse_loading": "Zeitraffer-Grenzen werden geladen ({n} / {total}) …",
+    "timelapse_pause": "Pause",
+    "timelapse_resume": "Fortsetzen",
+    "timelapse_close": "Zeitraffer beenden",
+    "timelapse_next_era": "Nächste Epoche",
+    "timelapse_replay": "Wiederholen",
+    "timelapse_scrub_label": "Zeitraffer-Jahr"
+  },
+  "tour": {
+    "title": "Die 5-Minuten-Italien-Tour",
+    "coach": "Tippe auf die Stelle der Karte, an der das deiner Meinung nach passiert ist, und dann auf „Pin bestätigen“.",
+    "stop_badge_tpl": "Station {i} von {n} · {year} · {title}",
+    "finish_cta": "Zum Finale 1861",
+    "warmup": {
+      "badge": "Warm-up · 1478 · Lerne die fünf rivalisierenden Mächte kennen",
+      "intro": "Im späten 15. Jahrhundert teilten sich fünf Hauptstaaten einen Großteil der Halbinsel: Mailand, Venedig, Florenz, der Kirchenstaat und Neapel. Zwei kurze Tipps zur Orientierung.",
+      "prompt_1": "Schritt 1: Tippe auf die Republik Venedig im Nordosten Italiens.",
+      "wrong_1_tpl": "Das ist {polity}. Die Republik Venedig findest du an der nordöstlichen Adriaküste.",
+      "hit_1": "Richtig, das ist die Republik Venedig.",
+      "prompt_2": "Schritt 2: Tippe jetzt auf den Kirchenstaat in Mittelitalien.",
+      "wrong_2_tpl": "Das ist {polity}. Den Kirchenstaat findest du in Mittelitalien.",
+      "miss": "Das ist das Meer. Tippe auf eine der farbigen Flächen an Land.",
+      "done_title": "Super, jetzt kannst du die Karte lesen.",
+      "done_body": "Setze als Nächstes 5 echte Wendepunkte, die dieses Gleichgewicht zerbrachen und das moderne Italien prägten.",
+      "start_cta": "Station 1 von 5 starten",
+      "skip_cta": "Warm-up überspringen"
+    },
+    "stop": {
+      "0": {
+        "title": "Fremde Könige marschieren ein",
+        "stage": "1494 fiel König Karl VIII. von Frankreich in Italien ein und zerbrach das Gleichgewicht, das seit dem Frieden von Lodi gehalten hatte. 1495 versuchte eine Liga aus italienischen Staaten, Spanien und dem Kaiser, seinem Heer den Rückweg zu versperren.",
+        "bridge": "Als Nächstes: Fremde Heere kehrten immer wieder zurück, und Italien wurde zum Schlachtfeld der europäischen Großmächte."
+      },
+      "1": {
+        "title": "Das Papsttum wankt",
+        "stage": "In den 1520er-Jahren kämpften Frankreich und Kaiser Karl V. um Italien. 1527 meuterte ein unbezahltes kaiserliches Heer und zog nach Süden.",
+        "bridge": "Als Nächstes: 1529 schloss der Papst Frieden mit dem Kaiser, und eine Stadtrepublik stand plötzlich allein da."
+      },
+      "2": {
+        "title": "Der Fall einer Republik",
+        "stage": "1529 schlossen Frankreich und der Papst jeweils Frieden mit Kaiser Karl V. Eine Stadtrepublik weigerte sich, sich zu unterwerfen, und musste allein gegen das kaiserliche Heer kämpfen.",
+        "bridge": "Als Nächstes: Spanien und später Österreich beherrschten Italien mehr als zwei Jahrhunderte lang, bis ein junger französischer General die Karte neu zeichnete."
+      },
+      "3": {
+        "title": "Napoleon zeichnet den Norden neu",
+        "stage": "1796–97 fegte der junge französische General Napoleon Bonaparte durch Norditalien, stürzte alte Staaten und gründete von Frankreich gestützte Republiken.",
+        "bridge": "Als Nächstes: Nach Napoleons Sturz beherrschte Österreich ab 1815 große Teile des Nordens. 1848 erhoben sich die Italiener."
+      },
+      "4": {
+        "title": "Der Kampf um Unabhängigkeit",
+        "stage": "1848 breiteten sich Revolutionen in ganz Europa aus. Im österreichisch beherrschten Norditalien gingen die Bürger auf die Straße, und Piemont-Sardinien zog für die Unabhängigkeit gegen Österreich in den Krieg.",
+        "bridge": "Die Aufstände von 1848 endeten mit einer Niederlage, doch 1861 war ein Großteil Italiens in einem Königreich vereint."
+      }
+    },
+    "finale": {
+      "badge": "1861 · Endlich ein Königreich",
+      "body": "Das Königreich Italien wurde am 17. März 1861 ausgerufen, mit Viktor Emanuel II. als König. Venetien kam 1866 hinzu; Rom wurde 1870 eingenommen und 1871 Hauptstadt.",
+      "poster_title": "Deine 5-Minuten-Italien-Zeitleiste (1478 → 1861)",
+      "poster_sub": "Jetzt weißt du, warum Italien jahrhundertelang geteilt war.",
+      "poster_cta": "Deine Zeitleisten-Karte ansehen",
+      "next_title": "Wie geht es weiter?",
+      "clip_title": "Italien in 30 Sekunden (1300 bis 1871)",
+      "clip_play": "30-Sekunden-Geschichtsfilm ansehen",
+      "clip_skip": "Film überspringen",
+      "clip_replay": "Film wiederholen",
+      "clip_caption": "Von rivalisierenden Stadtstaaten zu einem Königreich (1300 bis 1871). Grenzen: Cliopatria (Seshat), CC BY 4.0. Musik: Vivaldi, Winter (USAF Band, Public Domain)."
+    },
+    "next": {
+      "buddy": "Fordere deine Reisebegleitung heraus",
+      "countdown": "Geht es bald los? Starte einen Reise-Countdown",
+      "deeper": "Tiefer eintauchen: Routen zu den Italienischen Kriegen und zur Einigung"
+    },
+    "stop_badge_short_tpl": "Station {i} von {n} · {year}"
+  },
+  "film": {
+    "expand": "Video vergrößern",
+    "fullscreen": "Vollbild",
+    "close": "Karte erkunden",
+    "dialog_label": "Videoplayer: Italien in 30 Sekunden"
+  },
+  "i18n": {
+    "switcher_label": "Sprache",
+    "beta_badge": "Beta",
+    "beta_note": "Diese Übersetzung ist in der Beta. Fehler entdeckt? Sag es uns über die Hilfe.",
+    "banner_suggest_tpl": "Diese Seite gibt es auch auf {language}.",
+    "banner_switch_tpl": "Zu {language} wechseln",
+    "banner_dismiss": "Nein, danke",
+    "legal_en_notice": "Dieser Rechtstext wird auf Englisch bereitgestellt. Maßgeblich ist die englische Fassung.",
+    "subtitles_label": "Untertitel"
+  },
+  "theater": {
+    "skip": "Überspringen",
+    "ribbon_label": "Zeitleiste der Geschichte, 1300 bis 1871",
+    "ribbon_value_tpl": "Jahr {year}",
+    "stop_done": "Station geschafft",
+    "photo_credit_label": "Foto:",
+    "today_here": "Wenn du heute hier stehst: {place}",
+    "figurine_alt": "Figur der Geschichte",
+    "banner_tpl": "{year} · {polity}",
+    "to1": "Handelsgaleeren füllen die Lagune, eine Seerepublik wird reich.",
+    "to2": "Bankiers und Maler machen eine Stadtrepublik zur Werkstatt neuer Ideen.",
+    "to3": "Fremde Heere überqueren die Alpen: Die Italienkriege bringen Könige und Kaiser nach Süden.",
+    "to4": "Zwei Jahrhunderte später, unter neuen Bourbonen-Königen, legen Ausgräber eine vom Vesuv verschüttete Stadt frei.",
+    "to5": "Nachdem Napoleon die Karte neu gezeichnet hat, stechen Freiwillige in See, um Italien zu einen."
+  }
+}

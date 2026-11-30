@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "schema": "copy/1",
+    "locale": "it",
+    "content_version": "2026-11-28.1"
+  },
+  "brand": {
+    "tagline": "Scopri la storia prima di partire.",
+    "pitch_short": "Piazza eventi storici su mappe d'epoca in 5 minuti, prima del tuo viaggio.",
+    "og_title": "{brand} | Scopri la storia prima di partire",
+    "og_description": "Piazza eventi reali sui confini storici, leggi la storia in 15 secondi e sfida il tuo compagno di viaggio."
+  },
+  "nav": {
+    "home": "Home",
+    "daily5": "Sfida del giorno",
+    "warmup": "Tour di 5 minuti",
+    "countdown": "Conto alla rovescia",
+    "atlas": "Mappa",
+    "pricing": "Italy Pass",
+    "account": "Account",
+    "support": "Assistenza",
+    "menu": "Menu",
+    "back": "Indietro",
+    "more": "Altro"
+  },
+  "city": {
+    "rome": "Roma",
+    "florence": "Firenze",
+    "venice": "Venezia",
+    "milan": "Milano",
+    "naples": "Napoli",
+    "turin": "Torino",
+    "genoa": "Genova",
+    "palermo": "Palermo",
+    "bologna": "Bologna",
+    "pisa": "Pisa",
+    "siena": "Siena",
+    "verona": "Verona"
+  },
+  "pack": {
+    "italy": {
+      "name": "Italia",
+      "atlas_title": "Atlante storico d'Italia (1300-1871)",
+      "atlas_sub": "Scorri cinque secoli di Stati in continuo mutamento e individua eventi reali."
+    }
+  },
+  "home": {
+    "hero_title": "L'Italia è rimasta divisa per secoli. Scopri perché in 5 minuti.",
+    "hero_sub": "Scopri chi governava dove, poi piazza eventi reali sui confini dell'epoca.",
+    "daily_cta": "Gioca la sfida del giorno",
+    "daily_done_tpl": "Punteggio di oggi: {score}",
+    "warmup_line": "Parti per l'Italia? Fai il riscaldamento storico di 5 minuti in cinque città.",
+    "warmup_cta": "Inizia il riscaldamento",
+    "countdown_line": "Imposta la data di partenza e ricevi una domanda di storia al giorno fino al decollo.",
+    "countdown_cta": "Imposta il conto alla rovescia",
+    "atlas_line": "Esplora i confini mutevoli della penisola italiana dal 1300 al 1871.",
+    "atlas_cta": "Apri la mappa",
+    "eyebrow": "Prima di visitare l'Italia",
+    "step_1": "Scopri chi governava dove nel 1478",
+    "step_2": "Piazza sulla mappa 5 svolte storiche",
+    "step_3": "Conserva la tua scheda cronologica 1478 → 1861",
+    "tour_cta": "Inizia il tour di 5 minuti",
+    "tour_meta": "Breve riscaldamento sulla mappa del 1478 + 5 pin · circa 5 min",
+    "returning_prompt": "Hai già giocato?",
+    "map_link": "Esplora la mappa",
+    "daily_cta_v11": "Gioca la sfida di oggi",
+    "countdown_cta_pin_one": "Gioca il pin di oggi del conto alla rovescia (manca 1 giorno)",
+    "countdown_cta_pin_other": "Gioca il pin di oggi del conto alla rovescia (mancano {n} giorni)",
+    "more_title": "Altri modi per giocare",
+    "daily_line": "Cinque nuovi luoghi da individuare, ogni giorno.",
+    "tour_again_line": "Rifai il tour di 5 minuti con i nomi delle città visibili.",
+    "tour_again_cta": "Rifai il tour",
+    "film_title": "La storia d'Italia in 30 secondi",
+    "film_play": "Guarda il filmato storico di 30 s"
+  },
+  "quest": {
+    "start_cta": "Inizia il percorso",
+    "resume_cta": "Vedi i risultati",
+    "meta_tpl": "{n} domande · circa {min} min",
+    "free_badge": "Gratis",
+    "locked_badge": "Pass",
+    "locked_cta": "Sblocca il percorso",
+    "list_title": "Percorsi nella storia d'Italia"
+  },
+  "play": {
+    "year_tpl": "{year}",
+    "prompt": "Dove è successo?",
+    "tap_hint": "Tocca la mappa per piazzare il pin.",
+    "drag_hint": "Tocca di nuovo per spostare il pin prima di confermare.",
+    "confirm_btn": "Conferma il pin",
+    "cancel_btn": "Rimuovi il pin",
+    "timer_hint": "Osserva bene i confini di quest'anno.",
+    "timer_soft": "Nessuna fretta: non c'è un tempo limite né alcuna penalità.",
+    "km_one": "a {km} km di distanza",
+    "km_other": "a {km} km di distanza",
+    "pts_tpl": "{pts} punti",
+    "perfect": "Centro perfetto.",
+    "next_btn": "Domanda successiva",
+    "finish_btn": "Vedi i risultati",
+    "progress_tpl": "{i} / {n}",
+    "loading_map": "Caricamento dei confini d'epoca...",
+    "hint_show": "Mostra i nomi delle città (aiuto)",
+    "hint_hide": "Nascondi i nomi delle città",
+    "bullseye_stamp": "Centro esatto"
+  },
+  "card": {
+    "what_label": "Cosa è successo",
+    "polity_label": "Di chi era questa terra",
+    "now_label": "Oggi",
+    "polity_hidden": "All'epoca qui i confini erano incerti, quindi non indichiamo chi governava.",
+    "source_label": "Fonti",
+    "source_link_tpl": "{title}",
+    "open_map_tpl": "Apri la mappa al {year}",
+    "report_btn": "Segnala",
+    "report_title": "Segnala un problema con questa domanda",
+    "report_thanks": "Grazie. La tua segnalazione è stata registrata per una revisione automatica.",
+    "report_reason": {
+      "wrong_place": "Luogo sbagliato",
+      "wrong_year": "Anno sbagliato",
+      "wrong_polity": "Stato o confine sbagliato",
+      "wording": "Testo poco chiaro",
+      "other": "Altro problema"
+    }
+  },
+  "result": {
+    "title_tpl": "{kind_label} · {date}",
+    "total_tpl": "{total} / {max}",
+    "percentile_tpl": "Meglio del {p}% dei giocatori",
+    "streak_tpl": "Serie di {n} giorni",
+    "unranked_note": "Partita fuori classifica (risposte troppo rapide).",
+    "btn_buddy": "Invia al tuo compagno di viaggio",
+    "btn_calendar": "Aggiungi il conto alla rovescia al calendario",
+    "btn_map_tpl": "Apri la mappa al {year}",
+    "btn_share": "Condividi il punteggio",
+    "btn_poster": "Vedi la scheda di preparazione",
+    "copied": "Copiato negli appunti.",
+    "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
+    "kind": {
+      "daily5": "Sfida da 5",
+      "warmup": "Riscaldamento Italia",
+      "quest": "Percorso Italia",
+      "countdown": "Conto alla rovescia"
+    }
+  },
+  "rank": {
+    "ladder": {
+      "0": "Viaggio appena prenotato",
+      "1": "Sbirciatina alla mappa",
+      "2": "Guida in valigia",
+      "3": "Habitué della piazza",
+      "4": "Viaggiatore esperto",
+      "5": "Guida tascabile vivente"
+    }
+  },
+  "challenge": {
+    "landing_title": "Il tuo compagno di viaggio ti ha sfidato",
+    "landing_sub_tpl": "Ha totalizzato {score}. Gioca le stesse identiche 5 domande per confrontarvi.",
+    "start_cta": "Accetta la sfida",
+    "compare_win": "Hai superato il tuo compagno di viaggio.",
+    "compare_lose": "Questa volta il tuo compagno di viaggio resta in testa.",
+    "compare_tie": "Perfetta parità con il tuo compagno di viaggio.",
+    "friends_title": "Classifica della sfida",
+    "friend_row_tpl": "{score} punti · {emoji}",
+    "invite_text_tpl": "Gioca lo stesso riscaldamento di storia italiana che ho fatto io e confrontiamo i nostri pin: {url}",
+    "expired": "Impossibile trovare questo link di sfida."
+  },
+  "countdown": {
+    "setup_title": "Conto alla rovescia quotidiano",
+    "setup_sub": "Scegli la data di partenza: ogni mattina, fino al volo, un pin sulla storia d'Italia.",
+    "date_label": "Data di partenza",
+    "date_invalid": "Scegli una data successiva a oggi.",
+    "date_too_far": "Scegli una data entro 180 giorni da oggi.",
+    "days_left_one": "Manca {n} giorno alla partenza",
+    "days_left_other": "Mancano {n} giorni alla partenza",
+    "today_title": "Il pin di oggi del conto alla rovescia",
+    "done_title": "Buon viaggio!",
+    "done_sub": "È arrivato il giorno della partenza. Esplora l'atlante quando vuoi, anche in viaggio.",
+    "change_date": "Cambia data"
+  },
+  "ics": {
+    "cal_name_tpl": "{brand} · {pack}",
+    "event_title_tpl": "{brand}: la domanda di storia di oggi su {pack}",
+    "event_desc_tpl": "Un minuto di storia prima del viaggio: {url}",
+    "alarm_text": "È ora della domanda di storia di oggi: un minuto prima del viaggio.",
+    "download_done": "File del calendario scaricato."
+  },
+  "poster": {
+    "title": "Preparazione storica al viaggio",
+    "subtitle_tpl": "{pack} · {date}",
+    "rank_label": "Livello di preparazione",
+    "score_tpl": "{total} / {max}",
+    "footer_tpl": "{domain}/c/{code}",
+    "attribution": "Confini schematici: Cliopatria (Seshat) CC BY 4.0",
+    "save_btn": "Salva PNG",
+    "share_btn": "Condividi la scheda",
+    "close_btn": "Chiudi",
+    "export_video_btn": "Esporta video da 15 s",
+    "export_video_busy": "Registrazione del riepilogo da 15 s ({pct}%)...",
+    "export_video_done": "Video riepilogo da 15 s pronto.",
+    "export_video_bg_abort": "Registrazione interrotta perché la scheda è passata in background. Riprova o salva il PNG.",
+    "export_video_fallback": "L'esportazione video non è disponibile in questo browser. Abbiamo salvato la scheda in PNG.",
+    "save_video_btn": "Salva video"
+  },
+  "paywall": {
+    "title": "Sblocca tutti i percorsi sull'Italia",
+    "sub": "Scegli un pass una tantum per questo viaggio o passa a Pro per tutti i Paesi.",
+    "pass_name": "Italy Trip Pass",
+    "pass_price_tpl": "{price} una tantum",
+    "pass_b1": "Sblocca per sempre tutti i percorsi tematici sull'Italia.",
+    "pass_b2": "Include gli archivi passati delle sfide del giorno e dei conti alla rovescia sull'Italia.",
+    "pass_b3": "Pagamento unico per l'Italia, nessun addebito ricorrente.",
+    "pro_name": "{brand} Pro",
+    "pro_monthly_tpl": "{price} / mese",
+    "pro_annual_tpl": "{price} / anno",
+    "pro_b1": "Tutti gli atlanti e i percorsi dei Paesi, attuali e futuri.",
+    "pro_b2": "Protezioni mensili della serie e archivio completo delle sfide del giorno.",
+    "pro_b3": "Lettura senza distrazioni in tutti i pacchetti Paese.",
+    "upgrade_credit_tpl": "Chi ha acquistato il pass ottiene {amount} di sconto su Pro annuale entro {days} giorni.",
+    "cta_pass": "Ottieni l'Italy Pass",
+    "cta_pro_monthly": "Attiva Pro mensile",
+    "cta_pro_annual": "Attiva Pro annuale",
+    "tax_note": "Le eventuali imposte locali vengono calcolate al momento del pagamento.",
+    "refund_note": "Rimborso entro 7 giorni, senza domande.",
+    "restore_link": "Hai già acquistato? Ripristina l'accesso",
+    "close": "Non ora"
+  },
+  "account": {
+    "title": "Il tuo account",
+    "entitlements_title": "Accessi attivi",
+    "ent": {
+      "pass_italy": "Italy Trip Pass (a vita)",
+      "pro": "Abbonamento Pro"
+    },
+    "restore_title": "Ripristina l'acquisto su questo dispositivo",
+    "restore_email_label": "Email usata per il pagamento",
+    "restore_btn": "Invia link di ripristino",
+    "restore_sent": "Se un acquisto corrisponde a questa email, ti stiamo inviando un link di ripristino.",
+    "refund_btn": "Richiedi rimborso",
+    "refund_confirm": "Confermi il rimborso completo? L'accesso termina una volta elaborato.",
+    "refund_pending": "Richiesta di rimborso inviata e in elaborazione.",
+    "refund_done": "Rimborso completato.",
+    "refund_ineligible": "Il periodo di rimborso di 7 giorni è scaduto.",
+    "manage_sub_btn": "Gestisci abbonamento",
+    "upgrade_offer_tpl": "Usa il tuo credito di {amount} per Pro annuale entro il {date}."
+  },
+  "err": {
+    "network": "Connessione interrotta. Controlla la rete e riprova.",
+    "locked": "Questo percorso richiede l'Italy Trip Pass o l'accesso Pro.",
+    "token_expired": "Tempo scaduto per questo round. Ricarica per iniziare una nuova partita.",
+    "token_invalid": "Sessione non valida. Aggiorna la pagina e riprova.",
+    "already_played": "Hai già inviato un pin per questa domanda.",
+    "not_found": "Impossibile trovare la pagina o il percorso.",
+    "rate_limited": "Troppe richieste. Attendi un momento e riprova.",
+    "bad_request": "Dati non validi. Controlla la selezione e riprova.",
+    "server": "Si è verificato un problema da parte nostra. Riprova tra poco.",
+    "offline": "Sembra che tu sia offline. Riconnettiti per inviare il pin.",
+    "payment_unavailable": "Il pagamento è temporaneamente non disponibile. Riprova tra poco.",
+    "refund_failed": "Richiesta di rimborso non riuscita. Scrivi all'assistenza per ricevere aiuto automatico."
+  },
+  "empty": {
+    "no_daily": "Non c'è ancora una sfida da 5 in programma per questa data.",
+    "no_countdown": "Nessuna domanda del conto alla rovescia in programma per oggi.",
+    "no_quests": "Non ci sono ancora percorsi tematici attivi per questo Paese.",
+    "no_friends": "Nessun compagno di viaggio ha ancora completato questa sfida."
+  },
+  "legal": {
+    "attr_cliopatria": "Confini schematici: Cliopatria (Seshat), CC BY 4.0, ritagliati e semplificati.",
+    "attr_istat": "Confini attuali: ISTAT 2026, CC BY 4.0, riproiettati e semplificati.",
+    "attr_wikidata": "Dati strutturati sugli eventi: Wikidata, CC0 1.0.",
+    "attr_wikipedia": "Revisioni di riferimento collegate a Wikipedia in inglese (CC BY-SA 4.0).",
+    "attr_upstream": "Frontend derivato da Jiangshan Atlas, distribuito con licenza GNU GPL-3.0.",
+    "footer": {
+      "privacy": "Privacy",
+      "refund": "Rimborsi",
+      "attribution": "Attribuzioni",
+      "source": "Codice sorgente",
+      "support": "Assistenza"
+    },
+    "borders_disclaimer": "I confini storici mostrati qui sono approssimazioni schematiche, non confini rilevati.",
+    "attr_natural_earth": "Raster del rilievo ombreggiato: Natural Earth, pubblico dominio."
+  },
+  "a11y": {
+    "map_label": "Mappa storica interattiva",
+    "pin_label": "Il pin che hai piazzato sulla mappa",
+    "close": "Chiudi finestra",
+    "timeline_label": "Linea del tempo degli anni storici",
+    "year_slider": "Seleziona l'anno storico",
+    "sheet_toggle": "Apri/chiudi il pannello della domanda"
+  },
+  "map": {
+    "shown_tpl": "Mappa del {year}",
+    "era_label": "Vai a un anno",
+    "legend_hatch": "Tratteggio: un dominio più ampio sovrapposto agli Stati locali",
+    "era": {
+      "1300": {
+        "btn": "1300 · Città-Stato",
+        "line": "Nel 1300 i comuni e le signorie dominavano gran parte del Nord, il Papa governava l'Italia centrale e corone rivali si contendevano Napoli e la Sicilia."
+      },
+      "1478": {
+        "btn": "1478 · Cinque potenze",
+        "line": "Dopo la Pace di Lodi del 1454, cinque Stati principali mantennero un fragile equilibrio: il Ducato di Milano, la Repubblica di Venezia, Firenze, lo Stato Pontificio e il Regno di Napoli."
+      },
+      "1559": {
+        "btn": "1559 · Predominio spagnolo",
+        "line": "La Pace di Cateau-Cambrésis del 1559 chiuse le Guerre d'Italia e lasciò la Spagna come potenza straniera dominante nella penisola."
+      },
+      "1797": {
+        "btn": "1797 · Napoleone",
+        "line": "La campagna d'Italia di Napoleone del 1796–97 pose fine alla Repubblica di Venezia e creò la Repubblica Cisalpina, sostenuta dalla Francia."
+      },
+      "1861": {
+        "btn": "1861 · Un solo regno",
+        "line": "Il Regno d'Italia fu proclamato il 17 marzo 1861. Il Veneto si unì nel 1866 e Roma nel 1870."
+      }
+    },
+    "sfx_mute": "Disattiva gli effetti sonori",
+    "sfx_unmute": "Attiva gli effetti sonori",
+    "timelapse_btn": "Timelapse di 15 s (dal 1300 al 1871)",
+    "timelapse_playing": "Timelapse dei confini in riproduzione",
+    "timelapse_loading": "Caricamento dei confini del timelapse ({n} / {total})...",
+    "timelapse_pause": "Pausa",
+    "timelapse_resume": "Riprendi",
+    "timelapse_close": "Esci dal timelapse",
+    "timelapse_next_era": "Epoca successiva",
+    "timelapse_replay": "Rivedi",
+    "timelapse_scrub_label": "Anno del timelapse"
+  },
+  "tour": {
+    "title": "Il tour d'Italia in 5 minuti",
+    "coach": "Tocca la mappa dove pensi che sia successo, poi premi Conferma il pin.",
+    "stop_badge_tpl": "Tappa {i} di {n} · {year} · {title}",
+    "finish_cta": "Guarda il finale del 1861",
+    "warmup": {
+      "badge": "Riscaldamento · 1478 · Le cinque potenze rivali",
+      "intro": "Alla fine del Quattrocento cinque Stati principali si spartivano gran parte della penisola: il Ducato di Milano, la Repubblica di Venezia, Firenze, lo Stato Pontificio e il Regno di Napoli. Due tocchi veloci per orientarti.",
+      "prompt_1": "Passo 1: tocca la Repubblica di Venezia, nel Nord-Est.",
+      "wrong_1_tpl": "Hai toccato {polity}. Cerca la Repubblica di Venezia verso la costa adriatica nord-orientale.",
+      "hit_1": "Esatto, questa è la Repubblica di Venezia.",
+      "prompt_2": "Passo 2: ora tocca lo Stato Pontificio, che attraversa l'Italia centrale.",
+      "wrong_2_tpl": "Hai toccato {polity}. Cerca lo Stato Pontificio nell'Italia centrale.",
+      "miss": "Quello è il mare. Tocca una delle aree colorate sulla terraferma.",
+      "done_title": "Ottimo, ora sai leggere la mappa.",
+      "done_body": "Ora piazza 5 svolte reali che hanno rotto questo equilibrio e plasmato l'Italia moderna.",
+      "start_cta": "Inizia la tappa 1 di 5",
+      "skip_cta": "Salta il riscaldamento"
+    },
+    "stop": {
+      "0": {
+        "title": "Arrivano i re stranieri",
+        "stage": "Nel 1494 il re di Francia Carlo VIII invase l'Italia, rompendo l'equilibrio che reggeva dalla Pace di Lodi. Nel 1495 una lega di Stati italiani, la Spagna e l'Imperatore cercò di sbarrare la strada al suo esercito sulla via del ritorno.",
+        "bridge": "Prossima tappa: gli eserciti stranieri continuarono a tornare e l'Italia divenne il campo di battaglia delle grandi potenze europee."
+      },
+      "1": {
+        "title": "Il Papato vacilla",
+        "stage": "Negli anni Venti del Cinquecento la Francia e l'imperatore Carlo V si contendevano l'Italia. Nel 1527 un esercito imperiale senza paga si ammutinò e marciò verso sud.",
+        "bridge": "Prossima tappa: nel 1529 il Papa fece pace con l'Imperatore, e una città-repubblica rimase sola."
+      },
+      "2": {
+        "title": "La caduta di una repubblica",
+        "stage": "Nel 1529 la Francia e il Papa fecero pace, ciascuno per conto proprio, con l'imperatore Carlo V. Una città-repubblica rifiutò di sottomettersi e si ritrovò a combattere da sola contro l'esercito imperiale.",
+        "bridge": "Prossima tappa: la Spagna, e poi l'Austria, dominarono l'Italia per oltre due secoli, finché un giovane generale francese non ridisegnò la mappa."
+      },
+      "3": {
+        "title": "Napoleone ridisegna il Nord",
+        "stage": "Nel 1796–97 il giovane generale francese Napoleone Bonaparte dilagò nell'Italia settentrionale, abbattendo antichi Stati e fondando repubbliche sostenute dalla Francia.",
+        "bridge": "Prossima tappa: dopo la caduta di Napoleone, dal 1815 l'Austria governò gran parte del Nord. Nel 1848 gli italiani insorsero."
+      },
+      "4": {
+        "title": "La spinta verso l'indipendenza",
+        "stage": "Nel 1848 le rivoluzioni dilagarono in tutta Europa. Nell'Italia settentrionale sotto il dominio austriaco i cittadini insorsero nelle strade, e il Regno di Sardegna (Piemonte) entrò in guerra con l'Austria per l'indipendenza.",
+        "bridge": "I moti del 1848 finirono con una sconfitta, eppure nel 1861 gran parte dell'Italia era unita in un solo regno."
+      }
+    },
+    "finale": {
+      "badge": "1861 · Finalmente un solo regno",
+      "body": "Il Regno d'Italia fu proclamato il 17 marzo 1861, con Vittorio Emanuele II re. Il Veneto si unì nel 1866; Roma fu presa nel 1870 e divenne capitale nel 1871.",
+      "poster_title": "La tua cronologia d'Italia in 5 minuti (1478 → 1861)",
+      "poster_sub": "Ora sai perché l'Italia è rimasta divisa per secoli.",
+      "poster_cta": "Vedi la tua scheda cronologica",
+      "next_title": "E adesso?",
+      "clip_title": "L'Italia in 30 secondi (dal 1300 al 1871)",
+      "clip_play": "Guarda il filmato storico di 30 s",
+      "clip_skip": "Salta il filmato",
+      "clip_replay": "Rivedi il filmato",
+      "clip_caption": "Dalle città-Stato rivali a un solo regno (dal 1300 al 1871). Confini: Cliopatria (Seshat), CC BY 4.0. Musica: Vivaldi, L'Inverno (USAF Band, pubblico dominio)."
+    },
+    "next": {
+      "buddy": "Sfida un compagno di viaggio",
+      "countdown": "Parti presto? Imposta un conto alla rovescia",
+      "deeper": "Approfondisci: percorsi sulle Guerre d'Italia e sull'Unità"
+    },
+    "stop_badge_short_tpl": "Tappa {i} di {n} · {year}"
+  },
+  "film": {
+    "expand": "Espandi il video",
+    "fullscreen": "Schermo intero",
+    "close": "Esplora la mappa",
+    "dialog_label": "Lettore video L'Italia in 30 secondi"
+  },
+  "i18n": {
+    "switcher_label": "Lingua",
+    "beta_badge": "Beta",
+    "beta_note": "Questa traduzione è in beta. Hai trovato un errore? Segnalacelo tramite l'Assistenza.",
+    "banner_suggest_tpl": "Questo sito è disponibile anche in {language}.",
+    "banner_switch_tpl": "Passa a {language}",
+    "banner_dismiss": "No, grazie",
+    "legal_en_notice": "Questo testo legale è fornito in inglese. Fa fede la versione inglese.",
+    "subtitles_label": "Sottotitoli"
+  },
+  "theater": {
+    "skip": "Salta",
+    "ribbon_label": "Linea del tempo della storia, dal 1300 al 1871",
+    "ribbon_value_tpl": "Anno {year}",
+    "stop_done": "Tappa completata",
+    "photo_credit_label": "Foto:",
+    "today_here": "Se oggi stai qui: {place}",
+    "figurine_alt": "Personaggio della storia",
+    "banner_tpl": "{year} · {polity}",
+    "to1": "Le galee mercantili riempiono la laguna: una repubblica marinara si arricchisce.",
+    "to2": "Banchieri e pittori fanno di una città-repubblica una bottega di idee nuove.",
+    "to3": "Eserciti stranieri varcano le Alpi: le guerre d'Italia portano re e imperatori a sud.",
+    "to4": "Due secoli dopo, sotto i nuovi re Borbone, gli scavi riportano alla luce una città sepolta dal Vesuvio.",
+    "to5": "Dopo che Napoleone ha ridisegnato la mappa, i volontari salpano per unire l'Italia."
+  }
+}

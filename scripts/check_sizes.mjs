@@ -47,5 +47,26 @@ for (const rel of ['media/italy-1861-climax.mp4', 'media/italy-1861-climax.webm'
   rows.push(`media ${rel} ${s} B (limit ${lim} B, target ${rel.endsWith('.webp') ? '-' : 5 * 1024 * KB} B)`);
   if (s > lim) failures.push(`media ${rel} ${s} B > ${lim} B`);
 }
+// V3 CP3 story theater: landmark photos / figurines are created on demand only, never referenced by index.html.
+// Each img/landmarks/*.webp <= 55 KB and <= 640 px wide (width from the VP8 / VP8L / VP8X header).
+for (const dir of ['img/landmarks/', 'img/figurines/']) if (html.includes(dir)) failures.push(`index.html references ${dir}`);
+function webpWidth(buf) {
+  if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const chunk = buf.toString('ascii', 12, 16);
+  if (chunk === 'VP8 ') return buf.readUInt16LE(26) & 0x3fff;
+  if (chunk === 'VP8L') return 1 + (((buf[22] & 0x3f) << 8) | buf[21]);
+  if (chunk === 'VP8X') return 1 + buf.readUIntLE(24, 3);
+  return null;
+}
+const lmDir = path.join(ROOT, 'img/landmarks');
+const lms = fs.existsSync(lmDir) ? fs.readdirSync(lmDir).filter((f) => f.endsWith('.webp')) : [];
+for (const f of lms) {
+  const buf = fs.readFileSync(path.join(lmDir, f));
+  const w = webpWidth(buf);
+  if (buf.length > 55 * KB) failures.push(`img/landmarks/${f} ${buf.length} B > ${55 * KB} B`);
+  if (w === null) failures.push(`img/landmarks/${f} is not a readable WebP`);
+  else if (w > 640) failures.push(`img/landmarks/${f} ${w} px wide > 640 px`);
+}
+rows.push(`landmarks: ${lms.length} webp checked (<= ${55 * KB} B, <= 640 px); img/landmarks + img/figurines not in index.html`);
 for (const r of rows) console.log(`  ${r}`);
 report('check_sizes', failures);

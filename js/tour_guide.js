@@ -132,8 +132,12 @@
       view.append(focus, homeFilm, more);
       const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
       const isRender = /[?&]render=1(?:&|$)/.test(root.location ? root.location.search : '');
-      if (!this.tourDone() && !readIntroSeen(root.sessionStorage, this.pack.id) && !reduce && !isRender) {
-        this._openFilmModal({ autoplay: false });
+      // V3 CP3: the film pops only on the very first visit (pp.film.seen); the home film card stays for rewatching.
+      // Close / end / "start the tour" of that first showing goes straight into the stop-1 transition.
+      const TH = root.PP_THEATER;
+      if (TH && TH.shouldAutoplayFilm(root.localStorage) && !this.tourDone() && !reduce && !isRender) {
+        TH.markFilmSeen(root.localStorage);
+        this._openFilmModal({ autoplay: false, onDone: () => this._startTourTheater() });
       }
       try {
         const run = await root.PP_API.get('/api/daily', { pack: this.pack.id, d: this.playDate() });
@@ -146,6 +150,11 @@
       } catch (e) {
         if (e.code === 'NOT_FOUND' && state === 'returning') dailyNote.textContent = t('empty.no_daily');
       }
+    }
+
+    _startTourTheater() {
+      this._theaterAutoStart = true;
+      this.navigate('/q/italy-warmup');
     }
 
     // ---------- Step 0: 1478 warm-up on the tour landing ----------
@@ -177,6 +186,7 @@
         this.svg.addEventListener('pp:polities', () => { if (this._tourPractice) this._markTourTarget(); });
       }
       this._markTourTarget();
+      if (this._theaterAutoStart) { this._theaterAutoStart = false; setTimeout(go, 0); }
       return null;
     }
 
@@ -255,8 +265,9 @@
       }
     }
 
-    _tourAfterReveal(idx) {
+    _tourAfterReveal(idx, reveal) {
       if (!this._isTourRun()) return;
+      if (typeof this._theaterReveal === 'function') this._theaterReveal(idx, reveal);
       const q = this.challenge;
       const coach = this._id('tour-coach');
       if (coach) coach.remove();
@@ -264,6 +275,14 @@
       const next = this._id('btn-next');
       if (s !== null && next) next.before(this.h('p', { class: 'tour-bridge', id: 'tour-bridge' }, t(`tour.stop.${s}.bridge`)));
       if (next && idx === q.items.length - 1) next.textContent = t('tour.finish_cta');
+    }
+
+    // V3 i18n: subtitles in the UI language (media/italy-1861-climax.<lang>.vtt; English too).
+    _filmTrack(base) {
+      const I = root.PP_I18N;
+      const lang = (I && I.lang) || 'en';
+      const label = I && I.LOCALES[lang] ? I.LOCALES[lang].label : lang;
+      return this.h('track', { kind: 'subtitles', srclang: lang, label, src: `${base}.${lang}.vtt`, default: true });
     }
 
     // ---------- Cinema Lightbox Modal (#film-modal) ----------
@@ -305,7 +324,8 @@
         'aria-label': t('tour.finale.clip_title'),
       },
         h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
-        h('source', { src: `${base}.webm`, type: 'video/webm' }));
+        h('source', { src: `${base}.webm`, type: 'video/webm' }),
+        this._filmTrack(base));
       const stage = h('div', { class: 'film-modal-stage', id: 'film-modal-stage' }, img, play, video);
       const replay = h('button', { type: 'button', class: 'btn primary film-modal-replay', id: 'film-modal-replay', hidden: true }, t('tour.finale.clip_replay'));
       const mute = h('button', { type: 'button', class: 'btn chip film-modal-mute', id: 'film-modal-mute', hidden: true }, t('map.sfx_mute'));
@@ -353,15 +373,24 @@
           });
         }
       };
-      const close = () => {
+      const cleanup = () => {
         try { video.pause(); } catch (_) {}
         document.removeEventListener('keydown', onKey);
         writeIntroSeen(root.sessionStorage, packId);
+        if (!modal.isConnected) return false;
         modal.remove();
+        return true;
+      };
+      const dismiss = () => {
+        if (!cleanup()) return;
         if (prevFocus && prevFocus.isConnected && typeof prevFocus.focus === 'function') prevFocus.focus();
       };
+      const goTour = () => {
+        if (!cleanup()) return;
+        if (typeof o.onDone === 'function') o.onDone();
+      };
       const onKey = (e) => {
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape') dismiss();
       };
 
       play.addEventListener('click', () => start(0));
@@ -376,19 +405,21 @@
         const req = stage.requestFullscreen || video.requestFullscreen || video.webkitEnterFullscreen;
         if (typeof req === 'function') Promise.resolve(req.call(stage.requestFullscreen ? stage : video)).catch(() => {});
       });
-      video.addEventListener('ended', () => setState('ended'));
+      video.addEventListener('ended', () => { setState('ended'); if (typeof o.onDone === 'function') goTour(); });
       video.addEventListener('error', fail, true);
-      const last = video.lastElementChild;
+      const sources = video.querySelectorAll('source');
+      const last = sources[sources.length - 1];
       if (last) last.addEventListener('error', fail);
-      closeBtn.addEventListener('click', close);
-      skip.addEventListener('click', close);
-      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      const tourBtn = o.onDone ? h('button', { type: 'button', class: 'btn primary film-modal-tour', id: 'film-modal-tour', onclick: goTour }, t('home.tour_cta')) : null;
+      closeBtn.addEventListener('click', dismiss);
+      skip.addEventListener('click', dismiss);
+      modal.addEventListener('click', (e) => { if (e.target === modal) dismiss(); });
       document.addEventListener('keydown', onKey);
 
       modal.appendChild(h('div', { class: 'film-modal-box' },
         h('div', { class: 'film-modal-head' }, h('h2', { class: 'film-modal-title' }, t('tour.finale.clip_title')), closeBtn),
         stage,
-        h('div', { class: 'film-modal-actions' }, replay, mute, fsBtn, skip),
+        h('div', { class: 'film-modal-actions' }, tourBtn, replay, mute, fsBtn, skip),
         cap));
       document.body.appendChild(modal);
       if (o.autoplay) start(o.startTime);
@@ -419,7 +450,8 @@
       if (reduce) return card;
       const video = h('video', { class: 'film-video', id: `${o.prefix}-video`, preload: 'none', playsinline: '', poster: `${base}-poster.webp`, hidden: true, 'aria-label': t(o.titleKey) },
         h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
-        h('source', { src: `${base}.webm`, type: 'video/webm' }));
+        h('source', { src: `${base}.webm`, type: 'video/webm' }),
+        this._filmTrack(base));
       const play = h('button', { type: 'button', class: `btn ${o.primaryPlay ? 'primary' : 'secondary'} film-play`, id: `${o.prefix}-play` }, t(o.playKey));
       const expand = h('button', { type: 'button', class: 'btn chip film-expand', id: `${o.prefix}-expand` }, t('film.expand'));
       const mute = h('button', { type: 'button', class: 'btn chip film-mute', id: `${o.prefix}-mute`, hidden: true }, t('map.sfx_mute'));
@@ -486,7 +518,8 @@
       expand.addEventListener('click', openExpanded);
       video.addEventListener('ended', () => setState('ended'));
       video.addEventListener('error', fail, true);
-      const last = video.lastElementChild;
+      const sources = video.querySelectorAll('source');
+      const last = sources[sources.length - 1];
       if (last) last.addEventListener('error', fail);
       play.addEventListener('click', start);
       replay.addEventListener('click', start);

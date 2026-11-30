@@ -1,0 +1,425 @@
+{
+  "meta": {
+    "schema": "copy/1",
+    "locale": "zh",
+    "content_version": "2026-11-28.1"
+  },
+  "brand": {
+    "tagline": "出发之前，先懂历史。",
+    "pitch_short": "出发前花 5 分钟，在历史地图上标出真实事件。",
+    "og_title": "{brand} | 出发之前，先懂历史",
+    "og_description": "在当年的疆界上标出真实事件，15 秒读完背后的故事，再向旅伴发起挑战。"
+  },
+  "nav": {
+    "home": "首页",
+    "daily5": "每日挑战",
+    "warmup": "5 分钟导览",
+    "countdown": "出行倒计时",
+    "atlas": "地图",
+    "pricing": "意大利通行证",
+    "account": "账户",
+    "support": "帮助与支持",
+    "menu": "菜单",
+    "back": "返回",
+    "more": "更多"
+  },
+  "city": {
+    "rome": "罗马",
+    "florence": "佛罗伦萨",
+    "venice": "威尼斯",
+    "milan": "米兰",
+    "naples": "那不勒斯",
+    "turin": "都灵",
+    "genoa": "热那亚",
+    "palermo": "巴勒莫",
+    "bologna": "博洛尼亚",
+    "pisa": "比萨",
+    "siena": "锡耶纳",
+    "verona": "维罗纳"
+  },
+  "pack": {
+    "italy": {
+      "name": "意大利",
+      "atlas_title": "意大利历史地图（1300–1871）",
+      "atlas_sub": "拖动时间轴，看五百多年间政权更迭，把真实事件标在地图上。"
+    }
+  },
+  "home": {
+    "hero_title": "意大利为何分裂了几百年？5 分钟看懂。",
+    "hero_sub": "先看清当年谁统治哪里，再把真实事件标在那个时代的疆界上。",
+    "daily_cta": "开始每日挑战",
+    "daily_done_tpl": "今日得分：{score}",
+    "warmup_line": "要去意大利？花 5 分钟走一遍五座城市的历史热身。",
+    "warmup_cta": "开始热身",
+    "countdown_line": "设好出发日期，起飞前每天解锁一道历史落点题。",
+    "countdown_cta": "设置倒计时",
+    "atlas_line": "探索 1300 年至 1871 年间意大利半岛不断变化的疆界。",
+    "atlas_cta": "打开地图",
+    "eyebrow": "去意大利之前",
+    "step_1": "看看 1478 年谁统治哪里",
+    "step_2": "在地图上标出 5 个历史转折点",
+    "step_3": "收下你的 1478 → 1861 时间线卡片",
+    "tour_cta": "开始 5 分钟导览",
+    "tour_meta": "1478 年地图快速热身 + 5 个落点 · 约 5 分钟",
+    "returning_prompt": "已经玩过了？",
+    "map_link": "探索地图",
+    "daily_cta_v11": "开始今天的每日挑战",
+    "countdown_cta_pin_one": "做今天的倒计时题（还剩 1 天）",
+    "countdown_cta_pin_other": "做今天的倒计时题（还剩 {n} 天）",
+    "more_title": "更多玩法",
+    "daily_line": "每天 5 个新地点，等你来标。",
+    "tour_again_line": "打开城市名称，再走一遍 5 分钟导览。",
+    "tour_again_cta": "重温导览",
+    "film_title": "30 秒看懂意大利历史",
+    "film_play": "观看 30 秒历史短片"
+  },
+  "quest": {
+    "start_cta": "开始路线",
+    "resume_cta": "查看结果",
+    "meta_tpl": "{n} 道题 · 约 {min} 分钟",
+    "free_badge": "免费",
+    "locked_badge": "通行证",
+    "locked_cta": "解锁路线",
+    "list_title": "意大利历史路线"
+  },
+  "play": {
+    "year_tpl": "{year}",
+    "prompt": "这件事发生在哪里？",
+    "tap_hint": "点击地图，放下你的标记。",
+    "drag_hint": "确认前可再次点击，移动标记位置。",
+    "confirm_btn": "确认落点",
+    "cancel_btn": "清除标记",
+    "timer_hint": "仔细看看这一年的疆界。",
+    "timer_soft": "不用急：本题不计时，也不扣分。",
+    "km_one": "相差 {km} 公里",
+    "km_other": "相差 {km} 公里",
+    "pts_tpl": "{pts} 分",
+    "perfect": "正中目标！",
+    "next_btn": "下一题",
+    "finish_btn": "查看结果",
+    "progress_tpl": "{i} / {n}",
+    "loading_map": "正在加载当年的疆界……",
+    "hint_show": "显示城市名称（提示）",
+    "hint_hide": "隐藏城市名称",
+    "bullseye_stamp": "精准命中"
+  },
+  "card": {
+    "what_label": "发生了什么",
+    "polity_label": "当时归谁统治",
+    "now_label": "今天",
+    "polity_hidden": "这一带当时疆界不明，因此不显示统治者。",
+    "source_label": "资料来源",
+    "source_link_tpl": "{title}",
+    "open_map_tpl": "打开 {year} 年的地图",
+    "report_btn": "反馈",
+    "report_title": "反馈这道题的问题",
+    "report_thanks": "谢谢！你的反馈已记录，将进入自动审核。",
+    "report_reason": {
+      "wrong_place": "地点有误",
+      "wrong_year": "年份有误",
+      "wrong_polity": "政权或疆界有误",
+      "wording": "表述不清",
+      "other": "其他问题"
+    }
+  },
+  "result": {
+    "title_tpl": "{kind_label} · {date}",
+    "total_tpl": "{total} / {max}",
+    "percentile_tpl": "超过了 {p}% 的玩家",
+    "streak_tpl": "连续 {n} 天",
+    "unranked_note": "本局不计入排名（答题速度过快）。",
+    "btn_buddy": "发给你的旅伴",
+    "btn_calendar": "把出行倒计时加入日历",
+    "btn_map_tpl": "打开 {year} 年的地图",
+    "btn_share": "分享成绩",
+    "btn_poster": "查看出行准备卡",
+    "copied": "已复制到剪贴板。",
+    "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
+    "kind": {
+      "daily5": "每日 5 题",
+      "warmup": "意大利热身",
+      "quest": "意大利路线",
+      "countdown": "出行倒计时"
+    }
+  },
+  "rank": {
+    "ladder": {
+      "0": "刚订好行程",
+      "1": "正在看地图",
+      "2": "旅行指南已装箱",
+      "3": "广场常客",
+      "4": "资深旅人",
+      "5": "随身历史向导"
+    }
+  },
+  "challenge": {
+    "landing_title": "你的旅伴向你发起了挑战",
+    "landing_sub_tpl": "对方拿到了 {score}。答同样的 5 道题，比比看。",
+    "start_cta": "接受挑战",
+    "compare_win": "你险胜旅伴一筹！",
+    "compare_lose": "这一轮还是旅伴领先。",
+    "compare_tie": "你和旅伴打成平手。",
+    "friends_title": "挑战榜",
+    "friend_row_tpl": "{score} 分 · {emoji}",
+    "invite_text_tpl": "来玩我刚做过的意大利历史热身，比比谁标得更准：{url}",
+    "expired": "找不到这个挑战链接。"
+  },
+  "countdown": {
+    "setup_title": "每日出行倒计时",
+    "setup_sub": "选好出发日期，起飞前每天早上推送一道意大利历史落点题。",
+    "date_label": "出发日期",
+    "date_invalid": "请选择今天之后的日期。",
+    "date_too_far": "请选择 180 天以内的日期。",
+    "days_left_one": "距离出发还有 {n} 天",
+    "days_left_other": "距离出发还有 {n} 天",
+    "today_title": "今日倒计时题",
+    "done_title": "祝你旅途愉快",
+    "done_sub": "出发的日子到了。旅途中也可以随时打开历史地图看看。",
+    "change_date": "修改日期"
+  },
+  "ics": {
+    "cal_name_tpl": "{brand} · {pack}",
+    "event_title_tpl": "{brand}：今天的{pack}历史题",
+    "event_desc_tpl": "出发前花一分钟读读历史：{url}",
+    "alarm_text": "今天的 1 分钟行前历史题来了。",
+    "download_done": "日历文件已下载。"
+  },
+  "poster": {
+    "title": "行前历史准备度",
+    "subtitle_tpl": "{pack} · {date}",
+    "rank_label": "准备度等级",
+    "score_tpl": "{total} / {max}",
+    "footer_tpl": "{domain}/c/{code}",
+    "attribution": "示意疆界：Cliopatria (Seshat)，CC BY 4.0",
+    "save_btn": "保存 PNG",
+    "share_btn": "分享卡片",
+    "close_btn": "关闭",
+    "export_video_btn": "导出 15 秒视频",
+    "export_video_busy": "正在录制 15 秒回顾（{pct}%）……",
+    "export_video_done": "15 秒回顾视频已生成。",
+    "export_video_bg_abort": "页面切到后台，录制已中断。请重试，或改为保存 PNG。",
+    "export_video_fallback": "当前浏览器不支持导出视频，已为你保存 PNG 卡片。",
+    "save_video_btn": "保存视频"
+  },
+  "paywall": {
+    "title": "解锁全部意大利路线",
+    "sub": "为这次旅行买一张一次性通行证，或升级 Pro 畅玩所有国家。",
+    "pass_name": "意大利通行证",
+    "pass_price_tpl": "{price}，一次性付费",
+    "pass_b1": "永久解锁全部意大利主题路线。",
+    "pass_b2": "包含意大利每日挑战与倒计时的往期题库。",
+    "pass_b3": "意大利一次性付费，不会自动续费。",
+    "pro_name": "{brand} Pro",
+    "pro_monthly_tpl": "{price} / 月",
+    "pro_annual_tpl": "{price} / 年",
+    "pro_b1": "现有及未来所有国家的历史地图和路线。",
+    "pro_b2": "每月连续打卡保护，以及完整的每日挑战往期题库。",
+    "pro_b3": "所有国家内容包均为纯净阅读体验。",
+    "upgrade_credit_tpl": "已购通行证的用户在 {days} 天内升级 Pro 年度会员，可抵扣 {amount}。",
+    "cta_pass": "购买意大利通行证",
+    "cta_pro_monthly": "开通 Pro 月度会员",
+    "cta_pro_annual": "开通 Pro 年度会员",
+    "tax_note": "适用的当地税费将在结账时计算。",
+    "refund_note": "7 天内无理由退款。",
+    "restore_link": "已经购买过？恢复使用权限",
+    "close": "以后再说"
+  },
+  "account": {
+    "title": "我的账户",
+    "entitlements_title": "已开通的权限",
+    "ent": {
+      "pass_italy": "意大利通行证（永久）",
+      "pro": "Pro 会员"
+    },
+    "restore_title": "在此设备上恢复购买",
+    "restore_email_label": "结账时使用的邮箱",
+    "restore_btn": "发送恢复链接",
+    "restore_sent": "如果该邮箱有对应的购买记录，恢复链接已在发送途中。",
+    "refund_btn": "申请退款",
+    "refund_confirm": "确认全额退款？处理完成后将无法继续使用。",
+    "refund_pending": "退款申请已提交，正在处理。",
+    "refund_done": "退款已完成。",
+    "refund_ineligible": "已超过 7 天退款期限。",
+    "manage_sub_btn": "管理订阅",
+    "upgrade_offer_tpl": "在 {date} 前升级 Pro 年度会员，可使用 {amount} 抵扣额度。"
+  },
+  "err": {
+    "network": "网络连接中断，请检查网络后重试。",
+    "locked": "这条路线需要意大利通行证或 Pro 权限。",
+    "token_expired": "本轮已超时，请刷新页面重新开始。",
+    "token_invalid": "会话不一致，请刷新页面后重试。",
+    "already_played": "这道题你已经提交过落点了。",
+    "not_found": "找不到该页面或路线。",
+    "rate_limited": "请求过于频繁，请稍等片刻再试。",
+    "bad_request": "输入无效，请检查你的选择后重试。",
+    "server": "我们这边出了点问题，请稍后再试。",
+    "offline": "你似乎已离线，请重新联网后再提交落点。",
+    "payment_unavailable": "结账服务暂时不可用，请稍后再试。",
+    "refund_failed": "退款申请失败，请发邮件联系支持，获取自动处理协助。"
+  },
+  "empty": {
+    "no_daily": "这一天暂未安排每日 5 题。",
+    "no_countdown": "今天暂未安排倒计时题。",
+    "no_quests": "这个国家暂时还没有上线主题路线。",
+    "no_friends": "还没有旅伴完成这个挑战。"
+  },
+  "legal": {
+    "attr_cliopatria": "示意疆界：Cliopatria (Seshat)，CC BY 4.0，经裁剪和简化。",
+    "attr_istat": "现代行政边界：ISTAT 2026，CC BY 4.0，经重投影和简化。",
+    "attr_wikidata": "结构化事件数据：Wikidata，CC0 1.0。",
+    "attr_wikipedia": "参考版本链接至英文 Wikipedia（CC BY-SA 4.0）。",
+    "attr_upstream": "前端基于 Jiangshan Atlas，按 GNU GPL-3.0 授权改编。",
+    "footer": {
+      "privacy": "隐私政策",
+      "refund": "退款政策",
+      "attribution": "数据署名",
+      "source": "源代码",
+      "support": "帮助与支持"
+    },
+    "borders_disclaimer": "此处显示的历史疆界为示意性的近似描绘，并非实测边界。",
+    "attr_natural_earth": "地形晕渲栅格：Natural Earth，公有领域。"
+  },
+  "a11y": {
+    "map_label": "可交互的历史地图",
+    "pin_label": "你在地图上放置的标记",
+    "close": "关闭对话框",
+    "timeline_label": "历史年份时间轴",
+    "year_slider": "选择历史年份",
+    "sheet_toggle": "展开或收起题目面板"
+  },
+  "map": {
+    "shown_tpl": "当前地图：{year} 年",
+    "era_label": "跳转到年份",
+    "legend_hatch": "斜线区域：覆盖在地方政权之上的更大政治实体",
+    "era": {
+      "1300": {
+        "btn": "1300 · 城邦林立",
+        "line": "1300 年，北方大部分地区由城邦统治，教皇掌控意大利中部，那不勒斯和西西里则被相互敌对的王室瓜分。"
+      },
+      "1478": {
+        "btn": "1478 · 五强并立",
+        "line": "1454 年《洛迪和约》之后，五个主要国家维持着脆弱的均势：米兰、威尼斯、佛罗伦萨、教皇国和那不勒斯。"
+      },
+      "1559": {
+        "btn": "1559 · 西班牙称霸",
+        "line": "1559 年的《卡托-康布雷齐和约》结束了意大利战争，西班牙成为在意大利占据主导地位的外国势力。"
+      },
+      "1797": {
+        "btn": "1797 · 拿破仑",
+        "line": "拿破仑在 1796–97 年的远征终结了威尼斯共和国，并建立了法国扶植的奇萨尔皮尼共和国。"
+      },
+      "1861": {
+        "btn": "1861 · 王国统一",
+        "line": "1861 年 3 月 17 日，意大利王国宣告成立。威尼托于 1866 年并入，罗马于 1870 年并入。"
+      }
+    },
+    "sfx_mute": "关闭音效",
+    "sfx_unmute": "开启音效",
+    "timelapse_btn": "15 秒延时演变（1300–1871）",
+    "timelapse_playing": "正在播放疆界演变",
+    "timelapse_loading": "正在加载延时演变疆界（{n} / {total}）……",
+    "timelapse_pause": "暂停",
+    "timelapse_resume": "继续",
+    "timelapse_close": "退出延时演变",
+    "timelapse_next_era": "下一个时代",
+    "timelapse_replay": "重播",
+    "timelapse_scrub_label": "演变年份"
+  },
+  "tour": {
+    "title": "5 分钟意大利导览",
+    "coach": "在地图上点出你认为事件发生的位置，然后点“确认落点”。",
+    "stop_badge_tpl": "第 {i} 站，共 {n} 站 · {year} · {title}",
+    "finish_cta": "查看 1861 年的结局",
+    "warmup": {
+      "badge": "热身 · 1478 · 认识五大对立强权",
+      "intro": "15 世纪后期，半岛的大部分地区由五个主要国家分据：米兰、威尼斯、佛罗伦萨、教皇国和那不勒斯。先点两下，找找方向感。",
+      "prompt_1": "第 1 步：点击意大利东北部的威尼斯共和国。",
+      "wrong_1_tpl": "这是{polity}。威尼斯共和国在东北方向的亚得里亚海沿岸，再找找看。",
+      "hit_1": "没错，这就是威尼斯共和国。",
+      "prompt_2": "第 2 步：再点击横跨意大利中部的教皇国。",
+      "wrong_2_tpl": "这是{polity}。教皇国横跨意大利中部，再找找看。",
+      "miss": "这里是海。请点击陆地上的彩色区域。",
+      "done_title": "很好，你已经会看这张地图了。",
+      "done_body": "接下来，标出 5 个打破这种均势、塑造了现代意大利的真实转折点。",
+      "start_cta": "前往第 1 站（共 5 站）",
+      "skip_cta": "跳过热身"
+    },
+    "stop": {
+      "0": {
+        "title": "外国君主大军压境",
+        "stage": "1494 年，法国国王查理八世入侵意大利，打破了《洛迪和约》以来维持的均势。1495 年，意大利诸国与西班牙、神圣罗马皇帝结成同盟，试图截住他回国的大军。",
+        "bridge": "接下来：外国军队一再卷土重来，意大利沦为欧洲列强的战场。"
+      },
+      "1": {
+        "title": "教廷遭受重创",
+        "stage": "到 16 世纪 20 年代，法国与皇帝查理五世为争夺意大利而交战。1527 年，一支领不到军饷的帝国军队哗变，一路向南进发。",
+        "bridge": "接下来：1529 年教皇与皇帝议和，一个城市共和国被孤立无援。"
+      },
+      "2": {
+        "title": "一个共和国的陨落",
+        "stage": "1529 年，法国和教皇先后与皇帝查理五世议和。有一个城市共和国拒绝屈服，只能独自对抗皇帝的大军。",
+        "bridge": "接下来：西班牙和后来的奥地利主导意大利长达两个多世纪，直到一位年轻的法国将军重新改写了地图。"
+      },
+      "3": {
+        "title": "拿破仑重塑北方",
+        "stage": "1796–97 年，年轻的法国将军拿破仑·波拿巴横扫意大利北部，推翻旧有政权，建立起法国扶植的共和国。",
+        "bridge": "接下来：拿破仑倒台后，奥地利自 1815 年起统治北方大部分地区。1848 年，意大利人奋起反抗。"
+      },
+      "4": {
+        "title": "争取独立",
+        "stage": "1848 年，革命席卷欧洲。在奥地利统治下的意大利北部，市民走上街头起义，皮埃蒙特-撒丁王国也向奥地利开战，争取独立。",
+        "bridge": "1848 年的起义以失败告终，但到 1861 年，意大利大部分地区已统一为一个王国。"
+      }
+    },
+    "finale": {
+      "badge": "1861 · 终成统一王国",
+      "body": "1861 年 3 月 17 日，意大利王国宣告成立，维托里奥·埃马努埃莱二世出任国王。威尼托于 1866 年并入；罗马于 1870 年被攻占，1871 年成为首都。",
+      "poster_title": "你的 5 分钟意大利时间线（1478 → 1861）",
+      "poster_sub": "现在你知道意大利为何分裂了几百年。",
+      "poster_cta": "查看你的时间线卡片",
+      "next_title": "接下来去哪儿？",
+      "clip_title": "30 秒看意大利（1300–1871）",
+      "clip_play": "观看 30 秒历史短片",
+      "clip_skip": "跳过短片",
+      "clip_replay": "重播短片",
+      "clip_caption": "从城邦争雄到王国统一（1300–1871）。疆界：Cliopatria (Seshat)，CC BY 4.0。音乐：维瓦尔第《冬》（公有领域）。"
+    },
+    "next": {
+      "buddy": "向旅伴发起挑战",
+      "countdown": "快出发了？设置出行倒计时",
+      "deeper": "深入了解：意大利战争与统一路线"
+    },
+    "stop_badge_short_tpl": "第 {i} 站，共 {n} 站 · {year}"
+  },
+  "film": {
+    "expand": "放大视频",
+    "fullscreen": "全屏",
+    "close": "探索地图",
+    "dialog_label": "“30 秒看意大利”视频播放器"
+  },
+  "i18n": {
+    "switcher_label": "语言",
+    "beta_badge": "Beta",
+    "beta_note": "此译文尚在测试阶段。发现错误？欢迎通过“帮助与支持”告诉我们。",
+    "banner_suggest_tpl": "本网站也提供{language}版本。",
+    "banner_switch_tpl": "切换到{language}",
+    "banner_dismiss": "不用了",
+    "legal_en_notice": "本法律文本以英文提供，以英文版本为准。",
+    "subtitles_label": "字幕"
+  },
+  "theater": {
+    "skip": "跳过",
+    "ribbon_label": "故事时间轴，1300 至 1871 年",
+    "ribbon_value_tpl": "{year} 年",
+    "stop_done": "本站完成",
+    "photo_credit_label": "图片：",
+    "today_here": "今天站在这里：{place}",
+    "figurine_alt": "故事人物",
+    "banner_tpl": "{year} · {polity}",
+    "to1": "商船挤满潟湖，一个海上共和国日渐富足。",
+    "to2": "银行家与画家，把一座城市共和国变成新思想的工坊。",
+    "to3": "外国大军翻越阿尔卑斯山：意大利战争把国王和皇帝引向南方。",
+    "to4": "两个世纪后，在新登基的波旁王朝国王治下，人们挖出了一座被维苏威火山掩埋的城市。",
+    "to5": "拿破仑重画地图之后，志愿军扬帆出发，去统一意大利。"
+  }
+}

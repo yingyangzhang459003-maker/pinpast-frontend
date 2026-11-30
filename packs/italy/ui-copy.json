@@ -382,7 +382,7 @@
       "clip_play": "Watch 30s history film",
       "clip_skip": "Skip film",
       "clip_replay": "Replay film",
-      "clip_caption": "From rival city-states to one kingdom (1300 to 1871). Borders: Cliopatria (Seshat), CC BY 4.0. Music: Google Lyria."
+      "clip_caption": "From rival city-states to one kingdom (1300 to 1871). Borders: Cliopatria (Seshat), CC BY 4.0. Music: Vivaldi, Winter (USAF Band, Public Domain)."
     },
     "next": {
       "buddy": "Challenge a travel buddy",
@@ -396,5 +396,30 @@
     "fullscreen": "Fullscreen",
     "close": "Explore map",
     "dialog_label": "Italy in 30 seconds video player"
+  },
+  "i18n": {
+    "switcher_label": "Language",
+    "beta_badge": "Beta",
+    "beta_note": "This translation is in beta. Spotted a mistake? Tell us via Support.",
+    "banner_suggest_tpl": "This site is also available in {language}.",
+    "banner_switch_tpl": "Switch to {language}",
+    "banner_dismiss": "No thanks",
+    "legal_en_notice": "This legal text is provided in English. The English version is the binding one.",
+    "subtitles_label": "Subtitles"
+  },
+  "theater": {
+    "skip": "Skip",
+    "ribbon_label": "Story timeline, 1300 to 1871",
+    "ribbon_value_tpl": "Year {year}",
+    "stop_done": "Stop done",
+    "photo_credit_label": "Photo:",
+    "today_here": "Standing here today: {place}",
+    "figurine_alt": "Story figure",
+    "banner_tpl": "{year} · {polity}",
+    "to1": "Merchant galleys fill the lagoon as a sea republic grows rich.",
+    "to2": "Bankers and painters turn a city-republic into a workshop of new ideas.",
+    "to3": "Foreign armies cross the Alps: the Italian Wars bring kings and emperors south.",
+    "to4": "Two centuries on, under new Bourbon kings, diggers uncover a city buried by Vesuvius.",
+    "to5": "After Napoleon redraws the map, volunteers set sail to unite Italy."
   }
 }

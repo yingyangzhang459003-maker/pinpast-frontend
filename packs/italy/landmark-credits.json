@@ -1,0 +1,464 @@
+{
+ "schema": "landmark-credits/1",
+ "source": "Wikimedia Commons API imageinfo/extmetadata",
+ "checked": "2026-11-30",
+ "landmarks": {
+  "Q12512": {
+   "local_path": "/img/landmarks/Q12512.webp",
+   "landmark_name": "St. Peter's Basilica",
+   "item_qids": [
+    "Q235242"
+   ],
+   "warmup": false,
+   "commons_file": "Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+   "author": "Alvesgaspar",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 334,
+   "bytes": 39880,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q145093": {
+   "local_path": "/img/landmarks/Q145093.webp",
+   "landmark_name": "Apostolic Palace",
+   "item_qids": [
+    "Q145093"
+   ],
+   "warmup": false,
+   "commons_file": "2018-03-18 Apostolischer Palast.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:2018-03-18_Apostolischer_Palast.jpg",
+   "author": "Burkhard Mücke",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 360,
+   "bytes": 34914,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q15124814": {
+   "local_path": "/img/landmarks/Q15124814.webp",
+   "landmark_name": "Piazza di Spagna",
+   "item_qids": [
+    "Q15124814"
+   ],
+   "warmup": false,
+   "commons_file": "Scalinata della Trinità dei Monti.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti.jpg",
+   "author": "Hugo DK",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 638,
+   "height": 480,
+   "bytes": 51482,
+   "webp_quality": 60,
+   "checked": "2026-11-30"
+  },
+  "Q18068": {
+   "local_path": "/img/landmarks/Q18068.webp",
+   "landmark_name": "Milan Cathedral",
+   "item_qids": [
+    "Q18068",
+    "Q623164"
+   ],
+   "warmup": false,
+   "commons_file": "20110724 Milan Cathedral 5260.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg",
+   "author": "Jakub Hałun",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 553,
+   "height": 480,
+   "bytes": 52388,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q189883": {
+   "local_path": "/img/landmarks/Q189883.webp",
+   "landmark_name": "Doge's Palace",
+   "item_qids": [
+    "Q189883"
+   ],
+   "warmup": true,
+   "commons_file": "(Venice) Doge's Palace facing the sea.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:(Venice)_Doge%27s_Palace_facing_the_sea.jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 391,
+   "bytes": 50674,
+   "webp_quality": 52,
+   "checked": "2026-11-30"
+  },
+  "Q191739": {
+   "local_path": "/img/landmarks/Q191739.webp",
+   "landmark_name": "Florence Cathedral",
+   "item_qids": [
+    "Q772874"
+   ],
+   "warmup": true,
+   "commons_file": "Florence Duomo from Michelangelo hill.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Florence_Duomo_from_Michelangelo_hill.jpg",
+   "author": "Petar Milošević",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 464,
+   "bytes": 36284,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q217527": {
+   "local_path": "/img/landmarks/Q217527.webp",
+   "landmark_name": "Piazza San Marco",
+   "item_qids": [
+    "Q2037576"
+   ],
+   "warmup": false,
+   "commons_file": "Piazza San Marco (Venice) at night-msu-2021-6449-.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Piazza_San_Marco_(Venice)_at_night-msu-2021-6449-.jpg",
+   "author": "Matthias Süßen",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 460,
+   "bytes": 50258,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q223942": {
+   "local_path": "/img/landmarks/Q223942.webp",
+   "landmark_name": "Teatro La Fenice",
+   "item_qids": [
+    "Q223942"
+   ],
+   "warmup": false,
+   "commons_file": "Teatro La Fenice (Venice) - Facade.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Teatro_La_Fenice_(Venice)_-_Facade.jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 505,
+   "height": 480,
+   "bytes": 51740,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q271928": {
+   "local_path": "/img/landmarks/Q271928.webp",
+   "landmark_name": "Palazzo Vecchio",
+   "item_qids": [
+    "Q1092673",
+    "Q131719"
+   ],
+   "warmup": false,
+   "commons_file": "Piazza della signoria, palazzo vecchio, veduta 01.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg",
+   "author": "Francesco Bini",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 445,
+   "height": 480,
+   "bytes": 35230,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q29286": {
+   "local_path": "/img/landmarks/Q29286.webp",
+   "landmark_name": "Palazzo Pitti",
+   "item_qids": [
+    "Q748501"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Pitti nel tardo pomeriggio.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Pitti_nel_tardo_pomeriggio.jpg",
+   "author": "Almaak",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 53656,
+   "webp_quality": 68,
+   "checked": "2026-11-30"
+  },
+  "Q2943": {
+   "local_path": "/img/landmarks/Q2943.webp",
+   "landmark_name": "Sistine Chapel",
+   "item_qids": [
+    "Q2943"
+   ],
+   "warmup": false,
+   "commons_file": "Sistina-interno.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Sistina-interno.jpg",
+   "author": "The original uploader was Snowdog at Italian Wikipedia.",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "width": 353,
+   "height": 480,
+   "bytes": 47738,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q333906": {
+   "local_path": "/img/landmarks/Q333906.webp",
+   "landmark_name": "Capitoline Museums",
+   "item_qids": [
+    "Q333906"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo dei Conservatori in Rome (2).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_dei_Conservatori_in_Rome_(2).jpg",
+   "author": "Tournasol7",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 383,
+   "bytes": 45878,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q338330": {
+   "local_path": "/img/landmarks/Q338330.webp",
+   "landmark_name": "Gallerie dell'Accademia",
+   "item_qids": [
+    "Q951105"
+   ],
+   "warmup": false,
+   "commons_file": "Accademia (Venice).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Accademia_(Venice).jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 531,
+   "height": 480,
+   "bytes": 47464,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q388448": {
+   "local_path": "/img/landmarks/Q388448.webp",
+   "landmark_name": "Bargello National Museum",
+   "item_qids": [
+    "Q388448",
+    "Q735085"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo del bargello visto da piazza san firenze.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_del_bargello_visto_da_piazza_san_firenze.JPG",
+   "author": "Sailko",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "width": 320,
+   "height": 480,
+   "bytes": 31296,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q43332": {
+   "local_path": "/img/landmarks/Q43332.webp",
+   "landmark_name": "Pompeii",
+   "item_qids": [
+    "Q43332"
+   ],
+   "warmup": true,
+   "commons_file": "Pompeii (4873744179).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Pompeii_(4873744179).jpg",
+   "author": "Glen Scarborough from The Central Coast, Australia",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 46650,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q486382": {
+   "local_path": "/img/landmarks/Q486382.webp",
+   "landmark_name": "Castel Sant'Angelo",
+   "item_qids": [
+    "Q465627"
+   ],
+   "warmup": true,
+   "commons_file": "Castel Sant'Angelo at Night.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_at_Night.jpg",
+   "author": "Livioandronico2013",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 536,
+   "height": 480,
+   "bytes": 36056,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q499911": {
+   "local_path": "/img/landmarks/Q499911.webp",
+   "landmark_name": "University of Turin",
+   "item_qids": [
+    "Q499911"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo dell'Università (Turin).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_dell%27Universit%C3%A0_(Turin).jpg",
+   "author": "Derbrauni",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "width": 640,
+   "height": 288,
+   "bytes": 44238,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q51175": {
+   "local_path": "/img/landmarks/Q51175.webp",
+   "landmark_name": "Basilica of Santa Maria Novella",
+   "item_qids": [
+    "Q16438",
+    "Q51175"
+   ],
+   "warmup": false,
+   "commons_file": "Florencia - Firenze - Basilica de Santa Maria Novella - Exterior - 01.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Florencia_-_Firenze_-_Basilica_de_Santa_Maria_Novella_-_Exterior_-_01.jpg",
+   "author": "Xosema",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 426,
+   "bytes": 48648,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q51252": {
+   "local_path": "/img/landmarks/Q51252.webp",
+   "landmark_name": "Uffizi Gallery",
+   "item_qids": [
+    "Q51252",
+    "Q727875"
+   ],
+   "warmup": false,
+   "commons_file": "Florence, Italy - panoramio (125).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Florence,_Italy_-_panoramio_(125).jpg",
+   "author": "Arek N.",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 52814,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q531979": {
+   "local_path": "/img/landmarks/Q531979.webp",
+   "landmark_name": "Quarto dei Mille",
+   "item_qids": [
+    "Q228284"
+   ],
+   "warmup": true,
+   "commons_file": "Genova 655.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Genova_655.JPG",
+   "author": "Martin Stiburek",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 476,
+   "bytes": 42736,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q5471": {
+   "local_path": "/img/landmarks/Q5471.webp",
+   "landmark_name": "La Scala",
+   "item_qids": [
+    "Q5471",
+    "Q7317"
+   ],
+   "warmup": false,
+   "commons_file": "20110725 Milano La Scala 5507.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:20110725_Milano_La_Scala_5507.jpg",
+   "author": "Jakub Hałun",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 333,
+   "bytes": 46846,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q628491": {
+   "local_path": "/img/landmarks/Q628491.webp",
+   "landmark_name": "Teatro di San Carlo",
+   "item_qids": [
+    "Q628491"
+   ],
+   "warmup": false,
+   "commons_file": "Teatro de San Carlos, Nápoles, Italia, 2023-03-25, DD 184-186 HDR.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Teatro_de_San_Carlos,_N%C3%A1poles,_Italia,_2023-03-25,_DD_184-186_HDR.jpg",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 410,
+   "bytes": 47634,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q719794": {
+   "local_path": "/img/landmarks/Q719794.webp",
+   "landmark_name": "Church of the Gesù",
+   "item_qids": [
+    "Q719794"
+   ],
+   "warmup": false,
+   "commons_file": "Jesus Church.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Jesus_Church.jpg",
+   "author": "Rione Colonna",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "width": 427,
+   "height": 480,
+   "bytes": 37454,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q820887": {
+   "local_path": "/img/landmarks/Q820887.webp",
+   "landmark_name": "University of Florence",
+   "item_qids": [
+    "Q820887"
+   ],
+   "warmup": false,
+   "commons_file": "Rettorato firenze, aula magna 02.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Rettorato_firenze,_aula_magna_02.JPG",
+   "author": "sailko",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 51674,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q841506": {
+   "local_path": "/img/landmarks/Q841506.webp",
+   "landmark_name": "Galleria Borghese",
+   "item_qids": [
+    "Q2352789"
+   ],
+   "warmup": false,
+   "commons_file": "Roma Museo Borghese.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Roma_Museo_Borghese.jpg",
+   "author": "Blackcat",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 360,
+   "bytes": 39754,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  }
+ },
+ "skipped": []
+}

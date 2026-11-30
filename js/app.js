@@ -12,6 +12,8 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const SCRUB_DEBOUNCE_MS = 120;
   const t = (k, v) => root.PP_COPY.t(k, v);
+  // V3 i18n (js/i18n.js): routes are matched without the /zh/… prefix; links are re-prefixed on navigate.
+  const I18N = () => root.PP_I18N;
 
   // V2A-1: fixed mineral pigments by QID (js/palette.js) replace the hashed pastel palette.
   function hashColor(key, foreign) {
@@ -98,16 +100,17 @@
     async boot() {
       root.PP_API.init(location, root.sessionStorage);
       document.documentElement.classList.toggle('is-mock', root.PP_API.mock);
+      const lang = I18N() ? I18N().init(document, location) : 'en';
       let loaded;
       try {
-        loaded = await root.PP_PACK.load('italy');
+        loaded = await root.PP_PACK.load('italy', lang);
       } catch (e) {
         this._fatal();
         return;
       }
       this.brand = loaded.brand;
       this.pack = loaded.pack;
-      root.PP_COPY.load(loaded.copy, { brand: this.brand.name, domain: this.brand.domain });
+      root.PP_COPY.load(loaded.copy, { brand: this.brand.name, domain: this.brand.domain }, { fallback: loaded.copyEn, lang: loaded.lang || 'en' });
       root.PP_COPY.applyDom(document);
       this._renderChrome();
       this._initMap();
@@ -120,6 +123,31 @@
       document.addEventListener('click', (e) => this._interceptLink(e));
       document.documentElement.classList.add('is-ready');
       await this.route();
+      if (I18N()) I18N().maybeBanner(document.body, (l) => root.PP_PACK.copyUrl(l)).catch(() => null);
+    }
+
+    // Language switcher: native names, "Beta" marker on beta locales, full reload on change (js/i18n.js).
+    _renderLangSwitch() {
+      const I = I18N();
+      const bar = this._id('topbar');
+      if (!I || !bar) return;
+      const prev = this._id('lang-switch');
+      if (prev) prev.remove();
+      const beta = t('i18n.beta_badge');
+      const sel = h('select', { id: 'lang-select', class: 'lang-select', 'aria-label': t('i18n.switcher_label') },
+        Object.entries(I.LOCALES).map(([code, L]) => h('option', {
+          value: code, lang: I.htmlLang(code), selected: code === I.lang,
+        }, L.tier === 'beta' ? `${L.label} · ${beta}` : L.label)));
+      sel.addEventListener('change', () => I.setLang(sel.value));
+      const cur = I.LOCALES[I.lang];
+      const badge = cur && cur.tier === 'beta'
+        ? h('span', { class: 'lang-beta', title: t('i18n.beta_note') }, beta)
+        : null;
+      const wrap = h('div', { class: 'lang-switch', id: 'lang-switch' },
+        h('label', { class: 'lang-switch-label', for: 'lang-select' }, t('i18n.switcher_label')), sel, badge);
+      const menu = this._id('menu-btn');
+      if (menu) bar.insertBefore(wrap, menu);
+      else bar.appendChild(wrap);
     }
 
     _fatal() {
@@ -198,6 +226,7 @@
       }
       const menu = this._id('menu-btn');
       if (menu) menu.addEventListener('click', () => this._setNavOpen(!document.body.classList.contains('nav-open')));
+      this._renderLangSwitch();
       this._renderFooter();
       this._initSheet();
     }
@@ -564,7 +593,7 @@
         bubble.hidden = true;
         return;
       }
-      const name = String(p.n).replace(/^\((.*)\)$/, '$1');
+      const name = root.PP_MAP_LABELS ? root.PP_MAP_LABELS.displayName(p.n) : String(p.n).replace(/^\((.*)\)$/, '$1');
       bubble.append(
         typeof this._fxBubbleSeal === 'function' ? this._fxBubbleSeal() : null,
         h('strong', { class: 'bubble-name', translate: 'no' }, name),
@@ -614,6 +643,7 @@
     }
 
     navigate(url, replace) {
+      if (I18N()) url = I18N().localizePath(url);
       if (replace) history.replaceState(null, '', url);
       else history.pushState(null, '', url);
       return this.route();
@@ -621,7 +651,8 @@
 
     async route() {
       const seq = ++this._routeSeq;
-      const path = location.pathname.replace(/\/+$/, '') || '/';
+      const path = (I18N() ? I18N().stripPrefix(location.pathname) : location.pathname).replace(/\/+$/, '') || '/';
+      if (I18N()) I18N().syncAlternates(document, location);
       const q = new URLSearchParams(location.search);
       if (this.challenge && typeof this.stopChallenge === 'function') this.stopChallenge();
       const bubble = this._id('bubble');
@@ -750,7 +781,8 @@
         if (this.mode !== 'atlas') return;
         const q = new URLSearchParams(location.search);
         q.set('y', String(this.year));
-        history.replaceState(null, '', `/italy?${q.toString()}`);
+        const atlasUrl = `/italy?${q.toString()}`;
+        history.replaceState(null, '', I18N() ? I18N().localizePath(atlasUrl) : atlasUrl);
       }, 300);
     }
 
@@ -1087,12 +1119,20 @@
     async viewPage(name) {
       this._setMode('page', 'full');
       const view = this._id('view');
-      const res = await fetch(`/pages/${name}.html`, { credentials: 'same-origin' });
+      // Localized page (/pages/<lang>/<name>.html, e.g. zh) when built; else the English page with a notice.
+      const lang = (I18N() && I18N().lang) || 'en';
+      let res = lang === 'en' ? null : await fetch(`/pages/${lang}/${name}.html`, { credentials: 'same-origin' }).catch(() => null);
+      const localized = Boolean(res && res.ok);
+      if (!localized) res = await fetch(`/pages/${name}.html`, { credentials: 'same-origin' });
       if (!res.ok) return this.viewError('err.not_found');
       // Our own build output (not API data): parse inertly, then fill brand fields with textContent.
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       doc.querySelectorAll('script, style, iframe, object').forEach((el) => el.remove());
       const art = h('article', { class: 'panel doc-page', 'data-page': name });
+      if (lang !== 'en' && !localized) {
+        art.setAttribute('lang', 'en');
+        art.appendChild(h('p', { class: 'legal-lang-notice', lang: I18N().htmlLang(lang) }, t('i18n.legal_en_notice')));
+      }
       for (const node of [...doc.body.childNodes]) art.appendChild(document.importNode(node, true));
       art.querySelectorAll('[data-brand]').forEach((el) => {
         el.textContent = this.brand[el.getAttribute('data-brand')] || '';
