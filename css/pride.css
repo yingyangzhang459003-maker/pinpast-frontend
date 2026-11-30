@@ -1,0 +1,51 @@
+/* V4 CP6 Pride: identity pill, picker, passport, board chips. Lazy (pride.js), never in index.html. */
+.home-identity { margin: 0 0 10px; }
+.pp-id-btn { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 44px; padding: 4px 12px 4px 4px; border: 1px solid rgba(43,38,34,.25); border-radius: 999px; background: rgba(255,255,255,.55); color: inherit; font: inherit; cursor: pointer; }
+.pp-id-btn .pp-alias { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pp-id-btn .pp-edit { color: var(--vermilion); }
+.home-identity[data-state="empty"] .pp-id-btn { border-style: dashed; }
+.pp-avatar { display: inline-block; flex: none; border-radius: 50%; object-fit: cover; background: #efe6d2; box-shadow: 0 0 0 2px #c6952b; }
+.pp-avatar.s28 { width: 28px; height: 28px; }
+.pp-avatar.s32 { width: 32px; height: 32px; }
+.pp-avatar.is-empty { border: 1.5px dashed rgba(43,38,34,.45); box-shadow: none; background: transparent; }
+.pp-camp { display: inline-block; flex: none; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: var(--vermilion); white-space: nowrap; }
+.camp-rome { background: #8e2c1d; } .camp-florence { background: #6b3f8a; } .camp-venice { background: #1f5f7a; }
+.camp-south { background: #a5651a; } .camp-north { background: #3f6b3a; }
+.pp-id { display: inline-flex; align-items: center; gap: 6px; min-width: 0; margin-right: 8px; vertical-align: middle; }
+.pp-id .pp-alias { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; }
+#friend-board > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#challenge-from-id { display: flex; margin: 4px 0 8px; }
+.pp-vs { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+.pp-vs-side { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.pp-you { color: var(--vermilion); font-weight: 600; }
+/* passport */
+.home-passport { padding-top: 12px; padding-bottom: 12px; }
+.pp-pass-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pp-pass-head h2 { margin: 0; font-size: 18px; }
+.pr-stamps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pr-stamp { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; color: inherit; }
+.pp-seal { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 18px/1 Georgia, serif; }
+.pr-stamp.is-done .pp-seal { background: radial-gradient(circle at 35% 30%, #d0624a, #8e2c1d 70%); color: #fff; box-shadow: 0 0 0 2px #c6952b, 0 2px 4px rgba(0,0,0,.25); transform: rotate(-8deg); position: relative; }
+.pr-stamp.is-done .pp-seal::after { content: "✓"; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #c6952b; color: #fff; font: 700 11px/16px system-ui, sans-serif; text-align: center; }
+.pr-stamp.is-todo .pp-seal { border: 2px dashed rgba(43,38,34,.35); color: rgba(43,38,34,.45); background: rgba(255,255,255,.3); box-shadow: inset 0 2px 4px rgba(0,0,0,.12); }
+.pr-stamp-name { font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+/* picker */
+.pride-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(43,38,34,.55); }
+.pride-inner { width: min(460px, 100%); max-height: calc(100dvh - 24px); overflow-y: auto; overflow-x: hidden; background: var(--bg-parchment, #f3eee4); border-radius: var(--corner-radius, 12px); padding: 16px; box-shadow: var(--card-shadow); }
+.pride-inner h2 { margin: 0 0 4px; }
+.pride-inner h3 { margin: 12px 0 6px; font-size: 15px; }
+.pr-fig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pr-fig { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 2px solid transparent; border-radius: 10px; background: rgba(255,255,255,.5); font: inherit; color: inherit; cursor: pointer; min-width: 0; }
+.pr-fig img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.pr-fig[aria-checked="true"] { border-color: var(--vermilion); background: #fff; }
+.pp-alias-row { display: flex; gap: 8px; align-items: center; }
+.pp-alias-select { flex: 1; min-width: 0; min-height: 44px; font: inherit; }
+.pp-camp-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.pp-camp-opt { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 2px solid transparent; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.pp-camp-opt[data-camp=""] { background: rgba(43,38,34,.12); color: var(--ink, #2b2622); border-color: rgba(43,38,34,.25); }
+.pp-camp-opt[aria-checked="true"] { border-color: #c6952b; box-shadow: 0 0 0 2px #fff inset; }
+.pp-actions { display: flex; gap: 8px; margin-top: 12px; }
+.pp-actions .btn { flex: 1; }
+@media (max-width: 420px) { .pr-stamps { gap: 4px; } .pp-seal { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .pr-stamp.is-done .pp-seal { transform: none; } }
+.toast.is-top { bottom: auto; top: 64px; max-width: calc(100vw - 32px); }

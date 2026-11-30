@@ -132,6 +132,26 @@
       return this._loadRevealFx().then((R) => R.onReveal(this, q, reveal)).catch(() => null);
     }
 
+    // V4 CP6: js/pride.js (+ css/pride.css, figurines) is injected on demand only; every hook fails silently.
+    _loadPride() {
+      if (root.PP_PRIDE) return Promise.resolve(root.PP_PRIDE);
+      if (!this._prideLoading) {
+        this._prideLoading = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = '/js/pride.js';
+          s.async = true;
+          s.onload = () => resolve(root.PP_PRIDE);
+          s.onerror = () => { this._prideLoading = null; reject(new Error('pride')); };
+          document.head.appendChild(s);
+        });
+      }
+      return this._prideLoading;
+    }
+
+    _pride(fn, ...args) {
+      return this._loadPride().then((P) => P[fn](this, ...args)).catch(() => null);
+    }
+
     _duelInbox(seq) {
       root.PP_API.get('/api/me/challenges').then((r) => {
         if (r && r.total_unseen > 0 && seq === this._routeSeq) return this._duel('renderInbox', r);
@@ -1164,6 +1184,7 @@
         h('h2', {}, t('challenge.friends_title')), board));
       this._duelFrom = { code, from_total: c.from_total };
       this._duel('decorateLanding', c);
+      this._pride('decorateBoard', c);
       return null;
     }
 

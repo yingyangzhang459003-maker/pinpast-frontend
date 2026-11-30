@@ -212,6 +212,130 @@
     ctx.fillText(t('poster.attribution'), POSTER_W / 2, POSTER_H - 44);
   }
 
+  // V4 CP6: preset title line under the subtitle (readiness variant only; nothing drawn without a profile).
+  function drawIdentityLine(ctx, ident) {
+    const parts = [ident.alias, ident.camp].filter(Boolean);
+    if (!parts.length) return false;
+    const text = parts.join(' · ');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = VERMILION;
+    let size = 21;
+    do {
+      ctx.font = `italic 600 ${size}px ${SERIF}`;
+      size -= 1;
+    } while (ctx.measureText(text).width > POSTER_W - 160 && size > 14);
+    ctx.fillText(text, POSTER_W / 2, 230);
+    return true;
+  }
+
+  // V4 CP6: figurine in a vintage round frame (top right) + a wax seal in the camp colour. Image is optional.
+  function drawFigurineMedal(ctx, ident) {
+    const cx = POSTER_W - 76;
+    const cy = 66;
+    const r = 38;
+    let drew = false;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+    ctx.fillStyle = GOLD;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#efe6d2';
+    ctx.fill();
+    if (ident.img) {
+      try {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 2, 0, Math.PI * 2);
+        ctx.clip();
+        const iw = ident.img.naturalWidth || ident.img.width;
+        const ih = ident.img.naturalHeight || ident.img.height;
+        const k = (2 * r) / Math.min(iw, ih);
+        ctx.drawImage(ident.img, cx - (iw * k) / 2, cy - (ih * k) / 2, iw * k, ih * k);
+        ctx.restore();
+        drew = true;
+      } catch (_) {
+        ctx.restore();
+      }
+    }
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(43,38,34,0.55)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    return drew;
+  }
+
+  function drawCampSeal(ctx, ident) {
+    if (!ident.camp) return false;
+    const cx = POSTER_W - 112;
+    const cy = 100;
+    const r = 18;
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2;
+      const rr = r + (i % 2 ? 2 : 0);
+      if (i) ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      else ctx.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    ctx.fillStyle = ident.campColor || VERMILION;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 15px ${SERIF}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(Array.from(ident.camp.replace(/^(Team|Camp de|Camp du|Squadra|Bando de|Bando del)\s+/i, ''))[0] || '', cx, cy + 1);
+    ctx.restore();
+    return true;
+  }
+
+  // V4 CP6: duel result ribbon across the bottom of the map (only after a /c/{code} run).
+  function drawDuelRibbon(ctx, ribbon, box) {
+    const y = box.y + box.h - 46;
+    const colors = { win: GOLD, tie: INK_2, lose: VERMILION };
+    ctx.save();
+    ctx.fillStyle = colors[ribbon.outcome] || VERMILION;
+    ctx.beginPath();
+    ctx.moveTo(box.x - 14, y);
+    ctx.lineTo(box.x + box.w + 14, y);
+    ctx.lineTo(box.x + box.w + 2, y + 19);
+    ctx.lineTo(box.x + box.w + 14, y + 38);
+    ctx.lineTo(box.x - 14, y + 38);
+    ctx.lineTo(box.x - 2, y + 19);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 22px ${SERIF}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(ribbon.text, box.x + box.w / 2, y + 20);
+    ctx.restore();
+  }
+
+  async function loadPrideExtras(ctrl) {
+    if (!ctrl || typeof ctrl._loadPride !== 'function') return { ident: null, ribbon: null };
+    try {
+      const P = await ctrl._loadPride();
+      if (!P) return { ident: null, ribbon: null };
+      const res = ctrl.challenge && ctrl.challenge.result;
+      const ribbon = P.duelRibbon(t, res && res.challenge_compare);
+      const ident = await P.posterIdentity(ctrl, 1500).catch(() => null);
+      return { ident, ribbon };
+    } catch (_) {
+      return { ident: null, ribbon: null };
+    }
+  }
+
   function drawTimelineHeader(ctx, data) {
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = INK;
@@ -279,6 +403,7 @@
     try {
       fc = (await window.PP_PACK.polities(timeline ? window.PP_TOUR.FINALE_YEAR : data.atlasYear)).fc;
     } catch (_) {}
+    const extras = await loadPrideExtras(ctrl);
     const canvas = (opts && opts.canvas) || document.createElement('canvas');
     canvas.width = POSTER_W;
     canvas.height = POSTER_H;
@@ -293,22 +418,35 @@
       layers.push('map');
       drawTimeline(ctx, data);
       layers.push('timeline');
+      if (extras.ribbon) {
+        drawDuelRibbon(ctx, extras.ribbon, TIMELINE_MAP_BOX);
+        layers.push('duel-ribbon');
+      }
     } else {
       drawHeader(ctx, data);
       layers.push('header');
+      if (extras.ident && drawIdentityLine(ctx, extras.ident)) layers.push('identity');
       drawMapSection(ctx, data, fc);
       layers.push('map');
+      if (extras.ribbon) {
+        drawDuelRibbon(ctx, extras.ribbon, MAP_BOX);
+        layers.push('duel-ribbon');
+      }
       drawRank(ctx, data);
       layers.push('rank');
       drawEmojiCells(ctx, data);
       layers.push('emoji');
+    }
+    if (extras.ident) {
+      layers.push(drawFigurineMedal(ctx, extras.ident) ? 'figurine' : 'medal');
+      if (drawCampSeal(ctx, extras.ident)) layers.push('camp-seal');
     }
     drawSeal(ctx, data);
     layers.push('seal');
     drawFooter(ctx, data);
     layers.push('footer-link');
     lastRenderState = { canvas, data, layers };
-    PP_QuizPoster.lastRenderInfo = { width: canvas.width, height: canvas.height, layers: layers.slice(), variant: timeline ? 'timeline' : 'readiness' };
+    PP_QuizPoster.lastRenderInfo = { width: canvas.width, height: canvas.height, layers: layers.slice(), variant: timeline ? 'timeline' : 'readiness', identity: extras.ident ? { alias: extras.ident.alias, camp: extras.ident.camp, figurine: extras.ident.figurine } : null, ribbon: extras.ribbon ? extras.ribbon.outcome : null };
     return lastRenderState;
   }
 

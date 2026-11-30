@@ -1,0 +1,426 @@
+/**
+ * V4 CP6 "Pride": preset identity (24 titles, 6 figurines, 5 camps), city stamp passport,
+ * challenge-board identity chips and the spoiler-free "Ask a friend" text.
+ * Lazy: injected by app.js (_loadPride) together with css/pride.css, never referenced by index.html.
+ * Privacy: enum ids only (alias_id 0..23, figurine "01".."06", home_city 5 keys), no free text, no PII.
+ */
+(function (root) {
+  'use strict';
+
+  const t = (k, v) => root.PP_COPY.t(k, v);
+  const ALIAS_COUNT = 24;
+  const FIGURINES = {
+    '01': '/img/figurines/01_venice_doge.webp',
+    '02': '/img/figurines/02_renaissance_artist.webp',
+    '03': '/img/figurines/03_papal_herald.webp',
+    '04': '/img/figurines/04_alpine_knight.webp',
+    '05': '/img/figurines/05_napoleon.webp',
+    '06': '/img/figurines/06_garibaldi.webp',
+  };
+  const CAMPS = ['rome', 'florence', 'venice', 'south', 'north'];
+  const CAMP_COLORS = { rome: '#8e2c1d', florence: '#6b3f8a', venice: '#1f5f7a', south: '#a5651a', north: '#3f6b3a' };
+  // Passport: main tour + 5 City Blitz routes, in this order.
+  const STAMPS = ['italy-warmup', 'city-rome', 'city-florence', 'city-venice', 'city-south', 'city-north'];
+  const PROFILE_KEY = 'pp.profile';
+  const BLITZ_KEY = 'pp.blitz';
+
+  function storageOf() {
+    try { return root.localStorage || null; } catch (_) { return null; }
+  }
+
+  function isAlias(v) {
+    return Number.isInteger(v) && v >= 0 && v < ALIAS_COUNT;
+  }
+
+  /** Whitelist an arbitrary object down to the three enum fields. */
+  function cleanProfile(p) {
+    const o = p && typeof p === 'object' ? p : {};
+    return {
+      alias_id: isAlias(o.alias_id) ? o.alias_id : null,
+      figurine: Object.prototype.hasOwnProperty.call(FIGURINES, o.figurine) ? o.figurine : null,
+      home_city: CAMPS.includes(o.home_city) ? o.home_city : null,
+    };
+  }
+
+  function hasProfile(p) {
+    const c = cleanProfile(p);
+    return c.alias_id !== null || c.figurine !== null || c.home_city !== null;
+  }
+
+  function figurineSrc(id) {
+    return Object.prototype.hasOwnProperty.call(FIGURINES, id) ? FIGURINES[id] : null;
+  }
+
+  function aliasKey(id) {
+    return isAlias(id) ? `pride.aliases.a${id}` : null;
+  }
+
+  function campKey(c) {
+    return CAMPS.includes(c) ? `pride.camps.${c}` : null;
+  }
+
+  function readProfile(store) {
+    const s = store === undefined ? storageOf() : store;
+    if (!s) return cleanProfile(null);
+    try { return cleanProfile(JSON.parse(s.getItem(PROFILE_KEY) || 'null')); } catch (_) { return cleanProfile(null); }
+  }
+
+  function writeProfile(store, p) {
+    const s = store === undefined ? storageOf() : store;
+    const c = cleanProfile(p);
+    if (s) {
+      try { s.setItem(PROFILE_KEY, JSON.stringify(c)); } catch (_) {}
+    }
+    return c;
+  }
+
+  function readBlitz(store) {
+    const s = store === undefined ? storageOf() : store;
+    if (!s) return {};
+    try {
+      const o = JSON.parse(s.getItem(BLITZ_KEY) || '{}');
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+    } catch (_) { return {}; }
+  }
+
+  /** Passport rows: done when the server lists the stamp or the local City Blitz record has a score. */
+  function stampRows(serverStamps, blitzRecord) {
+    const set = new Set(Array.isArray(serverStamps) ? serverStamps : []);
+    const rec = blitzRecord || {};
+    return STAMPS.map((slug) => ({
+      slug,
+      key: slug === 'italy-warmup' ? 'warmup' : slug.slice('city-'.length),
+      done: set.has(slug) || Number.isFinite(Number(rec[slug])) && rec[slug] !== null && rec[slug] !== undefined,
+    }));
+  }
+
+  function stampName(row) {
+    return row.key === 'warmup' ? t('pride.stamp_warmup') : t(`blitz.name.${row.key}`);
+  }
+
+  /**
+   * Spoiler-free share text for the current question: year + clue + the run link only.
+   * Never includes answer coordinates, landmark names or the reveal card.
+   */
+  function askText(tr, o) {
+    const clue = String(o.clue || '').replace(/\s+/g, ' ').trim();
+    return tr('pride.ask_text_tpl', { brand: o.brand || '', year: o.year, clue, url: o.url || '' });
+  }
+
+  function askUrl(app, q) {
+    const base = (app.baseUrl ? app.baseUrl() : '') || '';
+    if (q && q.code) return `${base}/c/${q.code}`;
+    if (q && q.kind === 'quest' && q.slug) return `${base}/q/${q.slug}`;
+    if (q && q.kind === 'countdown') return `${base}/italy/daily`;
+    return `${base}/daily`;
+  }
+
+  async function copyText(text) {
+    const nav = root.navigator || {};
+    if (nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try { await nav.clipboard.writeText(text); return 'copied'; } catch (_) {}
+    }
+    return root.PP_SHARE ? root.PP_SHARE.share({ text }) : 'failed';
+  }
+
+  async function askFriend(app) {
+    ensureCss();
+    const q = app.challenge;
+    if (!q || q.answered || q.finished) return null;
+    const item = q.items[q.idx];
+    if (!item) return null;
+    const text = askText(t, { brand: app.brand && app.brand.name, year: item.year, clue: item.clue, url: askUrl(app, q) });
+    const r = await copyText(text);
+    if (r === 'copied') {
+      // Top toast during play, so it never covers the map pin row or the confirm button at 390 px.
+      const el = app._id ? app._id('toast') : null;
+      if (el) {
+        el.classList.add('is-top');
+        clearTimeout(app._askToastTimer);
+        app._askToastTimer = setTimeout(() => el.classList.remove('is-top'), 3000);
+      }
+      app.toast(t('pride.ask_copied'));
+    }
+    return text;
+  }
+
+  // ---------- small DOM pieces ----------
+  function avatar(app, fig, size) {
+    const src = figurineSrc(fig);
+    if (!src) return app.h('span', { class: `pp-avatar is-empty s${size}`, 'aria-hidden': 'true' });
+    return app.h('img', { class: `pp-avatar s${size}`, src, alt: t(`pride.figurines.f${fig}`), width: size, height: size, loading: 'lazy', decoding: 'async' });
+  }
+
+  function campSeal(app, camp) {
+    const k = campKey(camp);
+    if (!k) return null;
+    return app.h('span', { class: `pp-camp camp-${camp}`, 'data-camp': camp, title: t(k) }, t(k));
+  }
+
+  /** Identity chip for a board row: 28 px figurine + preset title + camp seal. */
+  function identityChip(app, p) {
+    const c = cleanProfile(p);
+    if (!hasProfile(c)) return null;
+    const ak = aliasKey(c.alias_id);
+    return app.h('span', { class: 'pp-id', 'data-alias': c.alias_id === null ? '' : String(c.alias_id), 'data-figurine': c.figurine || '' },
+      avatar(app, c.figurine, 28),
+      ak ? app.h('span', { class: 'pp-alias' }, t(ak)) : null,
+      campSeal(app, c.home_city));
+  }
+
+  function ensureCss() {
+    if (!root.document || root.document.getElementById('pride-css')) return;
+    const link = root.document.createElement('link');
+    link.id = 'pride-css';
+    link.rel = 'stylesheet';
+    link.href = '/css/pride.css';
+    root.document.head.appendChild(link);
+  }
+
+  // ---------- Home: identity pill + passport ----------
+  function fillIdentity(app, card, p) {
+    card.textContent = '';
+    const c = cleanProfile(p);
+    const btn = app.h('button', { type: 'button', class: 'pp-id-btn', id: 'home-identity-btn' });
+    if (hasProfile(c)) {
+      const ak = aliasKey(c.alias_id);
+      btn.append(avatar(app, c.figurine, 32),
+        app.h('span', { class: 'pp-alias' }, ak ? t(ak) : t('pride.picker_title')),
+        campSeal(app, c.home_city) || '',
+        app.h('span', { class: 'pp-edit small' }, t('pride.badge_edit')));
+      card.dataset.state = 'set';
+    } else {
+      btn.append(app.h('span', { class: 'pp-avatar is-empty s32', 'aria-hidden': 'true' }), app.h('span', { class: 'pp-alias' }, t('pride.badge_cta')));
+      card.dataset.state = 'empty';
+    }
+    btn.addEventListener('click', () => openPicker(app));
+    card.append(btn);
+  }
+
+  function fillPassport(app, card, rows) {
+    card.textContent = '';
+    const done = rows.filter((r) => r.done).length;
+    card.append(app.h('div', { class: 'pp-pass-head' },
+      app.h('h2', {}, t('pride.passport_title')),
+      app.h('span', { class: 'small pp-pass-count', id: 'passport-count' }, t('pride.passport_count_tpl', { done, n: rows.length }))));
+    const list = app.h('ul', { class: 'pr-stamps', 'aria-label': t('pride.passport_title') });
+    for (const r of rows) {
+      const name = stampName(r);
+      const label = t(r.done ? 'pride.stamp_done_tpl' : 'pride.stamp_todo_tpl', { name });
+      const seal = app.h('span', { class: 'pp-seal', 'aria-hidden': 'true' }, name.charAt(0));
+      const inner = [seal, app.h('span', { class: 'pr-stamp-name' }, name)];
+      const el = r.done
+        ? app.h('span', { class: 'pr-stamp is-done', 'aria-label': label, title: label }, ...inner)
+        : app.h('a', { class: 'pr-stamp is-todo', href: `/q/${r.slug}`, 'data-route': '', 'aria-label': label, title: label }, ...inner);
+      list.append(app.h('li', { id: `stamp-${r.key}`, 'data-slug': r.slug, 'data-done': r.done ? '1' : '0' }, el));
+    }
+    card.append(list);
+  }
+
+  function renderHome(app) {
+    const view = app._id('view');
+    const home = view && view.querySelector('.panel.home');
+    if (!home || app._id('home-identity')) return null;
+    ensureCss();
+    const idCard = app.h('div', { class: 'home-identity', id: 'home-identity' });
+    const pass = app.h('section', { class: 'panel home-passport', id: 'home-passport' });
+    const local = readProfile();
+    app._profile = local;
+    fillIdentity(app, idCard, local);
+    fillPassport(app, pass, stampRows([], readBlitz()));
+    home.prepend(idCard);
+    const blitz = app._id('home-blitz');
+    const inbox = app._id('home-inbox');
+    const anchor = (blitz && blitz.parentNode === home.parentNode && blitz) || (inbox && inbox.parentNode === home.parentNode && inbox) || home;
+    anchor.after(pass);
+    if (root.PP_API) {
+      root.PP_API.get('/api/me/profile').then((res) => {
+        if (!res) return;
+        const p = cleanProfile(res);
+        // Server is the source of truth when it has a profile; otherwise keep the local pick.
+        const use = hasProfile(p) ? writeProfile(undefined, p) : local;
+        app._profile = use;
+        if (idCard.isConnected) fillIdentity(app, idCard, use);
+        if (pass.isConnected) fillPassport(app, pass, stampRows(res.stamps, readBlitz()));
+      }).catch(() => {});
+    }
+    return { idCard, pass };
+  }
+
+  // Keep the passport after the City Blitz list once duel.js has added it.
+  function placePassport(app) {
+    const pass = app._id('home-passport');
+    const blitz = app._id('home-blitz');
+    if (pass && blitz && blitz.nextSibling !== pass) blitz.after(pass);
+  }
+
+  // ---------- picker modal ----------
+  function closePicker() {
+    const m = root.document.getElementById('pride-modal');
+    if (m) m.remove();
+  }
+
+  function openPicker(app) {
+    ensureCss();
+    closePicker();
+    const h = app.h;
+    const cur = cleanProfile(app._profile || readProfile());
+    const draft = { alias_id: cur.alias_id === null ? Math.floor(Math.random() * ALIAS_COUNT) : cur.alias_id, figurine: cur.figurine, home_city: cur.home_city };
+    const figGrid = h('div', { class: 'pr-fig-grid', role: 'radiogroup', 'aria-label': t('pride.figurine_label') });
+    const paint = () => {
+      figGrid.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', b.dataset.fig === draft.figurine ? 'true' : 'false'));
+      aliasSel.value = String(draft.alias_id);
+      campGrid.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', (b.dataset.camp || '') === (draft.home_city || '') ? 'true' : 'false'));
+    };
+    for (const id of Object.keys(FIGURINES)) {
+      const b = h('button', { type: 'button', class: 'pr-fig', role: 'radio', 'data-fig': id, id: `pride-fig-${id}`, 'aria-label': t(`pride.figurines.f${id}`) },
+        h('img', { src: FIGURINES[id], alt: '', width: 72, height: 72, loading: 'lazy', decoding: 'async' }),
+        h('span', { class: 'small' }, t(`pride.figurines.f${id}`)));
+      b.addEventListener('click', () => { draft.figurine = id; paint(); });
+      figGrid.append(b);
+    }
+    const aliasSel = h('select', { id: 'pride-alias', class: 'pp-alias-select' });
+    for (let i = 0; i < ALIAS_COUNT; i++) aliasSel.append(h('option', { value: String(i) }, t(`pride.aliases.a${i}`)));
+    aliasSel.addEventListener('change', () => { draft.alias_id = Number(aliasSel.value); });
+    const shuffle = h('button', { type: 'button', class: 'btn link', id: 'pride-shuffle' }, t('pride.alias_random'));
+    shuffle.addEventListener('click', () => {
+      let n = Math.floor(Math.random() * (ALIAS_COUNT - 1));
+      if (n >= draft.alias_id) n += 1;
+      draft.alias_id = n;
+      paint();
+    });
+    const campGrid = h('div', { class: 'pp-camp-grid', role: 'radiogroup', 'aria-label': t('pride.camp_label') });
+    for (const c of [...CAMPS, '']) {
+      const b = h('button', { type: 'button', class: `pp-camp-opt${c ? ` camp-${c}` : ''}`, role: 'radio', 'data-camp': c, id: `pride-camp-${c || 'none'}` },
+        c ? t(`pride.camps.${c}`) : t('pride.camp_none'));
+      b.addEventListener('click', () => { draft.home_city = c || null; paint(); });
+      campGrid.append(b);
+    }
+    const msg = h('p', { class: 'form-error', role: 'alert' });
+    const save = h('button', { type: 'button', class: 'btn primary', id: 'pride-save' }, t('pride.save_btn'));
+    const cancel = h('button', { type: 'button', class: 'btn secondary', id: 'pride-cancel' }, t('pride.cancel_btn'));
+    cancel.addEventListener('click', closePicker);
+    save.addEventListener('click', async () => {
+      save.disabled = true;
+      const body = cleanProfile(draft);
+      try {
+        const res = root.PP_API ? await root.PP_API.put('/api/me/profile', body) : body;
+        const p = writeProfile(undefined, res || body);
+        app._profile = p;
+        closePicker();
+        const card = app._id('home-identity');
+        if (card) fillIdentity(app, card, p);
+        app.toast(t('pride.saved'));
+      } catch (e) {
+        save.disabled = false;
+        msg.textContent = t((e && e.messageKey) || 'err.server');
+      }
+    });
+    const modal = h('div', { class: 'pride-modal', id: 'pride-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pride-title' },
+      h('div', { class: 'pride-inner' },
+        h('h2', { id: 'pride-title' }, t('pride.picker_title')),
+        h('p', { class: 'small muted' }, t('pride.picker_sub')),
+        h('h3', {}, t('pride.figurine_label')), figGrid,
+        h('label', { for: 'pride-alias' }, t('pride.alias_label')),
+        h('div', { class: 'pp-alias-row' }, aliasSel, shuffle),
+        h('h3', {}, t('pride.camp_label')), campGrid,
+        msg,
+        h('div', { class: 'pp-actions' }, save, cancel)));
+    modal.addEventListener('click', (e) => { if (e.target === modal) closePicker(); });
+    modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePicker(); });
+    root.document.body.append(modal);
+    paint();
+    const first = figGrid.querySelector('[aria-checked="true"]') || figGrid.querySelector('button');
+    if (first) first.focus();
+    return modal;
+  }
+
+  // ---------- challenge landing + rematch ----------
+  function decorateBoard(app, c) {
+    ensureCss();
+    const section = root.document.querySelector('.challenge-landing');
+    if (!section || !c) return null;
+    app._duelFromProfile = c.from_profile ? cleanProfile(c.from_profile) : null;
+    const chip = c.from_profile ? identityChip(app, c.from_profile) : null;
+    if (chip && !section.querySelector('#challenge-from-id')) {
+      chip.id = 'challenge-from-id';
+      const h1 = section.querySelector('h1');
+      if (h1) h1.after(chip);
+    }
+    const rows = [...section.querySelectorAll('#friend-board > li:not(.muted)')];
+    rows.forEach((li, i) => {
+      const f = (c.friends || [])[i];
+      if (!f || li.querySelector('.pp-id')) return;
+      const id = identityChip(app, f);
+      if (id) li.prepend(id);
+    });
+    return chip;
+  }
+
+  function decorateRematch(app) {
+    ensureCss();
+    const card = app._id('duel-rematch');
+    if (!card || card.querySelector('.pp-vs')) return null;
+    const me = cleanProfile(app._profile || readProfile());
+    const them = app._duelFromProfile;
+    if (!hasProfile(me) && !hasProfile(them)) return null;
+    const mine = identityChip(app, me);
+    const theirs = them ? identityChip(app, them) : null;
+    const row = app.h('div', { class: 'pp-vs', id: 'duel-vs' },
+      mine ? app.h('span', { class: 'pp-vs-side is-you' }, mine, app.h('span', { class: 'small pp-you' }, t('pride.you_tag'))) : null,
+      theirs ? app.h('span', { class: 'pp-vs-side' }, theirs) : null);
+    const h2 = card.querySelector('h2');
+    if (h2) h2.after(row);
+    else card.prepend(row);
+    return row;
+  }
+
+  // ---------- poster ----------
+  function loadImage(src, timeoutMs) {
+    return new Promise((resolve) => {
+      if (!src || typeof root.Image !== 'function') return resolve(null);
+      const img = new root.Image();
+      let done = false;
+      const finish = (v) => { if (!done) { done = true; resolve(v); } };
+      const timer = setTimeout(() => finish(null), timeoutMs || 1500);
+      img.crossOrigin = 'anonymous';
+      img.decoding = 'async';
+      img.onload = () => { clearTimeout(timer); finish(img.complete && img.naturalWidth > 0 ? img : null); };
+      img.onerror = () => { clearTimeout(timer); finish(null); };
+      img.src = src;
+    });
+  }
+
+  /** Poster identity block: preset title, camp, figurine image (null when nothing was picked). */
+  async function posterIdentity(app, timeoutMs) {
+    const p = cleanProfile(app._profile || readProfile());
+    if (!hasProfile(p)) return null;
+    const ak = aliasKey(p.alias_id);
+    const ck = campKey(p.home_city);
+    return {
+      alias: ak ? t(ak) : null,
+      camp: ck ? t(ck) : null,
+      campColor: p.home_city ? CAMP_COLORS[p.home_city] : null,
+      figurine: p.figurine,
+      img: p.figurine ? await loadImage(figurineSrc(p.figurine), timeoutMs) : null,
+    };
+  }
+
+  /** Duel ribbon text from /api/finish challenge_compare (null outside /c/ runs). */
+  function duelRibbon(tr, cmp) {
+    if (!cmp || !cmp.outcome) return null;
+    if (cmp.outcome === 'win') return { outcome: 'win', text: tr('pride.vs_win') };
+    if (cmp.outcome === 'tie') return { outcome: 'tie', text: tr('pride.vs_tie') };
+    const gap = Math.max(0, Math.round(Number(cmp.from_total) - Number(cmp.you_total)) || 0);
+    return { outcome: 'lose', text: tr('pride.vs_lose_tpl', { pts: gap }) };
+  }
+
+  const PP_PRIDE = {
+    ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
+    cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
+    askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
+    decorateBoard, decorateRematch, posterIdentity, duelRibbon, loadImage,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
+  if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;
+})(typeof window !== 'undefined' ? window : globalThis);

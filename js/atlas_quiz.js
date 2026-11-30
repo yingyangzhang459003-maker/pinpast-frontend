@@ -152,6 +152,9 @@
         this.grpChallenge.textContent = '';
         this._syncChallengeMobileDock();
       });
+      // V4 CP6: spoiler-free "Ask a friend" (year + clue + link only); hidden once the guess is scored.
+      const ask = typeof this._pride === 'function' ? h('button', { type: 'button', class: 'btn link btn-ask-friend', id: 'btn-ask-friend' }, t('pride.ask_btn')) : null;
+      if (ask) ask.addEventListener('click', () => this._pride('askFriend'));
       view.append(h('section', { class: 'panel play', id: 'play-panel', 'data-idx': q.idx, 'data-item': item.item_id, 'data-year': item.year },
         h('div', { class: 'play-head' },
           h('span', { class: 'progress', id: 'q-progress' }, t('play.progress_tpl', { i: q.idx + 1, n: q.items.length })),
@@ -160,7 +163,7 @@
         h('p', { class: 'prompt play-hint' }, t('play.prompt')),
         h('p', { class: 'small play-hint', id: 'q-hint' }, t('play.tap_hint')),
         h('p', { class: 'small timer-hint', id: 'timer-hint', 'aria-live': 'polite' }),
-        h('div', { class: 'play-actions' }, confirm, clear),
+        h('div', { class: 'play-actions' }, confirm, clear, ask),
         h('div', { id: 'reveal-box', 'aria-live': 'polite' })));
     }
 
@@ -337,6 +340,8 @@
       const box = this._id('reveal-box');
       const panel = this._id('play-panel');
       if (panel) panel.classList.add('is-answered');
+      const ask = this._id('btn-ask-friend');
+      if (ask) ask.hidden = true;
       if (!box) return;
       box.textContent = '';
       const ptsEl = h('strong', { class: 'pts', id: 'q-pts', 'data-pts': reveal.pts }, t('play.pts_tpl', { pts: 0 }));
@@ -481,7 +486,9 @@
         h('div', { class: 'result-actions secondary-row' }, share, poster)));
       // V4 CP5: remember finished City Blitz routes locally (Home badges, "Next duel" rotation), before the rematch card reads it.
       if (q.kind === 'quest' && /^city-/.test(q.slug || '') && typeof this._duel === 'function') this._duel('saveBlitzRun', q, res);
-      if (q.code && typeof this._duel === 'function') this._duel('renderResult', q, res);
+      if (q.code && typeof this._duel === 'function') {
+        this._duel('renderResult', q, res).then(() => (typeof this._pride === 'function' ? this._pride('decorateRematch') : null));
+      }
       if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();
       this._syncChallengeMobileDock();

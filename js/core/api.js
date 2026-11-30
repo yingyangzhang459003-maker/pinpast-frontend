@@ -128,6 +128,9 @@
     post(path, body) {
       return request('POST', path, null, body || {});
     },
+    put(path, body) {
+      return request('PUT', path, null, body || {});
+    },
     session(force) {
       if (!sessionPromise || force) {
         sessionPromise = request('POST', '/api/session', null, {}).catch((e) => {

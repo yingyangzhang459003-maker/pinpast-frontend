@@ -55,6 +55,7 @@
       purchases: [],
       outbox: [],
       refunds: {},
+      profiles: {},
     });
     let st = (o.load && o.load()) || fresh();
     const save = () => o.save && o.save(st);
@@ -65,6 +66,17 @@
       const it = bank.get(id);
       return { idx, item_id: it.item_id, year: it.year, clue: it.clue, date_precision: it.date_precision };
     };
+    const PROFILE_FIELDS = ['alias_id', 'figurine', 'home_city'];
+    const FIGURINE_IDS = ['01', '02', '03', '04', '05', '06'];
+    const HOME_CITIES = ['rome', 'florence', 'venice', 'south', 'north'];
+    function profileOf(uid) {
+      const p = (st.profiles || {})[uid] || {};
+      return {
+        alias_id: Number.isInteger(p.alias_id) ? p.alias_id : null,
+        figurine: FIGURINE_IDS.includes(p.figurine) ? p.figurine : null,
+        home_city: HOME_CITIES.includes(p.home_city) ? p.home_city : null,
+      };
+    }
     function emojiFor(km) {
       for (const r of pack.emoji) if (r.lt_km === null || km < r.lt_km) return r.char;
       return '';
@@ -243,12 +255,40 @@
         if (!c) return err(404, 'NOT_FOUND', 'err.not_found');
         c.opens[u.uid] = 1;
         save();
-        const friends = Object.entries(c.plays).map(([uid, r]) => ({ total: r.total, emoji: r.emoji, is_you: uid === u.uid }))
+        // V4 CP6: enum-only identity per row + the challenger's (same shape as the Worker's LEFT JOIN player_profile).
+        const friends = Object.entries(c.plays).map(([uid, r]) => Object.assign({ total: r.total, emoji: r.emoji, is_you: uid === u.uid }, profileOf(uid)))
           .sort((a, b) => b.total - a.total).slice(0, 20);
+        const fp = profileOf(c.uid);
         return ok({
-          code: c.code, run_id: c.rid, kind: c.kind, slug: c.slug, date: c.date, from_total: c.from_total, from_emoji: c.from_emoji, friends,
+          code: c.code, run_id: c.rid, kind: c.kind, slug: c.slug, date: c.date, from_total: c.from_total, from_emoji: c.from_emoji,
+          from_profile: fp.alias_id === null && fp.figurine === null && fp.home_city === null ? null : fp, friends,
           you_played: Boolean(c.plays[u.uid]) || c.uid === u.uid, opens: Object.keys(c.opens).length, finishes: Object.keys(c.plays).length,
         });
+      }],
+      // V4 CP6: preset identity (enum ids only) + city stamps from finished quest routes.
+      ['GET', /^\/api\/me\/profile$/, (u) => {
+        const mine = st.results[u.uid] || {};
+        const slugs = Object.keys(mine).filter((rid) => rid.startsWith('quest:'));
+        return ok(Object.assign(profileOf(u.uid), {
+          stamps: slugs.map((rid) => rid.slice(6)),
+          stamp_best: Object.fromEntries(slugs.map((rid) => [rid.slice(6), mine[rid].total])),
+        }));
+      }],
+      ['PUT', /^\/api\/me\/profile$/, (u, m, q, b) => {
+        const keys = b && typeof b === 'object' && !Array.isArray(b) ? Object.keys(b) : [];
+        if (!keys.length || keys.some((k) => !PROFILE_FIELDS.includes(k))) return err(400, 'BAD_REQUEST', 'err.bad_request');
+        if ('alias_id' in b && b.alias_id !== null && !(Number.isInteger(b.alias_id) && b.alias_id >= 0 && b.alias_id <= 23)) return err(400, 'BAD_REQUEST', 'err.bad_request', { field: 'alias_id' });
+        if ('figurine' in b && b.figurine !== null && !FIGURINE_IDS.includes(b.figurine)) return err(400, 'BAD_REQUEST', 'err.bad_request', { field: 'figurine' });
+        if ('home_city' in b && b.home_city !== null && !HOME_CITIES.includes(b.home_city)) return err(400, 'BAD_REQUEST', 'err.bad_request', { field: 'home_city' });
+        st.profiles = st.profiles || {};
+        st.profiles[u.uid] = Object.assign(profileOf(u.uid), b);
+        save();
+        const mine = st.results[u.uid] || {};
+        const slugs = Object.keys(mine).filter((rid) => rid.startsWith('quest:'));
+        return ok(Object.assign(profileOf(u.uid), {
+          stamps: slugs.map((rid) => rid.slice(6)),
+          stamp_best: Object.fromEntries(slugs.map((rid) => [rid.slice(6), mine[rid].total])),
+        }));
       }],
       // V4 CP4 challenger inbox (owner view; wins = friends below the owner's total).
       ['GET', /^\/api\/me\/challenges$/, (u) => {

@@ -131,7 +131,9 @@
       });
       view.append(focus, homeFilm, more);
       // V4 CP5: City Blitz list right under the main CTA (lazy duel.js; free 5-stop city routes).
-      if (typeof this._duel === 'function') this._duel('renderCityList');
+      if (typeof this._duel === 'function') this._duel('renderCityList').then(() => (typeof this._pride === 'function' ? this._pride('placePassport') : null));
+      // V4 CP6: identity pill + city stamp passport (lazy pride.js).
+      if (typeof this._pride === 'function') this._pride('renderHome');
       const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
       const isRender = /[?&]render=1(?:&|$)/.test(root.location ? root.location.search : '');
       // V3 CP3: the film pops only on the very first visit (pp.film.seen); the home film card stays for rewatching.

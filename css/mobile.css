@@ -74,6 +74,10 @@
   #sheet[data-state="peek"] .clue { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6px; }
   #sheet[data-state="peek"] .play-actions { margin: 0; }
   #sheet[data-state="peek"] .btn-confirm { width: calc(100% - 0px); height: 48px; }
+  /* V4 CP6: "Ask a friend" shares the confirm row in peek, so it never covers the map or the confirm button. */
+  #sheet[data-state="peek"] .play-actions:has(.btn-ask-friend:not([hidden])) { display: flex; gap: 6px; align-items: center; }
+  #sheet[data-state="peek"] .play-actions:has(.btn-ask-friend:not([hidden])) .btn-confirm { flex: 1; width: auto; min-width: 0; }
+  #sheet[data-state="peek"] .btn-ask-friend { flex: none; padding: 8px 6px; font-size: 14px; white-space: nowrap; }
   #sheet[data-state="peek"] #legal { display: none; }
 
   .clue { font-size: 16px; line-height: 1.45; }
