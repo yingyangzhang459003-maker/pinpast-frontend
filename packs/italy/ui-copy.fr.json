@@ -129,7 +129,7 @@
     "streak_tpl": "Série de {n} jours",
     "unranked_note": "Partie non classée (réponses très rapides).",
     "btn_buddy": "Envoyer à ton compagnon de voyage",
-    "btn_calendar": "Ajouter le compte à rebours à l’agenda",
+    "btn_calendar": "Compte à rebours dans l’agenda",
     "btn_map_tpl": "Ouvrir la carte en {year}",
     "btn_share": "Partager le score",
     "btn_poster": "Voir ma carte « Prêt à partir »",
@@ -579,6 +579,8 @@
     "page_countdown_desc": "Choisis ta date de départ pour recevoir chaque matin un pin d’histoire italienne jusqu’à ton vol.",
     "page_atlas": "Atlas historique de l’Italie (1300–1871)",
     "page_atlas_desc": "Parcours cinq siècles d’États changeants et situe de vrais événements.",
+    "page_pricing": "Pass Italie",
+    "page_pricing_desc": "Débloque tous les parcours d’histoire en Italie avec un pass unique. Le Défi du jour reste gratuit.",
     "page_warmup": "Comment 20 États sont devenus une seule Italie (1300–1871)",
     "page_era_wars": "Les guerres d’Italie (1494–1559)",
     "page_era_risorgimento": "Vers l’unité italienne (1848–1871)",
@@ -619,5 +621,16 @@
     "warmup": "Jouer cette époque : l’Italie en un coup d’œil (1300–1871)",
     "wars": "Jouer cette époque : les guerres d’Italie (1494–1559)",
     "risorgimento": "Jouer cette époque : vers l’unité italienne (1848–1871)"
+  },
+  "atlas_nav": {
+    "count_one": "{from}–{to} : {n} moment",
+    "count_other": "{from}–{to} : {n} moments",
+    "count_none": "{from}–{to} : aucun moment ouvert pour l’instant",
+    "prev_tpl": "← {year}",
+    "next_tpl": "{year} →",
+    "prev_label": "Moment précédent : {year}",
+    "next_label": "Moment suivant : {year}",
+    "prev_none": "Aucun moment plus ancien",
+    "next_none": "Aucun moment plus récent"
   }
 }

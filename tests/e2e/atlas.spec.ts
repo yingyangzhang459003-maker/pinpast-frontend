@@ -97,3 +97,60 @@ test('V4 CP11: an atlas event with a landmark shows the self-hosted photo + Comm
   await expect(page.locator('#atlas-card figure.pp-lm')).toHaveCount(1);
   if (process.env.V4_SHOTS_DIR) await page.screenshot({ path: `${process.env.V4_SHOTS_DIR}/${info.project.name}-atlas-photo.png` });
 });
+
+test('V4 CP12: #atlas-nav counts the window and jumps to the nearest visible year (no spoilers, 390px safe)', async ({ page }, info) => {
+  const isEvents = (r: { url(): string }) => r.url().includes('/api/atlas/events');
+  type Nav = { events: Array<{ year: number }>; prev_year: number | null; next_year: number | null };
+  const first = page.waitForResponse(isEvents);
+  await page.goto('/italy?y=1478');
+  await waitReady(page);
+  const a = (await (await first).json()) as Nav;
+  // Old-field compatibility plus the new fields.
+  expect(Array.isArray(a.events)).toBe(true);
+  expect(a.prev_year === null || Number.isInteger(a.prev_year)).toBe(true);
+  expect(a.next_year === null || Number.isInteger(a.next_year)).toBe(true);
+  if (isMobile(info)) await page.evaluate(() => (window as any).ppApp.setSheet('half'));
+
+  const nav = page.locator('.atlas-intro #atlas-nav');
+  await expect(nav).toBeVisible();
+  const count = page.locator('#atlas-count');
+  await expect(count).not.toHaveText('');
+  if (a.events.length) await expect(count).toContainText(String(a.events.length));
+  const prev = page.locator('#atlas-prev-year');
+  const next = page.locator('#atlas-next-year');
+  if (a.prev_year === null) await expect(prev).toBeDisabled();
+  else await expect(prev).toContainText(String(a.prev_year));
+
+  // 390px: tap targets >= 44px, text >= 12px, nothing overflows sideways, nav is not on the map chrome.
+  for (const b of [prev, next]) {
+    const m = await b.evaluate((el) => ({ h: el.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(el).fontSize), ow: el.scrollWidth - el.clientWidth }));
+    expect(m.h).toBeGreaterThanOrEqual(44);
+    expect(m.fs).toBeGreaterThanOrEqual(12);
+    expect(m.ow).toBeLessThanOrEqual(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(await page.locator('#atlas-card #atlas-nav').count()).toBe(0);
+
+  test.skip(a.next_year === null, 'no later visible year in this backend');
+  await expect(next).toBeEnabled();
+  await expect(next).toContainText(String(a.next_year));
+  const second = page.waitForResponse(isEvents);
+  await next.click();
+  const b = (await (await second).json()) as Nav;
+  await expect(page.locator('#year-label')).toHaveText(String(a.next_year));
+  await expect(page).toHaveURL(new RegExp(`/italy\\?y=${a.next_year}$`));
+  // The jump lands on a window that really holds that visible year.
+  expect(b.events.some((e) => e.year === a.next_year)).toBe(true);
+  expect(b.prev_year).not.toBeNull();
+  expect(b.prev_year as number).toBeLessThan(a.next_year as number);
+  await expect(prev).toBeEnabled();
+  await expect(prev).toContainText(String(b.prev_year));
+  if (b.next_year === null) await expect(next).toBeDisabled();
+  if (process.env.V4_SHOTS_DIR) await page.screenshot({ path: `${process.env.V4_SHOTS_DIR}/${info.project.name}-atlas-nav.png` });
+
+  const third = page.waitForResponse(isEvents);
+  await prev.click();
+  const c3 = (await (await third).json()) as Nav;
+  await expect(page.locator('#year-label')).toHaveText(String(b.prev_year));
+  expect(c3.events.some((e) => e.year === b.prev_year)).toBe(true);
+});

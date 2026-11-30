@@ -129,7 +129,7 @@
     "streak_tpl": "{n}-Tage-Serie",
     "unranked_note": "Ohne Wertung (sehr schnell beantwortet).",
     "btn_buddy": "Reisebegleitung einladen",
-    "btn_calendar": "Reise-Countdown zum Kalender hinzufügen",
+    "btn_calendar": "Countdown in den Kalender",
     "btn_map_tpl": "Karte im Jahr {year} öffnen",
     "btn_share": "Ergebnis teilen",
     "btn_poster": "Reisebereit-Karte ansehen",
@@ -579,6 +579,8 @@
     "page_countdown_desc": "Wähle dein Abreisedatum und bekomme bis zum Abflug jeden Morgen einen Pin zur Geschichte Italiens.",
     "page_atlas": "Historischer Atlas Italiens (1300–1871)",
     "page_atlas_desc": "Reise durch fünf Jahrhunderte wechselnder Staaten und finde echte Ereignisse auf der Karte.",
+    "page_pricing": "Italien-Pass",
+    "page_pricing_desc": "Schalte alle Italien-Geschichtsrouten mit einem einmaligen Pass frei. Die Tages-Challenge bleibt kostenlos.",
     "page_warmup": "Wie aus 20 Staaten ein Italien wurde (1300–1871)",
     "page_era_wars": "Die Italienischen Kriege (1494–1559)",
     "page_era_risorgimento": "Weg zur Einigung (1848–1871)",
@@ -619,5 +621,16 @@
     "warmup": "Diese Epoche spielen: Italien im Überblick (1300–1871)",
     "wars": "Diese Epoche spielen: Die Italienischen Kriege (1494–1559)",
     "risorgimento": "Diese Epoche spielen: Weg zur Einigung (1848–1871)"
+  },
+  "atlas_nav": {
+    "count_one": "{from}–{to}: {n} Ereignis",
+    "count_other": "{from}–{to}: {n} Ereignisse",
+    "count_none": "{from}–{to}: noch keine Ereignisse freigeschaltet",
+    "prev_tpl": "← {year}",
+    "next_tpl": "{year} →",
+    "prev_label": "Vorheriges Ereignis: {year}",
+    "next_label": "Nächstes Ereignis: {year}",
+    "prev_none": "Kein früheres Ereignis",
+    "next_none": "Kein späteres Ereignis"
   }
 }

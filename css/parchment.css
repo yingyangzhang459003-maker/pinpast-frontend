@@ -444,3 +444,7 @@ label { font-weight: 600; font-size: 14px; }
 .atlas-era-text { flex: 1 1 auto; min-width: 0; }
 .era-tier-badge { flex: 0 0 auto; align-self: center; white-space: nowrap; }
 .atlas-play-era:hover, .atlas-play-era:focus-visible { background: rgba(192, 83, 61, 0.08); }
+/* V4 CP12: window count + prev/next visible year, inside the sheet (never over the map). */
+.atlas-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.atlas-count { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--text-secondary); }
+.atlas-step { min-width: 0; padding: 8px 10px; font-size: 14px; overflow-wrap: anywhere; }

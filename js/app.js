@@ -863,7 +863,11 @@
         h('h1', {}, t('pack.italy.atlas_title')),
         h('p', { class: 'hero-sub' }, t('pack.italy.atlas_sub')),
         h('a', { href: '/q/italy-warmup', 'data-route': '', id: 'atlas-play-era', class: 'atlas-play-era', title: t('atlas_era.label') }),
+        // V4 CP12: window count + jump to the nearest visible year outside the window (Worker prev_year / next_year).
+        h('div', { id: 'atlas-nav', class: 'atlas-nav' }, h('p', { id: 'atlas-count', class: 'atlas-count', 'aria-live': 'polite' }),
+          ...['prev', 'next'].map((d) => h('button', { type: 'button', id: `atlas-${d}-year`, class: 'btn secondary atlas-step', onclick: () => this._atlasStep(d) }))),
         h('div', { id: 'atlas-card' })));
+      this._renderAtlasNav(null);
       this.setYear(Number.isFinite(y) ? y : this.pack.years.atlas_default, { immediate: true });
       const lat = Number(q.get('lat'));
       const lng = Number(q.get('lng'));
@@ -901,6 +905,7 @@
         return;
       }
       if (seq !== this._eventsSeq || this.mode !== 'atlas') return;
+      this._renderAtlasNav(res, from, to);
       this._atlasEvents = new Map(res.events.map((ev) => [ev.item_id, ev]));
       const g = this.grpEvents;
       g.textContent = '';
@@ -920,6 +925,29 @@
         });
       }
       this._rescalePins();
+    }
+
+    _renderAtlasNav(res, from, to) {
+      const nav = this._atlasNav = {};
+      const n = res ? res.events.length : -1;
+      const c = this._id('atlas-count');
+      if (c) c.textContent = n < 0 ? '' : t(n ? 'atlas_nav.count' : 'atlas_nav.count_none', { n, from, to });
+      for (const d of ['prev', 'next']) {
+        const y = res && Number.isInteger(res[`${d}_year`]) ? res[`${d}_year`] : null;
+        nav[d] = y;
+        const b = this._id(`atlas-${d}-year`);
+        if (!b) continue;
+        b.disabled = y === null;
+        b.textContent = y === null ? t(`atlas_nav.${d}_none`) : t(`atlas_nav.${d}_tpl`, { year: y });
+        b.setAttribute('aria-label', y === null ? b.textContent : t(`atlas_nav.${d}_label`, { year: y }));
+      }
+    }
+
+    _atlasStep(d) {
+      const y = this._atlasNav && this._atlasNav[d];
+      if (!Number.isInteger(y)) return;
+      this.setYear(y, { immediate: true });
+      this._syncAtlasUrl();
     }
 
     _openAtlasEvent(id) {

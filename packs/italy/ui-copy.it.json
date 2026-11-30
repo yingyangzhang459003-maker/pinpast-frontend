@@ -129,7 +129,7 @@
     "streak_tpl": "Serie di {n} giorni",
     "unranked_note": "Partita fuori classifica (risposte troppo rapide).",
     "btn_buddy": "Invia al tuo compagno di viaggio",
-    "btn_calendar": "Aggiungi il conto alla rovescia al calendario",
+    "btn_calendar": "Conto alla rovescia in agenda",
     "btn_map_tpl": "Apri la mappa al {year}",
     "btn_share": "Condividi il punteggio",
     "btn_poster": "Vedi la scheda di preparazione",
@@ -579,6 +579,8 @@
     "page_countdown_desc": "Scegli la data di partenza: ogni mattina, fino al volo, un pin sulla storia d’Italia.",
     "page_atlas": "Atlante storico d’Italia (1300–1871)",
     "page_atlas_desc": "Scorri cinque secoli di Stati in continuo mutamento e individua eventi reali.",
+    "page_pricing": "Italy Pass",
+    "page_pricing_desc": "Sblocca tutti i percorsi di storia sull’Italia con un pass una tantum. La Sfida del giorno resta gratuita.",
     "page_warmup": "Come 20 Stati divennero una sola Italia (1300–1871)",
     "page_era_wars": "Le Guerre d’Italia (1494–1559)",
     "page_era_risorgimento": "Verso l’Unità d’Italia (1848–1871)",
@@ -619,5 +621,16 @@
     "warmup": "Gioca questa epoca: panoramica dell’Italia (1300–1871)",
     "wars": "Gioca questa epoca: le Guerre d’Italia (1494–1559)",
     "risorgimento": "Gioca questa epoca: verso l’Unità d’Italia (1848–1871)"
+  },
+  "atlas_nav": {
+    "count_one": "{from}–{to}: {n} momento",
+    "count_other": "{from}–{to}: {n} momenti",
+    "count_none": "{from}–{to}: ancora nessun momento disponibile",
+    "prev_tpl": "← {year}",
+    "next_tpl": "{year} →",
+    "prev_label": "Momento precedente: {year}",
+    "next_label": "Momento successivo: {year}",
+    "prev_none": "Nessun momento precedente",
+    "next_none": "Nessun momento successivo"
   }
 }

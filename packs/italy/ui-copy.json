@@ -579,6 +579,8 @@
     "page_countdown_desc": "Pick your departure date for one Italy history pin each morning until you fly.",
     "page_atlas": "Italy Historical Atlas (1300–1871)",
     "page_atlas_desc": "Slide across five centuries of shifting states and pinpoint real events.",
+    "page_pricing": "Italy Pass",
+    "page_pricing_desc": "Unlock all Italy history routes with a one-time pass. The Daily Challenge stays free.",
     "page_warmup": "How 20 States Became One Italy (1300–1871)",
     "page_era_wars": "The Italian Wars (1494–1559)",
     "page_era_risorgimento": "Road to Unification (1848–1871)",
@@ -619,5 +621,16 @@
     "warmup": "Play this era: the Italy overview (1300–1871)",
     "wars": "Play this era: The Italian Wars (1494–1559)",
     "risorgimento": "Play this era: Road to Unification (1848–1871)"
+  },
+  "atlas_nav": {
+    "count_one": "{n} moment in {from}–{to}",
+    "count_other": "{n} moments in {from}–{to}",
+    "count_none": "No moments open in {from}–{to} yet",
+    "prev_tpl": "← {year}",
+    "next_tpl": "{year} →",
+    "prev_label": "Previous moment: {year}",
+    "next_label": "Next moment: {year}",
+    "prev_none": "No earlier moment",
+    "next_none": "No later moment"
   }
 }

@@ -579,6 +579,8 @@
     "page_countdown_desc": "Elige tu fecha de salida y recibe cada mañana un pin de historia de Italia hasta que vueles.",
     "page_atlas": "Atlas histórico de Italia (1300–1871)",
     "page_atlas_desc": "Recorre cinco siglos de estados cambiantes y localiza hechos reales.",
+    "page_pricing": "Italy Pass",
+    "page_pricing_desc": "Desbloquea todas las rutas de historia de Italia con un pase único. El Reto diario sigue siendo gratis.",
     "page_warmup": "Cómo 20 Estados se convirtieron en una sola Italia (1300–1871)",
     "page_era_wars": "Las Guerras Italianas (1494–1559)",
     "page_era_risorgimento": "Camino hacia la Unificación (1848–1871)",
@@ -619,5 +621,16 @@
     "warmup": "Juega esta época: Italia de un vistazo (1300–1871)",
     "wars": "Juega esta época: las guerras italianas (1494–1559)",
     "risorgimento": "Juega esta época: camino hacia la unificación (1848–1871)"
+  },
+  "atlas_nav": {
+    "count_one": "{from}–{to}: {n} momento",
+    "count_other": "{from}–{to}: {n} momentos",
+    "count_none": "{from}–{to}: aún no hay momentos disponibles",
+    "prev_tpl": "← {year}",
+    "next_tpl": "{year} →",
+    "prev_label": "Momento anterior: {year}",
+    "next_label": "Momento siguiente: {year}",
+    "prev_none": "No hay momentos anteriores",
+    "next_none": "No hay momentos posteriores"
   }
 }

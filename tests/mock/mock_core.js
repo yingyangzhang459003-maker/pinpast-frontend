@@ -315,10 +315,16 @@
         const from = Number(q.get('from'));
         const to = Number(q.get('to'));
         if (!Number.isFinite(from) || !Number.isFinite(to) || to < from || to - from > 50) return err(400, 'BAD_REQUEST', 'err.bad_request');
-        const events = fx.bank.items
-          .filter((it) => liveEvent(it) && it.year >= from && it.year <= to)
+        // V4 CP12: same visibility rule (liveEvent) for the window and for prev_year / next_year.
+        const allVisible = fx.bank.items.filter(liveEvent);
+        const events = allVisible
+          .filter((it) => it.year >= from && it.year <= to)
           .map((it) => ({ item_id: it.item_id, year: it.year, lat: it.answer.lat, lng: it.answer.lng, title: it.card.what.split(/\s+/).slice(0, 8).join(' '), card: it.card }));
-        return ok({ events });
+        const before = allVisible.filter((it) => it.year < from).map((it) => it.year);
+        const after = allVisible.filter((it) => it.year > to).map((it) => it.year);
+        const prev_year = before.length ? Math.max(...before) : null;
+        const next_year = after.length ? Math.min(...after) : null;
+        return ok({ events, prev_year, next_year });
       }],
       ['POST', /^\/api\/report$/, (u, m, q, b) => {
         const reasons = ['wrong_place', 'wrong_year', 'wrong_polity', 'wording', 'other'];

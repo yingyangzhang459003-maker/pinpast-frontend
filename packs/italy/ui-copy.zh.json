@@ -579,6 +579,8 @@
     "page_countdown_desc": "选好出发日期，起飞前每天早上推送一道意大利历史落点题。",
     "page_atlas": "意大利历史地图（1300–1871）",
     "page_atlas_desc": "拖动时间轴，看五百多年间政权更迭，把真实事件标在地图上。",
+    "page_pricing": "意大利通行证",
+    "page_pricing_desc": "一次购买，解锁全部意大利历史路线。每日挑战依旧免费。",
     "page_warmup": "20 个邦国如何变成 1 个意大利（1300–1871）",
     "page_era_wars": "意大利战争（1494–1559）",
     "page_era_risorgimento": "意大利统一之路（1848–1871）",
@@ -619,5 +621,16 @@
     "warmup": "玩这一时代：意大利全景导览（1300–1871）",
     "wars": "玩这一时代：意大利战争（1494–1559）",
     "risorgimento": "玩这一时代：意大利统一之路（1848–1871）"
+  },
+  "atlas_nav": {
+    "count_one": "{from}–{to} 年间有 {n} 个历史时刻",
+    "count_other": "{from}–{to} 年间有 {n} 个历史时刻",
+    "count_none": "{from}–{to} 年间暂无已开放的时刻",
+    "prev_tpl": "← {year} 年",
+    "next_tpl": "{year} 年 →",
+    "prev_label": "上一个时刻：{year} 年",
+    "next_label": "下一个时刻：{year} 年",
+    "prev_none": "没有更早的时刻",
+    "next_none": "没有更晚的时刻"
   }
 }

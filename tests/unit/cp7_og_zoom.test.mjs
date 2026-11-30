@@ -96,7 +96,7 @@ test('first screen stays <= 409,600 B (check_sizes)', () => {
 
 test('copy: og.* and result total-error keys in 6 languages, same placeholders, no em dash', () => {
   const keys = Object.keys(copy.en.og);
-  assert.equal(keys.length, 26); // CP7: 10 challenge-card keys; V4 CP9.1: +16 page_* generic-card keys (Worker only)
+  assert.equal(keys.length, 28); // CP7: 10 challenge-card keys; V4 CP9.1: +16 page_* generic-card keys (Worker only); V4 CP12: +2 page_pricing*
   for (const l of LANGS) {
     assert.deepEqual(Object.keys(copy[l].og).sort(), [...keys].sort(), l);
     for (const k of keys) {
