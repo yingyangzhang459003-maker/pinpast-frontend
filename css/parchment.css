@@ -441,4 +441,6 @@ label { font-weight: 600; font-size: 14px; }
 /* V4 CP10A: /italy "play this era" link (above #atlas-card, follows the year). */
 .atlas-play-era { display: flex; align-items: center; gap: 8px; box-sizing: border-box; max-width: 100%; min-height: 44px; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--vermilion); border-radius: var(--corner-radius); color: var(--vermilion); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .atlas-play-era::after { content: "\2192"; margin-left: auto; flex: 0 0 auto; }
+.atlas-era-text { flex: 1 1 auto; min-width: 0; }
+.era-tier-badge { flex: 0 0 auto; align-self: center; white-space: nowrap; }
 .atlas-play-era:hover, .atlas-play-era:focus-visible { background: rgba(192, 83, 61, 0.08); }

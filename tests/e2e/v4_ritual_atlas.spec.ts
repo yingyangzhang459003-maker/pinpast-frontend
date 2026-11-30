@@ -111,13 +111,16 @@ test('/zh/italy: "play this era" follows the year and keeps the language on clic
   await waitReady(page);
   const era = page.locator('#atlas-play-era');
   await expect(era).toHaveAttribute('href', '/q/italy-renaissance-wars');
-  await expect(era).toHaveText(zh.atlas_era.wars);
+  await expect(era.locator('.atlas-era-text')).toHaveText(zh.atlas_era.wars);
+  await expect(era.locator('.era-tier-badge')).toHaveText(zh.quest.locked_badge);
   await setYear(page, 1861);
   await expect(era).toHaveAttribute('href', '/q/italy-risorgimento');
-  await expect(era).toHaveText(zh.atlas_era.risorgimento);
+  await expect(era.locator('.atlas-era-text')).toHaveText(zh.atlas_era.risorgimento);
+  await expect(era.locator('.era-tier-badge')).toHaveText(zh.quest.locked_badge);
   await setYear(page, 1300);
   await expect(era).toHaveAttribute('href', '/q/italy-warmup');
-  await expect(era).toHaveText(zh.atlas_era.warmup);
+  await expect(era.locator('.atlas-era-text')).toHaveText(zh.atlas_era.warmup);
+  await expect(era.locator('.era-tier-badge')).toHaveText(zh.quest.free_badge);
 
   // Sits above #atlas-card, 44 px target, no sideways overflow.
   const geo = await page.evaluate(() => {

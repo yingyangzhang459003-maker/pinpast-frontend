@@ -144,6 +144,10 @@ body.is-timelapse .era-bar, body.is-timelapse .tl-entry, body.is-timelapse .year
   #sheet:has(.play.is-answered) #legal { display: none; }
   .play .tour-stage { position: static; top: auto; }
   .tl-entry { top: 8px; left: 8px; }
+  /* V4 CP10B: atlas top row splits in two halves so the timelapse chip and the hatch legend never cross (6 langs, 390 px). */
+  body[data-mode="atlas"] .tl-entry { max-width: calc(50% - 12px); }
+  body[data-mode="atlas"] .map-tools { max-width: calc(50% - 12px); }
+  .tl-entry .timelapse-btn { max-width: 100%; height: auto; min-height: var(--tap); white-space: normal; text-align: start; line-height: 1.25; overflow-wrap: anywhere; }
   .tl-panel { left: 8px; right: 8px; bottom: 8px; }
   .tl-year { top: 8px; left: 8px; font-size: 18px; }
 }

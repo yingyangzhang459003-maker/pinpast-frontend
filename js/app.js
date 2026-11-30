@@ -44,7 +44,8 @@
   // V4 CP10A: /italy "play this era" route for an atlas year.
   function eraRouteForYear(y) {
     const k = y >= 1494 && y <= 1559 ? 'wars' : y >= 1848 && y <= 1871 ? 'risorgimento' : 'warmup';
-    return { key: k, slug: { wars: 'italy-renaissance-wars', risorgimento: 'italy-risorgimento', warmup: 'italy-warmup' }[k] };
+    // free mirrors runs_def.free in worker/seed (warm-up 1; the two era routes 0, sku pass_italy).
+    return { key: k, slug: { wars: 'italy-renaissance-wars', risorgimento: 'italy-risorgimento', warmup: 'italy-warmup' }[k], free: k === 'warmup' };
   }
 
   function localDate() {
@@ -606,7 +607,10 @@
         const r = eraRouteForYear(y);
         era.setAttribute('href', `/q/${r.slug}`);
         era.dataset.era = r.key;
-        era.textContent = t(`atlas_era.${r.key}`);
+        const free = r.free;
+        era.dataset.tier = free ? 'free' : 'pass';
+        era.replaceChildren(h('span', { class: 'atlas-era-text' }, t(`atlas_era.${r.key}`)),
+          h('span', { class: `badge era-tier-badge ${free ? 'free' : 'locked'}` }, t(free ? 'quest.free_badge' : 'quest.locked_badge')));
       }
       clearTimeout(this._scrubTimer);
       const run = () => {

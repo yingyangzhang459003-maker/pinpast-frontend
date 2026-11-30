@@ -341,6 +341,10 @@
       }
       const bar = this._id('era-bar');
       if (bar) bar.querySelectorAll('.era-btn').forEach((b) => b.classList.toggle('is-on', Number(b.dataset.year) === this.year));
+      // V4 CP10B: the 390 px era bar is narrow; keep the lit chip in view (horizontal scroll only, never the page).
+      const row = bar && bar.querySelector('.era-row');
+      const on = row && row.querySelector('.era-btn.is-on');
+      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 4);
       const line = this._id('era-line');
       if (line) {
         const era = ERAS.includes(this.year) ? this.year : null;
@@ -398,7 +402,9 @@
         return;
       }
       if (!box) {
-        box = this.h('div', { class: 'tl-entry', id: 'tl-entry' }, this._fxTimelapseButton());
+        const btn = this._fxTimelapseButton();
+        btn.id = 'timelapse-btn';
+        box = this.h('div', { class: 'tl-entry', id: 'tl-entry' }, btn);
         vf.appendChild(box);
       }
       box.hidden = false;

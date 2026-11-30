@@ -99,4 +99,12 @@
   .sheet-scroll { padding-left: 16px; padding-right: 16px; }
   .result-actions.secondary-row { flex-direction: column; }
   .result-actions.secondary-row .btn { width: 100%; }
+  /* V4 CP10B: tighter home drawer cards at 390 px (same content, less air). */
+  #view > .panel { margin-bottom: 12px; }
+  .home-daily { margin: 12px 0 14px; }
+  .home-steps { margin: 2px 0 10px; }
+  .home-row { padding: 10px 0; }
+  .home-row p { margin-bottom: 6px; }
+  .home-more h2 { margin-bottom: 2px; }
+  .home-blitz .blitz-sub { margin-bottom: 6px; }
 }
