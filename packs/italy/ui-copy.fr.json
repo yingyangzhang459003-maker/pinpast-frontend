@@ -165,7 +165,7 @@
     "compare_tie": "Égalité parfaite avec ton compagnon de voyage.",
     "friends_title": "Tableau des défis",
     "friend_row_tpl": "{score} pts · {emoji}",
-    "invite_text_tpl": "Fais le même échauffement d’histoire italienne que moi et comparons nos pins : {url}",
+    "invite_text_tpl": "L’histoire de l’Italie, épingle par épingle. Tu vises plus près que moi ? {url}",
     "expired": "Ce lien de défi est introuvable."
   },
   "countdown": {
@@ -440,7 +440,7 @@
     "copy_btn": "Copier le texte du duel",
     "next_btn": "Duel suivant",
     "share_win_tpl": "Duel gagné : {you} contre {from}",
-    "share_lose_tpl": "Duel perdu, pour l'instant : {you} contre {from}",
+    "share_lose_tpl": "Duel perdu, pour l’instant : {you} contre {from}",
     "share_tie_tpl": "Duel à égalité : {you} contre {from}",
     "share_round_tpl": "M{i} : {delta} km face au challenger",
     "share_link_tpl": "À toi de jouer, bats mon score : {url}",
@@ -448,9 +448,9 @@
       "1": "Le conseil du Doge a examiné vos épingles et demande une revanche.",
       "2": "Un messager sur la Via Appia revient déjà avec votre prochain défi.",
       "3": "Les cartographes vénitiens redessinaient sans cesse leurs cartes. Encore une manche ?",
-      "4": "Les Médicis parleraient d'un échange équitable. On fait monter les enchères ?",
+      "4": "Les Médicis parleraient d’un échange équitable. On fait monter les enchères ?",
       "5": "Les bornes romaines comptent toujours. À vous de jouer.",
-      "6": "Garibaldi a traversé la péninsule. Une manche de plus, c'est faisable."
+      "6": "Garibaldi a traversé la péninsule. Une manche de plus, c’est faisable."
     }
   },
   "inbox": {
@@ -476,8 +476,8 @@
     },
     "theme": {
       "rome": "1471–1870 · Des musées du Capitole à la Porta Pia",
-      "florence": "1321–1865 · De l'université au Bargello",
-      "venice": "1424–1868 · De la Ca' d'Oro à la Ca' Foscari",
+      "florence": "1321–1865 · De l’université au Bargello",
+      "venice": "1424–1868 · De la Ca' d’Oro à la Ca' Foscari",
       "south": "1325–1848 · De la chartreuse Saint-Martin à la cathédrale de Palerme",
       "north": "1386–1796 · Du Dôme de Milan à San Petronio"
     }
@@ -508,15 +508,15 @@
     "passport_count_tpl": "{done} tampons sur {n}",
     "stamp_done_tpl": "{name} : tamponné",
     "stamp_todo_tpl": "{name} : joue pour gagner ce tampon",
-    "stamp_warmup": "Tour d'Italie",
+    "stamp_warmup": "Tour d’Italie",
     "ask_btn": "Demander à un ami",
-    "ask_text_tpl": "Aide-moi à deviner sur {brand} : {year}, « {clue} » Où planterais-tu l'épingle ? {url}",
+    "ask_text_tpl": "Aide-moi à deviner sur {brand} : {year}, « {clue} ». Où planterais-tu l’épingle ? {url}",
     "ask_copied": "Indice copié. Envoie-le à un ami pour deviner ensemble.",
     "vs_win": "Ami battu",
     "vs_tie": "Égalité parfaite",
     "vs_lose_tpl": "À {pts} pts près",
     "aliases": {
-      "a0": "Navigateur de l'Adriatique",
+      "a0": "Navigateur de l’Adriatique",
       "a1": "Tailleur de pierre de Saint-Pierre",
       "a2": "Comptable des Médicis",
       "a3": "Cartographe sicilien",
@@ -570,7 +570,7 @@
     "image_alt_tpl": "Défi {brand} : {route}"
   },
   "chronicle": {
-    "summary_tpl": "Ton carnet d'histoire ({from}–{to}) · ouvrir {n} étapes et liens vers la carte",
+    "summary_tpl": "Ton carnet d’histoire ({from}–{to}) · ouvrir {n} étapes et liens vers la carte",
     "list_label": "Étapes par année",
     "title_tpl": "{year} · {name}",
     "km_tpl": "{km} km",
@@ -582,5 +582,11 @@
     "lit_tpl": "Tampon {name} obtenu · {done}/{n}",
     "all_tpl": "Passeport complet · {n}/{n} tampons",
     "cta": "Ouvrir le passeport"
+  },
+  "result_next": {
+    "label": "Prochain parcours",
+    "city_tpl": "Prochaine étape : Blitz urbain {name}",
+    "era_wars": "Époque suivante : parcours des guerres d’Italie (1494–1559)",
+    "era_risorgimento": "Époque suivante : parcours vers l’unité (1848–1871)"
   }
 }

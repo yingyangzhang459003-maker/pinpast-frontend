@@ -4,6 +4,10 @@
 .stamp-banner-text { flex: 1 1 12em; min-width: 0; }
 .stamp-banner-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: #8e2c1d; font-weight: 600; white-space: nowrap; }
 
+.result-next { margin: 12px 0 0; }
+.result-next-link { display: inline-flex; align-items: center; min-height: 44px; color: #8e2c1d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.result-next-link::after { content: "\2192"; margin-left: 6px; }
+
 .result-chronicle { margin: 14px 0 0; border: 1px solid rgba(43, 38, 34, 0.16); border-radius: 12px; background: #fbf6ea; }
 .chr-summary { cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 12px 14px; font-weight: 600; color: #3b2f25; list-style: none; display: flex; align-items: center; gap: 8px; }
 .chr-summary::-webkit-details-marker { display: none; }

@@ -1161,7 +1161,7 @@
         packName: t(this.pack.name_key),
         departDate: depart,
         todayDate: this.today(),
-        url: `${this.baseUrl()}${this.pack.route}/daily`,
+        url: `${this.baseUrl()}${root.PP_SHARE.localPath(`${this.pack.route}/daily`)}`,
       });
       root.PP_ICS.download(`${this.brand.name}-${this.pack.id}-countdown.ics`, text);
       this.toast(t('ics.download_done'));

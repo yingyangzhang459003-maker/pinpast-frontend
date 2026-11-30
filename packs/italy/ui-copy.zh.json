@@ -165,7 +165,7 @@
     "compare_tie": "你和旅伴打成平手。",
     "friends_title": "挑战榜",
     "friend_row_tpl": "{score} 分 · {emoji}",
-    "invite_text_tpl": "来玩我刚做过的意大利历史热身，比比谁标得更准：{url}",
+    "invite_text_tpl": "意大利历史，一针一针插在地图上。你能比我插得更准吗？{url}",
     "expired": "找不到这个挑战链接。"
   },
   "countdown": {
@@ -573,7 +573,7 @@
     "summary_tpl": "本次历史手账（{from}–{to}）· 展开 {n} 站纪实与地图跳转",
     "list_label": "按年份排列的各站",
     "title_tpl": "{year} · {name}",
-    "km_tpl": "{km} km",
+    "km_tpl": "{km} 公里",
     "map_tpl": "在 {year} 年地图中查看 →",
     "badge_aria_tpl": "{year} 年",
     "photo_alt_tpl": "照片：{place}"
@@ -582,5 +582,11 @@
     "lit_tpl": "{name} 印章已点亮 · {done}/{n}",
     "all_tpl": "护照已集齐 · {n}/{n} 枚印章",
     "cta": "打开护照"
+  },
+  "result_next": {
+    "label": "下一条路线",
+    "city_tpl": "下一站：{name} · 城市闪击",
+    "era_wars": "下一个时代：意大利战争路线（1494–1559）",
+    "era_risorgimento": "下一个时代：统一之路路线（1848–1871）"
   }
 }

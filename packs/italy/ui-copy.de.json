@@ -128,7 +128,7 @@
     "percentile_tpl": "Besser als {p} % der Spieler",
     "streak_tpl": "{n}-Tage-Serie",
     "unranked_note": "Ohne Wertung (sehr schnell beantwortet).",
-    "btn_buddy": "An deine Reisebegleitung senden",
+    "btn_buddy": "Reisebegleitung einladen",
     "btn_calendar": "Reise-Countdown zum Kalender hinzufügen",
     "btn_map_tpl": "Karte im Jahr {year} öffnen",
     "btn_share": "Ergebnis teilen",
@@ -165,7 +165,7 @@
     "compare_tie": "Gleichstand mit deiner Reisebegleitung.",
     "friends_title": "Challenge-Tabelle",
     "friend_row_tpl": "{score} Pkt. · {emoji}",
-    "invite_text_tpl": "Spiel dasselbe Italien-Geschichts-Warm-up wie ich und vergleich unsere Pins: {url}",
+    "invite_text_tpl": "Italiens Geschichte, Pin für Pin auf der Karte. Triffst du näher als ich? {url}",
     "expired": "Dieser Challenge-Link wurde nicht gefunden."
   },
   "countdown": {
@@ -510,7 +510,7 @@
     "stamp_todo_tpl": "{name}: spielen und Stempel holen",
     "stamp_warmup": "Italien-Tour",
     "ask_btn": "Freund fragen",
-    "ask_text_tpl": "Hilf mir raten auf {brand}: {year}, „{clue}“ Wo würdest du die Nadel setzen? {url}",
+    "ask_text_tpl": "Hilf mir beim Raten auf {brand}: {year}, „{clue}“. Wo würdest du die Nadel setzen? {url}",
     "ask_copied": "Hinweis kopiert. Schick ihn einem Freund und ratet zusammen.",
     "vs_win": "Freund geschlagen",
     "vs_tie": "Gleichstand",
@@ -582,5 +582,11 @@
     "lit_tpl": "Stempel {name} leuchtet · {done}/{n}",
     "all_tpl": "Pass vollständig · {n}/{n} Stempel",
     "cta": "Pass öffnen"
+  },
+  "result_next": {
+    "label": "Nächste Route",
+    "city_tpl": "Nächster Halt: Stadt-Blitz {name}",
+    "era_wars": "Nächste Epoche: Route Italienische Kriege (1494–1559)",
+    "era_risorgimento": "Nächste Epoche: Route Weg zur Einheit (1848–1871)"
   }
 }

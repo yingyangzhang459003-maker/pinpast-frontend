@@ -414,6 +414,17 @@
       return true;
     }
 
+    // V4 CP9: quest runs use the route's own invite line (worker meta.invite_text: {score} {max} {url});
+    // Daily, Countdown and quests without one use the generic challenge.invite_text_tpl ({url} only).
+    _inviteText(q, res, url) {
+      const own = q && q.kind === 'quest' && q.run && q.run.meta && q.run.meta.invite_text;
+      if (typeof own === 'string' && own.includes('{url}')) {
+        const v = { score: res.total, max: res.max, url };
+        return own.replace(/\{(score|max|url)\}/g, (m, k) => String(v[k]));
+      }
+      return t('challenge.invite_text_tpl', { url });
+    }
+
     _kindLabel() {
       const q = this.challenge;
       if (q.kind === 'daily') return t('result.kind.daily5');
@@ -434,7 +445,7 @@
       const url = S.challengeUrl(this.brand, res.challenge_code, this.isDev());
       const buddy = h('button', { type: 'button', class: 'btn primary', id: 'btn-buddy' }, t('result.btn_buddy'));
       buddy.addEventListener('click', async () => {
-        const r = await S.share({ text: t('challenge.invite_text_tpl', { url }), url });
+        const r = await S.share({ text: this._inviteText(q, res, url), url });
         if (r === 'copied') this.toast(t('result.copied'));
       });
       const calBox = h('div', { class: 'cal-box', hidden: true });

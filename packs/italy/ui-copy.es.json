@@ -165,7 +165,7 @@
     "compare_tie": "Empate perfecto con tu compañero de viaje.",
     "friends_title": "Tablero del reto",
     "friend_row_tpl": "{score} puntos · {emoji}",
-    "invite_text_tpl": "Juega el mismo calentamiento de historia de Italia que hice yo y comparemos nuestros pines: {url}",
+    "invite_text_tpl": "La historia de Italia, pin a pin en el mapa. ¿Aciertas más cerca que yo? {url}",
     "expired": "No se ha encontrado este enlace de reto."
   },
   "countdown": {
@@ -510,7 +510,7 @@
     "stamp_todo_tpl": "{name}: juega para ganar este sello",
     "stamp_warmup": "Ruta de Italia",
     "ask_btn": "Pregunta a un amigo",
-    "ask_text_tpl": "Ayúdame a adivinar en {brand}: {year}, «{clue}» ¿Dónde pondrías el pin? {url}",
+    "ask_text_tpl": "Ayúdame a adivinar en {brand}: {year}, «{clue}». ¿Dónde pondrías el pin? {url}",
     "ask_copied": "Pista copiada. Envíala a un amigo y adivinad juntos.",
     "vs_win": "Amigo superado",
     "vs_tie": "Empate exacto",
@@ -582,5 +582,11 @@
     "lit_tpl": "Sello {name} conseguido · {done}/{n}",
     "all_tpl": "Pasaporte completo · {n}/{n} sellos",
     "cta": "Abrir el pasaporte"
+  },
+  "result_next": {
+    "label": "Siguiente ruta",
+    "city_tpl": "Próxima parada: Blitz urbano {name}",
+    "era_wars": "Siguiente época: ruta de las guerras italianas (1494–1559)",
+    "era_risorgimento": "Siguiente época: ruta hacia la unificación (1848–1871)"
   }
 }

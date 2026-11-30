@@ -48,7 +48,9 @@
     const c = (stop && stop.reveal && stop.reveal.card) || {};
     const pol = typeof c.polity === 'string' ? c.polity.trim() : '';
     const lm = c.landmark && typeof c.landmark.name === 'string' ? c.landmark.name.trim() : '';
-    const concisePol = pol && pol.length <= 36 && !/^\d{3,4}\b/.test(pol) && !/[。.;；—]/.test(pol);
+    // V4 CP9: a short abbreviation dot ("St. Mark", "Rep. of") is fine; a sentence stop (final ".", or "." after a
+    // word of 4+ letters followed by a space) still falls back to the landmark name.
+    const concisePol = pol && pol.length <= 36 && !/^\d{3,4}\b/.test(pol) && !/[。;；—]|\.\s*$|[A-Za-z]{4}\.\s/.test(pol);
     if (concisePol) return pol;
     if (lm) return lm;
     return pol;
@@ -118,6 +120,25 @@
     return { slug, key: slug === 'italy-warmup' ? 'warmup' : slug.slice(5), done: done.length, n: STAMPS.length };
   }
 
+  const ERAS = ['italy-renaissance-wars', 'italy-risorgimento'];
+
+  /**
+   * V4 CP9 relay: next unlit City Blitz route after `slug` (finished routes from pp.blitz, the current one counts),
+   * then an era route once all 5 cities are lit. Returns { slug, key } where key is the result_next copy key.
+   */
+  function nextRoute(slug, blitz) {
+    const cities = STAMPS.slice(1);
+    const rec = blitz || {};
+    const lit = (s) => s === slug || (rec[s] !== null && rec[s] !== undefined && Number.isFinite(Number(rec[s])));
+    const start = cities.indexOf(slug);
+    for (let i = 1; i <= cities.length; i++) {
+      const s = cities[(start + i) % cities.length];
+      if (!lit(s)) return { slug: s, key: 'city_tpl', name: s.slice(5) };
+    }
+    const era = slug === ERAS[0] ? ERAS[1] : ERAS[0];
+    return { slug: era, key: era === ERAS[0] ? 'era_wars' : 'era_risorgimento' };
+  }
+
   // ---------- DOM (app = the atlas controller) ----------
   const t = (k, v) => root.PP_COPY.t(k, v);
 
@@ -177,6 +198,17 @@
         if (res && el.isConnected) fillBanner(app, el, stampState(q.slug, res.stamps, readBlitz()));
       }).catch(() => {});
     }
+    return el;
+  }
+
+  function renderNext(app, q, result, before) {
+    if (!q || q.code || app._id('result-next')) return null;
+    const nx = nextRoute(q.kind === 'quest' ? q.slug : null, readBlitz());
+    const label = nx.name ? t(`result_next.${nx.key}`, { name: t(`blitz.name.${nx.name}`) }) : t(`result_next.${nx.key}`);
+    const el = app.h('p', { class: 'result-next', id: 'result-next', 'data-slug': nx.slug },
+      app.h('a', { href: `/q/${nx.slug}`, 'data-route': '', class: 'result-next-link', 'aria-label': `${t('result_next.label')}: ${label}` }, label));
+    if (before) before.before(el);
+    else result.append(el);
     return el;
   }
 
@@ -248,11 +280,13 @@
       if (anchor) anchor.after(details);
       else result.append(details);
     }
-    renderStampBanner(app, q, result, details || (anchor && anchor.nextSibling) || null);
+    const before = details || (anchor && anchor.nextSibling) || null;
+    renderNext(app, q, result, before);
+    renderStampBanner(app, q, result, before);
     return details;
   }
 
-  const PP_CHRONICLE = { STAMPS, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, render };
+  const PP_CHRONICLE = { STAMPS, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, nextRoute, render };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_CHRONICLE;
   if (typeof window !== 'undefined') root.PP_CHRONICLE = PP_CHRONICLE;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { resetBackend, waitReady, answerQuestion, isMobile, playRun } from './helpers';
+import { resetBackend, waitReady, answerQuestion, isMobile, playRun, tapGeo } from './helpers';
 
 test.beforeEach(async ({ request }, info) => {
   test.skip(!isMobile(info), 'mobile project only');
@@ -107,3 +107,52 @@ test('bottom sheet cycles peek → half → full, and the confirm button is neve
   }, [box.x + box.width / 2, box.y + box.height / 2]);
   expect(topEl).toBeTruthy();
 });
+
+// V4 CP9: 6 languages at 390 px. Home and result buttons, the relay row, the chronicle summary and the stamp banner
+// never overflow their box (scrollWidth <= clientWidth), the page never scrolls sideways, and each .result-actions
+// button stays at most 2 text lines (measured, then locked: see the CP9 report for the per-language numbers).
+const CP9_LANGS = (process.env.CP9_LANGS || 'en,zh,de,fr,it,es').split(',');
+for (const lang of CP9_LANGS) {
+  test(`390px ${lang}: no overflow on home and result buttons, relay row, chronicle, stamp banner`, async ({ page, request }, info) => {
+    const prefix = lang === 'en' ? '' : `/${lang}`;
+    await page.context().addCookies([{ name: 'pp_lang_dismissed', value: '1', url: 'http://127.0.0.1' }]);
+    await page.goto(`${prefix}/`);
+    await waitReady(page);
+    await assertNoHorizontalScroll(page);
+    const overflowing = (sel: string) => page.evaluate((s) => [...document.querySelectorAll(s)]
+      .filter((el) => (el as HTMLElement).offsetParent !== null && el.scrollWidth > el.clientWidth + 1)
+      .map((el) => `${el.id || el.className} ${el.scrollWidth}>${el.clientWidth} "${(el.textContent || '').trim().slice(0, 40)}"`), sel);
+    expect(await overflowing('#view .btn'), `${lang} home .btn overflow`).toEqual([]);
+
+    await page.goto(`${prefix}/q/city-rome`);
+    await waitReady(page);
+    await page.locator('#quest-start').click();
+    let clk = Date.parse(process.env.E2E_BASE_URL ? '2026-12-03T08:00:00Z' : '2026-12-01T08:00:00Z');
+    for (let i = 0; i < 5; i++) {
+      if (i > 0) await page.locator('#btn-next').click();
+      clk += 10_000;
+      await request.post('/api/dev/clock', { data: { now: clk } });
+      await expect(page.locator('#play-panel')).toHaveAttribute('data-idx', String(i));
+      await tapGeo(page, info, 41.9, 12.48);
+      const resP = page.waitForResponse((r) => r.url().includes('/api/guess') && r.request().method() === 'POST');
+      await page.locator('#btn-confirm').click();
+      await resP;
+      await expect(page.locator('#btn-next')).toBeVisible();
+    }
+    await page.locator('#btn-next').click();
+    await expect(page.locator('#result')).toBeVisible();
+    await expect(page.locator('#result-next')).toBeVisible();
+    await expect(page.locator('#stamp-banner')).toBeVisible();
+    await expect(page.locator('#result-chronicle')).toBeVisible();
+    await assertNoHorizontalScroll(page);
+    expect(await overflowing('#result .btn, #result-next a, .chr-summary, #stamp-banner, .stamp-banner-link'), `${lang} result overflow`).toEqual([]);
+    const lines = await page.locator('#result .result-actions .btn').evaluateAll((els) => els.map((el) => {
+      const st = getComputedStyle(el);
+      const lh = parseFloat(st.lineHeight) || parseFloat(st.fontSize) * 1.2;
+      const inner = el.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom);
+      return { id: el.id, lines: Math.round(inner / lh), h: el.clientHeight };
+    }));
+    console.log(`CP9 390px ${lang} result-actions lines: ${JSON.stringify(lines)}`);
+    for (const l of lines) expect(l.lines, `${lang} #${l.id} wraps to ${l.lines} lines`).toBeLessThanOrEqual(2);
+  });
+}

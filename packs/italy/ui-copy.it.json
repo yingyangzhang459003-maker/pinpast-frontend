@@ -165,7 +165,7 @@
     "compare_tie": "Perfetta parità con il tuo compagno di viaggio.",
     "friends_title": "Classifica della sfida",
     "friend_row_tpl": "{score} punti · {emoji}",
-    "invite_text_tpl": "Gioca lo stesso riscaldamento di storia italiana che ho fatto io e confrontiamo i nostri pin: {url}",
+    "invite_text_tpl": "La storia d’Italia, una puntina alla volta. Riesci a piazzarla più vicino di me? {url}",
     "expired": "Impossibile trovare questo link di sfida."
   },
   "countdown": {
@@ -476,8 +476,8 @@
     },
     "theme": {
       "rome": "1471–1870 · Dai Musei Capitolini a Porta Pia",
-      "florence": "1321–1865 · Dall'Università al Bargello",
-      "venice": "1424–1868 · Dalla Ca' d'Oro a Ca' Foscari",
+      "florence": "1321–1865 · Dall’Università al Bargello",
+      "venice": "1424–1868 · Dalla Ca' d’Oro a Ca' Foscari",
       "south": "1325–1848 · Dalla Certosa di San Martino alla Cattedrale di Palermo",
       "north": "1386–1796 · Dal Duomo di Milano a San Petronio"
     }
@@ -508,15 +508,15 @@
     "passport_count_tpl": "{done} timbri su {n}",
     "stamp_done_tpl": "{name}: timbrato",
     "stamp_todo_tpl": "{name}: gioca per ottenere il timbro",
-    "stamp_warmup": "Giro d'Italia",
+    "stamp_warmup": "Giro d’Italia",
     "ask_btn": "Chiedi a un amico",
-    "ask_text_tpl": "Aiutami a indovinare su {brand}: {year}, «{clue}» Dove metteresti la puntina? {url}",
+    "ask_text_tpl": "Aiutami a indovinare su {brand}: {year}, «{clue}». Dove metteresti la puntina? {url}",
     "ask_copied": "Indizio copiato. Mandalo a un amico e indovinate insieme.",
     "vs_win": "Amico battuto",
     "vs_tie": "Pareggio",
     "vs_lose_tpl": "A {pts} punti",
     "aliases": {
-      "a0": "Navigatore dell'Adriatico",
+      "a0": "Navigatore dell’Adriatico",
       "a1": "Scalpellino di San Pietro",
       "a2": "Contabile dei Medici",
       "a3": "Cartografo siciliano",
@@ -582,5 +582,11 @@
     "lit_tpl": "Timbro {name} ottenuto · {done}/{n}",
     "all_tpl": "Passaporto completo · {n}/{n} timbri",
     "cta": "Apri il passaporto"
+  },
+  "result_next": {
+    "label": "Prossimo percorso",
+    "city_tpl": "Prossima tappa: Blitz in città, {name}",
+    "era_wars": "Epoca successiva: percorso delle guerre d’Italia (1494–1559)",
+    "era_risorgimento": "Epoca successiva: percorso verso l’Unità (1848–1871)"
   }
 }

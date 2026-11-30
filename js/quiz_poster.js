@@ -206,7 +206,11 @@
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = INK;
     ctx.font = `600 24px ${SANS}`;
-    ctx.fillText(t('poster.footer_tpl', { domain: data.brand.domain, code: data.code }), POSTER_W / 2, POSTER_H - 74);
+    // V4 CP9: non-English posters print the localized link ({domain}/zh/c/CODE); the template stays {domain}/c/{code}.
+    const I = window.PP_I18N;
+    const lang = I && I.lang;
+    const domain = lang && lang !== 'en' && I.isLocale(lang) ? `${data.brand.domain}/${lang}` : data.brand.domain;
+    ctx.fillText(t('poster.footer_tpl', { domain, code: data.code }), POSTER_W / 2, POSTER_H - 74);
     ctx.fillStyle = INK_2;
     ctx.font = `14px ${SANS}`;
     ctx.fillText(t('poster.attribution'), POSTER_W / 2, POSTER_H - 44);

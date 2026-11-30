@@ -107,12 +107,15 @@
     return tr('pride.ask_text_tpl', { brand: o.brand || '', year: o.year, clue, url: o.url || '' });
   }
 
-  function askUrl(app, q) {
+  // V4 CP9: localized like every other public link (/zh/c/…); English (and node without PP_I18N) stays bare.
+  function askUrl(app, q, lang) {
     const base = (app.baseUrl ? app.baseUrl() : '') || '';
-    if (q && q.code) return `${base}/c/${q.code}`;
-    if (q && q.kind === 'quest' && q.slug) return `${base}/q/${q.slug}`;
-    if (q && q.kind === 'countdown') return `${base}/italy/daily`;
-    return `${base}/daily`;
+    let path = '/daily';
+    if (q && q.code) path = `/c/${q.code}`;
+    else if (q && q.kind === 'quest' && q.slug) path = `/q/${q.slug}`;
+    else if (q && q.kind === 'countdown') path = '/italy/daily';
+    const S = root.PP_SHARE;
+    return `${base}${S && S.localPath ? S.localPath(path, lang) : path}`;
   }
 
   async function copyText(text) {

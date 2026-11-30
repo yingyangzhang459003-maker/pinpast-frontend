@@ -19,6 +19,7 @@
   const DEFAULT = 'en';
   const COOKIE = 'pp_lang';
   const DISMISS_COOKIE = 'pp_lang_dismissed';
+  const C_DISMISS = 'pp_lang_c_dismissed';
   const YEAR_S = 31536000;
   // BCP 47 tag for <html lang> / hreflang.
   const HTML_LANG = { zh: 'zh-Hans' };
@@ -86,6 +87,23 @@
     return null;
   }
 
+  // V4 CP9: on a shared /c/{code} landing ('/zh/c/X' or '/c/X') suggest the visitor's own language when it differs
+  // from the link's: pp_lang cookie first, else the first supported browser language. Null when dismissed this session.
+  function suggestForChallenge(pathname, cookieStr, languages, dismissed) {
+    const p = String(pathname || '/');
+    if (dismissed || !/^\/c\/[^/]+\/?$/.test(stripPrefix(p))) return null;
+    const here = prefixOf(p) || DEFAULT;
+    let want = readCookie(cookieStr, COOKIE);
+    if (!isLocale(want)) {
+      want = null;
+      for (const tag of languages || []) {
+        const base = String(tag || '').toLowerCase().split(/[-_]/)[0];
+        if (isLocale(base)) { want = base; break; }
+      }
+    }
+    return want && want !== here ? want : null;
+  }
+
   // Adds ?lang= to same-origin /api/ requests when the UI is not English.
   function withLang(url, lang) {
     const l = lang || PP_I18N.lang;
@@ -123,6 +141,7 @@
     },
     resolve,
     suggestFor,
+    suggestForChallenge,
     withLang,
     polityName,
 
@@ -178,12 +197,20 @@
       try { root.localStorage.setItem(DISMISS_COOKIE, '1'); } catch (_) {}
     },
 
-    // Suggestion banner (first visit to '/', no pp_lang). Text comes from the suggested locale's ui-copy when it
+    cDismissed() {
+      try { return root.sessionStorage.getItem(C_DISMISS) === '1'; } catch (_) { return false; }
+    },
+
+    // Suggestion banner (first visit to '/', no pp_lang; or a /c/ landing in another language, V4 CP9). Text comes from the suggested locale's ui-copy when it
     // loads, else from the current dictionary. `copyUrl(lang)` returns that file's URL.
     async maybeBanner(host, copyUrl) {
       const nav = root.navigator || {};
-      const sug = suggestFor(root.location.pathname, root.document.cookie, nav.languages || [nav.language], this.dismissed());
-      if (!sug || !host || this.lang !== DEFAULT) return null;
+      const langs = nav.languages || [nav.language];
+      const path = root.location.pathname;
+      const home = this.lang === DEFAULT ? suggestFor(path, root.document.cookie, langs, this.dismissed()) : null;
+      const onC = !home && suggestForChallenge(path, root.document.cookie, langs, this.cDismissed());
+      const sug = home || onC;
+      if (!sug || !host) return null;
       let tr = (k, v) => root.PP_COPY.t(k, v);
       try {
         const res = await fetch(copyUrl(sug), { credentials: 'same-origin' });
@@ -199,6 +226,7 @@
       const el = doc.createElement('div');
       el.className = 'lang-banner';
       el.id = 'lang-banner';
+      if (onC) el.dataset.context = 'challenge';
       el.setAttribute('role', 'region');
       el.setAttribute('lang', htmlLang(sug));
       el.setAttribute('aria-label', tr('i18n.switcher_label'));
@@ -214,7 +242,7 @@
       no.className = 'btn link small';
       no.textContent = tr('i18n.banner_dismiss');
       no.addEventListener('click', () => {
-        this.dismiss();
+        if (onC) { try { root.sessionStorage.setItem(C_DISMISS, '1'); } catch (_) {} } else this.dismiss();
         el.remove();
       });
       el.append(p, go, no);
