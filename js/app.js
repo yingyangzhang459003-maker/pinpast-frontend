@@ -334,6 +334,7 @@
       const s = this._pxPerWorld();
       this.svg.querySelectorAll('[data-r]').forEach((el) => el.setAttribute('r', (Number(el.dataset.r) / s).toFixed(3)));
       this.svg.querySelectorAll('[data-fs]').forEach((el) => el.setAttribute('font-size', (Number(el.dataset.fs) / s).toFixed(3)));
+      this.svg.querySelectorAll('[data-sw]').forEach((el) => el.setAttribute('stroke-width', (Number(el.dataset.sw) / s).toFixed(3)));
       // V2A-1: screen-sized groups (wax seal): data-sx / data-sy anchor in world units, data-k animation scale.
       this.svg.querySelectorAll('[data-sx]').forEach((el) => el.setAttribute('transform',
         `translate(${el.dataset.sx} ${el.dataset.sy}) scale(${(Number(el.dataset.k || 1) / s).toFixed(5)})`));

@@ -174,3 +174,22 @@ test('zero-spoiler source rule: stage focus targets are whole polities only (QID
     assert.match(q, /^Q\d+$/);
   }
 });
+
+test('red arc stroke scaling and distance-label city obstacle avoidance', () => {
+  const parchment = fs.readFileSync(path.join(ROOT, 'css/parchment.css'), 'utf8');
+  const arcBlock = /\.gc-arc\s*\{[\s\S]*?\}/.exec(parchment);
+  assert.ok(arcBlock && !/non-scaling-stroke/.test(arcBlock[0]), '.gc-arc must not combine non-scaling-stroke with dasharray');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
+  assert.match(appSrc, /querySelectorAll\('\[data-sw\]'\)/, '_rescalePins updates data-sw stroke widths');
+
+  const off = FX.placeArcLabel({
+    gx: 100, gy: 100, ax: 300, ay: 300, mx: 200, my: 200, w: 96, h: 18, r: 14,
+    obstacles: [{ x0: 170, y0: 186, x1: 230, y1: 214 }],
+  });
+  assert.ok(Math.hypot(off.dx, off.dy) > 10, 'label shifts away from obstacle box covering midpoint');
+  const bx = 200 + off.dx;
+  const by = 200 + off.dy;
+  const ox = Math.min(bx + 48, 230) - Math.max(bx - 48, 170);
+  const oy = Math.min(by + 9, 214) - Math.max(by - 9, 186);
+  assert.ok(!(ox > 0 && oy > 0), 'chosen box clears Florence obstacle');
+});

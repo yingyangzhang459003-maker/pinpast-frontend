@@ -124,10 +124,9 @@ body[data-mode="play"] #map { cursor: crosshair; }
   fill: none;
   stroke: var(--vermilion);
   stroke-width: 2.5;
-  vector-effect: non-scaling-stroke;
   stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 1.02 1.02;
+  stroke-dashoffset: 1.02;
   animation: arc-grow 600ms ease-out forwards;
 }
 .arc-label {

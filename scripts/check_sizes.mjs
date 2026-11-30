@@ -38,13 +38,13 @@ for (const rel of LAZY) {
   rows.push(`lazy ${rel} ${s} B (limit ${LAZY_LIMIT[ext]} B, not in index.html)`);
   if (s > LAZY_LIMIT[ext]) failures.push(`lazy ${rel} ${s} B > ${LAZY_LIMIT[ext]} B`);
 }
-// V2A-2 B1 film files: optional in a checkout, but when present each video ≤ 1 MiB (target 600 KB) and none in index.html.
+// V2A-2 + 30s upgrade: B1 film files, optional in a checkout, each video <= 6 MiB (target 5 MiB), none in index.html.
 for (const rel of ['media/italy-1861-climax.mp4', 'media/italy-1861-climax.webm', 'media/italy-1861-climax-poster.webp']) {
   if (html.includes(`/${rel}`)) failures.push(`media ${rel} is referenced by index.html`);
   if (!fs.existsSync(path.join(ROOT, rel))) { rows.push(`media ${rel} not present (skipped)`); continue; }
   const s = size(rel);
-  const lim = rel.endsWith('.webp') ? 256 * KB : 1024 * KB;
-  rows.push(`media ${rel} ${s} B (limit ${lim} B, target ${rel.endsWith('.webp') ? '-' : 600 * KB} B)`);
+  const lim = rel.endsWith('.webp') ? 256 * KB : 6 * 1024 * KB;
+  rows.push(`media ${rel} ${s} B (limit ${lim} B, target ${rel.endsWith('.webp') ? '-' : 5 * 1024 * KB} B)`);
   if (s > lim) failures.push(`media ${rel} ${s} B > ${lim} B`);
 }
 for (const r of rows) console.log(`  ${r}`);

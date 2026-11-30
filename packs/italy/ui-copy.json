@@ -69,7 +69,9 @@
     "more_title": "More ways to play",
     "daily_line": "Five new places to pin, every day.",
     "tour_again_line": "Replay the 5-minute tour with city names on.",
-    "tour_again_cta": "Replay the Tour"
+    "tour_again_cta": "Replay the Tour",
+    "film_title": "Italy's story in 30 seconds",
+    "film_play": "Watch 30s history film"
   },
   "quest": {
     "start_cta": "Start Route",
@@ -376,11 +378,11 @@
       "poster_sub": "Now you know why Italy was split for centuries.",
       "poster_cta": "View Your Timeline Card",
       "next_title": "Where to next?",
-      "clip_title": "1861 Unification Climax",
-      "clip_play": "Play 1861 climax film",
+      "clip_title": "Italy in 30 Seconds (1300 to 1871)",
+      "clip_play": "Watch 30s history film",
       "clip_skip": "Skip film",
       "clip_replay": "Replay film",
-      "clip_caption": "From regional states to one kingdom (1859 to 1871). Borders: Cliopatria (Seshat), CC BY 4.0."
+      "clip_caption": "From rival city-states to one kingdom (1300 to 1871). Borders: Cliopatria (Seshat), CC BY 4.0. Music: Google Lyria."
     },
     "next": {
       "buddy": "Challenge a travel buddy",

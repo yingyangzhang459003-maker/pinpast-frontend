@@ -111,7 +111,15 @@
           : card('row-daily', t('home.daily_line'), '/daily', t('home.daily_cta')),
         state === 'countdown' ? null : card('row-countdown', t('home.countdown_line'), '/italy/daily', t('home.countdown_cta')),
         card('row-atlas', t('home.atlas_line'), '/italy', t('home.atlas_cta')));
-      view.append(focus, more);
+      const homeFilm = this._buildFilmCard({
+        cardId: 'home-film',
+        prefix: 'home-film',
+        primaryPlay: false,
+        titleKey: 'home.film_title',
+        playKey: 'home.film_play',
+        captionKey: 'tour.finale.clip_caption',
+      });
+      view.append(focus, homeFilm, more);
       try {
         const run = await root.PP_API.get('/api/daily', { pack: this.pack.id, d: this.playDate() });
         if (run.played) {
@@ -243,32 +251,44 @@
       if (next && idx === q.items.length - 1) next.textContent = t('tour.finish_cta');
     }
 
-    // ---------- Finale (called from atlas_quiz.js _renderResult) ----------
-    // V2A-2 B1: 16:9 film card. Poster image only until the user clicks play (preload="none", no video bytes
-    // before that). Skip hides the film; Replay after the end. Reduced motion or a load error keeps the poster
-    // plus the caption text.
-    _tourFilm() {
+    // ---------- Finale & Home 30s Film Card ----------
+    // V2A-2 + 30s upgrade: 16:9 film card. Poster image only until click (preload="none", no video bytes before that).
+    // Follows sound toggle (or unmuted by default) with fallback to muted if autoplay policy blocks sound.
+    _buildFilmCard(opts) {
+      const o = Object.assign({
+        cardId: 'tour-film',
+        prefix: 'film',
+        primaryPlay: true,
+        titleKey: 'tour.finale.clip_title',
+        playKey: 'tour.finale.clip_play',
+        captionKey: 'tour.finale.clip_caption',
+      }, opts);
       const h = this.h;
       const base = '/media/italy-1861-climax';
       const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      const cap = h('p', { class: 'film-caption small', id: 'film-caption' }, t('tour.finale.clip_caption'));
-      const card = h('figure', { class: 'tour-film', id: 'tour-film', 'data-state': reduce ? 'static' : 'poster' });
-      const img = h('img', { class: 'film-poster', id: 'film-poster', src: `${base}-poster.webp`, alt: t('tour.finale.clip_title'), width: 1280, height: 720, loading: 'lazy', decoding: 'async' });
-      card.append(h('figcaption', { class: 'film-title' }, t('tour.finale.clip_title')), img, cap);
+      const cap = h('p', { class: 'film-caption small', id: `${o.prefix}-caption` }, t(o.captionKey));
+      const card = h('figure', { class: 'tour-film', id: o.cardId, 'data-state': reduce ? 'static' : 'poster' });
+      const img = h('img', { class: 'film-poster', id: `${o.prefix}-poster`, src: `${base}-poster.webp`, alt: t(o.titleKey), width: 1280, height: 720, loading: 'lazy', decoding: 'async' });
+      card.append(h('figcaption', { class: 'film-title' }, t(o.titleKey)), img, cap);
       if (reduce) return card;
-      const video = h('video', { class: 'film-video', id: 'film-video', preload: 'none', muted: '', playsinline: '', poster: `${base}-poster.webp`, hidden: true, 'aria-label': t('tour.finale.clip_title') },
+      const video = h('video', { class: 'film-video', id: `${o.prefix}-video`, preload: 'none', playsinline: '', poster: `${base}-poster.webp`, hidden: true, 'aria-label': t(o.titleKey) },
         h('source', { src: `${base}.mp4`, type: 'video/mp4' }),
         h('source', { src: `${base}.webm`, type: 'video/webm' }));
-      video.muted = true;
-      const play = h('button', { type: 'button', class: 'btn primary film-play', id: 'film-play' }, t('tour.finale.clip_play'));
-      const skip = h('button', { type: 'button', class: 'btn chip film-skip', id: 'film-skip', hidden: true }, t('tour.finale.clip_skip'));
-      const replay = h('button', { type: 'button', class: 'btn secondary film-replay', id: 'film-replay', hidden: true }, t('tour.finale.clip_replay'));
+      const play = h('button', { type: 'button', class: `btn ${o.primaryPlay ? 'primary' : 'secondary'} film-play`, id: `${o.prefix}-play` }, t(o.playKey));
+      const mute = h('button', { type: 'button', class: 'btn chip film-mute', id: `${o.prefix}-mute`, hidden: true }, t('map.sfx_mute'));
+      const skip = h('button', { type: 'button', class: 'btn chip film-skip', id: `${o.prefix}-skip`, hidden: true }, t('tour.finale.clip_skip'));
+      const replay = h('button', { type: 'button', class: 'btn secondary film-replay', id: `${o.prefix}-replay`, hidden: true }, t('tour.finale.clip_replay'));
+      const syncMute = () => {
+        mute.textContent = t(video.muted ? 'map.sfx_unmute' : 'map.sfx_mute');
+        mute.setAttribute('aria-pressed', String(video.muted));
+      };
       const setState = (s) => {
         card.dataset.state = s;
         const playing = s === 'playing';
         video.hidden = !(playing || s === 'ended');
         img.hidden = !video.hidden;
         play.hidden = s !== 'poster';
+        mute.hidden = !playing;
         skip.hidden = !playing;
         replay.hidden = !(s === 'ended' || s === 'skipped');
       };
@@ -276,14 +296,33 @@
         try { video.pause(); } catch (_) {}
         setState('static');
         play.hidden = true;
+        mute.hidden = true;
         replay.hidden = true;
       };
       const start = () => {
+        const sfxMuted = Boolean(root.PP_SFX && typeof root.PP_SFX.isMuted === 'function' && root.PP_SFX.isMuted());
+        video.muted = sfxMuted;
+        syncMute();
         setState('playing');
         try { video.currentTime = 0; } catch (_) {}
         const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(fail);
+        if (p && typeof p.catch === 'function') {
+          p.catch((err) => {
+            if (!video.muted && err && err.name === 'NotAllowedError') {
+              video.muted = true;
+              syncMute();
+              const retry = video.play();
+              if (retry && typeof retry.catch === 'function') retry.catch(fail);
+            } else {
+              fail();
+            }
+          });
+        }
       };
+      mute.addEventListener('click', () => {
+        video.muted = !video.muted;
+        syncMute();
+      });
       video.addEventListener('ended', () => setState('ended'));
       video.addEventListener('error', fail, true);
       const last = video.lastElementChild;
@@ -292,9 +331,13 @@
       replay.addEventListener('click', start);
       skip.addEventListener('click', () => { video.pause(); setState('skipped'); });
       card.insertBefore(video, cap);
-      card.insertBefore(h('div', { class: 'film-actions' }, play, skip, replay), cap);
+      card.insertBefore(h('div', { class: 'film-actions' }, play, mute, skip, replay), cap);
       setState('poster');
       return card;
+    }
+
+    _tourFilm() {
+      return this._buildFilmCard();
     }
 
     _renderTourFinale(res) {

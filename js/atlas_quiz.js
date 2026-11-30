@@ -291,7 +291,14 @@
       const pts = window.PP_GEO.greatCircle({ lat: guess.lat, lng: guess.lng }, reveal.answer, 64).map((p) => this.geoToWorld(p.lat, p.lng));
       const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join('');
       const g = this._svgNode('g', { class: 'reveal' }, this.grpChallenge);
-      this._svgNode('path', { class: 'gc-arc', d, pathLength: 1 }, g);
+      const arc = this._svgNode('path', { class: 'gc-arc', d, pathLength: 1, 'data-sw': 2.5, 'stroke-width': (2.5 / this._pxPerWorld()).toFixed(3) }, g);
+      const done = () => {
+        if (!arc.isConnected) return;
+        arc.style.strokeDasharray = 'none';
+        arc.style.strokeDashoffset = '0';
+      };
+      arc.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 650);
       const answerPin = this._svgNode('circle', { class: 'pin answer-pin is-cinnabar', cx: ans.x, cy: ans.y, 'data-r': 8, r: 8 / this._pxPerWorld() }, g);
       answerPin.style.animationDelay = '600ms';
       const mid = pts[pts.length >> 1];

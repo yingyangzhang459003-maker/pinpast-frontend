@@ -52,30 +52,57 @@
     return [cx - w, cy - hh, cx + w, cy + hh];
   }
 
-  // Distance label placement in screen px: try offsets perpendicular to the arc, then above / below,
-  // and keep the first box that clears both pins (radius r). Returns { dx, dy } relative to the arc midpoint.
+  // Distance label placement in screen px: try offsets perpendicular to the arc, slide along the arc when
+  // obstacles (city/polity labels) are supplied, and keep the first box that clears both pins (radius r)
+  // and obstacle boxes. Returns { dx, dy } relative to the arc midpoint.
   function placeArcLabel(o) {
     const { gx, gy, ax, ay, mx, my, w, h } = o;
     const r = o.r || 14;
+    const obs = Array.isArray(o.obstacles) ? o.obstacles : [];
     let nx = -(ay - gy);
     let ny = ax - gx;
     const len = Math.hypot(nx, ny);
     if (len < 1e-6) { nx = 0; ny = -1; } else { nx /= len; ny /= len; }
     if (ny > 0) { nx = -nx; ny = -ny; } // prefer the upper side
     const cands = [];
-    for (const d of [0, 16, 26, 38, 52]) cands.push([nx * d, ny * d], [-nx * d, -ny * d]);
+    const dists = obs.length ? [0, 16, 26, 38, 52, 66] : [0, 16, 26, 38, 52];
+    const anchors = obs.length ? [0.5, 0.36, 0.64, 0.24, 0.76] : [0.5];
+    for (const tPos of anchors) {
+      const sx = tPos === 0.5 ? 0 : (gx + (ax - gx) * tPos) - mx;
+      const sy = tPos === 0.5 ? 0 : (gy + (ay - gy) * tPos) - my;
+      for (const d of dists) {
+        cands.push([sx + nx * d, sy + ny * d]);
+        if (d > 0) cands.push([sx - nx * d, sy - ny * d]);
+      }
+    }
     cands.push([0, -(r + h)], [0, r + h], [r + w / 2 + 4, 0], [-(r + w / 2 + 4), 0]);
     const hit = (bx, by, cx, cy) => {
       const qx = Math.max(bx - w / 2, Math.min(cx, bx + w / 2));
       const qy = Math.max(by - h / 2, Math.min(cy, by + h / 2));
       return Math.hypot(qx - cx, qy - cy) < r;
     };
+    const obsOverlap = (bx, by) => {
+      if (!obs.length) return 0;
+      const pad = 4;
+      let area = 0;
+      for (const b of obs) {
+        const ox = Math.min(bx + w / 2 + pad, b.x1) - Math.max(bx - w / 2 - pad, b.x0);
+        const oy = Math.min(by + h / 2 + pad, b.y1) - Math.max(by - h / 2 - pad, b.y0);
+        if (ox > 0 && oy > 0) area += ox * oy;
+      }
+      return area;
+    };
+    let best = null;
+    let bestArea = Infinity;
     for (const [dx, dy] of cands) {
       const bx = mx + dx;
       const by = my + dy;
-      if (!hit(bx, by, gx, gy) && !hit(bx, by, ax, ay)) return { dx, dy };
+      if (hit(bx, by, gx, gy) || hit(bx, by, ax, ay)) continue;
+      const ov = obsOverlap(bx, by);
+      if (ov === 0) return { dx, dy };
+      if (ov < bestArea) { bestArea = ov; best = [dx, dy]; }
     }
-    return { dx: 0, dy: -(r + h) * 2 };
+    return best ? { dx: best[0], dy: best[1] } : { dx: 0, dy: -(r + h) * 2 };
   }
 
   // Deterministic flake burst: initial velocities (px/s) from a seed; positions under 420 px/s² gravity.
@@ -252,7 +279,31 @@
       const mx = Number(label.getAttribute('x'));
       const my = Number(label.getAttribute('y'));
       const w = label.textContent.length * 15 * 0.58;
-      const off = placeArcLabel({ gx: guess.x * s, gy: guess.y * s, ax: ans.x * s, ay: ans.y * s, mx: mx * s, my: my * s, w, h: 18, r: 14 });
+      const obstacles = [];
+      if (this.svg && this.svg.createSVGPoint && this.svg.getScreenCTM) {
+        const ctm = this.svg.getScreenCTM();
+        if (ctm) {
+          const pt = this.svg.createSVGPoint();
+          pt.x = mx * this.camera.k + this.camera.x;
+          pt.y = my * this.camera.k + this.camera.y;
+          const mc = pt.matrixTransform(ctm);
+          const ox = mc.x - mx * s;
+          const oy = mc.y - my * s;
+          const layers = [this._id('layer-cities'), this._id('layer-labels')];
+          for (const lay of layers) {
+            if (!lay || (lay.classList && lay.classList.contains('is-hidden'))) continue;
+            for (const tag of lay.id === 'layer-cities' ? ['text', 'circle'] : ['text']) {
+              lay.querySelectorAll(tag).forEach((el) => {
+                const br = el.getBoundingClientRect();
+                if (br.width > 0 && br.height > 0) {
+                  obstacles.push({ x0: br.left - ox, y0: br.top - oy, x1: br.right - ox, y1: br.bottom - oy });
+                }
+              });
+            }
+          }
+        }
+      }
+      const off = placeArcLabel({ gx: guess.x * s, gy: guess.y * s, ax: ans.x * s, ay: ans.y * s, mx: mx * s, my: my * s, w, h: 18, r: 14, obstacles });
       label.removeAttribute('dy');
       label.setAttribute('dominant-baseline', 'middle');
       label.setAttribute('x', (mx + off.dx / s).toFixed(3));

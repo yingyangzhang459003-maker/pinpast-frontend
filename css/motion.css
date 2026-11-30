@@ -150,7 +150,7 @@ body.is-timelapse .era-bar, body.is-timelapse .tl-entry, body.is-timelapse .year
 @media (prefers-reduced-motion: reduce) {
   #layer-polities.is-fading-in, .polity.is-stage-focus, .polity.is-answer-pulse, .year-badge.is-flip .year-badge-in { animation: none; }
   .polity, #layer-relief { transition: none; }
-  .gc-arc { animation: none; stroke-dashoffset: 0; }
+  .gc-arc { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 
 /* ---------- V2A-2: ?render=1 offline video hook (js/render_hook.js) ---------- */

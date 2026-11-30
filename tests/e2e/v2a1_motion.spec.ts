@@ -223,9 +223,11 @@ test('far miss: no seal, no flakes; distance label is moved off both pins', asyn
   await page.waitForTimeout(900);
   expect(await page.locator('.fx-seal, canvas.fx-flakes').count()).toBe(0);
   await expect(page.locator('.arc-label.is-placed')).toHaveCount(1);
-  const clear = await page.evaluate(() => {
+  const check = await page.evaluate(() => {
+    const arc = document.querySelector('path.gc-arc')!;
+    const acs = getComputedStyle(arc);
     const lab = document.querySelector('.arc-label')!.getBoundingClientRect();
-    return [...document.querySelectorAll('#layer-quiz .pin')].every((p) => {
+    const pinClear = [...document.querySelectorAll('#layer-quiz .pin')].every((p) => {
       const r = p.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
@@ -233,6 +235,15 @@ test('far miss: no seal, no flakes; distance label is moved off both pins', asyn
       const qy = Math.max(lab.top, Math.min(cy, lab.bottom));
       return Math.hypot(qx - cx, qy - cy) >= r.width / 2 - 1;
     });
+    const cityClear = [...document.querySelectorAll('#layer-cities text')].every((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return true;
+      return lab.right < r.left || lab.left > r.right || lab.bottom < r.top || lab.top > r.bottom;
+    });
+    return { vectorEffect: acs.vectorEffect, dasharray: acs.strokeDasharray, pinClear, cityClear };
   });
-  expect(clear).toBe(true);
+  expect(check.vectorEffect).toBe('none');
+  expect(check.dasharray).toBe('none');
+  expect(check.pinClear).toBe(true);
+  expect(check.cityClear).toBe(true);
 });

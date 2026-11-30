@@ -23,6 +23,7 @@ function trackMedia(page: Page) {
 }
 
 test('B1 film: poster only before click, play → ended → Replay; Skip stops it', async ({ page }) => {
+  test.setTimeout(60_000);
   const hits = trackMedia(page);
   await page.goto('/');
   await waitReady(page);
@@ -38,8 +39,8 @@ test('B1 film: poster only before click, play → ended → Replay; Skip stops i
   await page.locator('#film-play').click();
   await expect(card).toHaveAttribute('data-state', /playing|ended/);
   expect(hits.length).toBeGreaterThan(0);
-  // The smoke clip in media/ is short; the full 11 s clip ends the same way.
-  await expect(card).toHaveAttribute('data-state', 'ended', { timeout: 20_000 });
+  // Full 30 s montage ends within 45 s; Skip stops playback cleanly.
+  await expect(card).toHaveAttribute('data-state', 'ended', { timeout: 45_000 });
   await expect(page.locator('#film-replay')).toHaveText(c('tour.finale.clip_replay'));
   await page.locator('#film-replay').click();
   await expect(card).toHaveAttribute('data-state', /playing|ended/);
@@ -48,6 +49,27 @@ test('B1 film: poster only before click, play → ended → Replay; Skip stops i
     await expect(card).toHaveAttribute('data-state', 'skipped');
     await expect(page.locator('#film-poster')).toBeVisible();
   }
+});
+
+test('B1 home film: poster only on /, click plays unmuted when SFX unmuted, mute toggle switches audio', async ({ page }) => {
+  const hits = trackMedia(page);
+  await page.goto('/');
+  await waitReady(page);
+  const card = page.locator('#home-film');
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('data-state', 'poster');
+  await expect(page.locator('#home-film-video')).toHaveAttribute('preload', 'none');
+  expect(hits).toEqual([]);
+  await page.evaluate(() => { (HTMLMediaElement.prototype as any).play = function () { return Promise.resolve(); }; });
+  await page.locator('#home-film-play').click();
+  await expect(card).toHaveAttribute('data-state', 'playing');
+  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await page.locator('#home-film-mute').click();
+  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  await page.locator('#home-film-mute').click();
+  expect(await page.locator('#home-film-video').evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+  await page.locator('#home-film-skip').click();
+  await expect(card).toHaveAttribute('data-state', 'skipped');
 });
 
 test('B1 film: Skip button is shown while playing', async ({ page }) => {

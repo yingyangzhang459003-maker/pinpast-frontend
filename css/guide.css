@@ -142,6 +142,11 @@ body[data-mode="page"] #layer-labels, body[data-mode="page"] #layer-cities { dis
 .tour-coach { font-weight: 600; color: var(--vermilion); }
 .tour-bridge { font-style: italic; color: var(--text-secondary); }
 .tour-finale { margin: 8px 0 16px; padding: 12px; border: 1px solid var(--hairline); border-radius: var(--corner-radius); background: rgba(198, 149, 43, 0.08); }
+.tour-film { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: var(--corner-radius); background: rgba(243, 238, 228, 0.72); }
+.film-title { font: 700 14px/1.3 var(--serif-stack); margin-bottom: 8px; color: var(--text-main); }
+.film-poster, .film-video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; display: block; object-fit: cover; background: var(--land-fill); border: 1px solid var(--hairline); }
+.film-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; }
+.film-caption { margin: 4px 0 0; }
 .tour-next { display: flex; flex-direction: column; gap: 8px; }
 .tour-next .btn { width: 100%; }
 
