@@ -77,6 +77,111 @@
      "rome"
     ]
    }
+  },
+  {
+   "slug": "city-rome",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-012",
+    "fx-013",
+    "fx-014",
+    "fx-015",
+    "fx-016"
+   ],
+   "meta": {
+    "title": "City Blitz: Rome (1471-1870)",
+    "subtitle": "5 stops in Rome, 1471 to 1870.",
+    "intro": "Pin five landmarks in Rome in time order. Land each one within 50 km to keep your streak flame lit.",
+    "cities": [
+     "rome"
+    ]
+   }
+  },
+  {
+   "slug": "city-florence",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-017",
+    "fx-018",
+    "fx-019",
+    "fx-020",
+    "fx-021"
+   ],
+   "meta": {
+    "title": "City Blitz: Florence (1321-1865)",
+    "subtitle": "5 stops in Florence, 1321 to 1865.",
+    "intro": "Pin five landmarks in Florence in time order. Land each one within 50 km to keep your streak flame lit.",
+    "cities": [
+     "florence"
+    ]
+   }
+  },
+  {
+   "slug": "city-venice",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-022",
+    "fx-023",
+    "fx-024",
+    "fx-025",
+    "fx-026"
+   ],
+   "meta": {
+    "title": "City Blitz: Venice (1424-1868)",
+    "subtitle": "5 stops in Venice, 1424 to 1868.",
+    "intro": "Pin five landmarks in Venice in time order. Land each one within 50 km to keep your streak flame lit.",
+    "cities": [
+     "venice"
+    ]
+   }
+  },
+  {
+   "slug": "city-south",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-027",
+    "fx-028",
+    "fx-029",
+    "fx-030",
+    "fx-031"
+   ],
+   "meta": {
+    "title": "City Blitz: Naples & Palermo (1325-1848)",
+    "subtitle": "5 stops in Naples and Palermo, 1325 to 1848.",
+    "intro": "Pin five landmarks in Naples and Palermo in time order. Land each one within 50 km to keep your streak flame lit.",
+    "cities": [
+     "naples",
+     "palermo"
+    ]
+   }
+  },
+  {
+   "slug": "city-north",
+   "free": true,
+   "sku": null,
+   "items": [
+    "fx-032",
+    "fx-033",
+    "fx-034",
+    "fx-035",
+    "fx-036"
+   ],
+   "meta": {
+    "title": "City Blitz: Milan to Siena (1386-1796)",
+    "subtitle": "5 stops across Milan, Siena, Turin, Genoa and Bologna, 1386 to 1796.",
+    "intro": "Pin five landmarks across Milan, Siena, Turin, Genoa and Bologna in time order. Land each one within 50 km to keep your streak flame lit.",
+    "cities": [
+     "milan",
+     "siena",
+     "turin",
+     "genoa",
+     "bologna"
+    ]
+   }
   }
  ]
 }

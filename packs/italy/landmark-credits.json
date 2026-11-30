@@ -3,6 +3,96 @@
  "source": "Wikimedia Commons API imageinfo/extmetadata",
  "checked": "2026-11-30",
  "landmarks": {
+  "Q1052171": {
+   "local_path": "/img/landmarks/Q1052171.webp",
+   "landmark_name": "Ca' Rezzonico",
+   "item_qids": [
+    "Q1052171"
+   ],
+   "warmup": false,
+   "commons_file": "Ca' Rezzonico (Venice).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Ca%27_Rezzonico_(Venice).jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 425,
+   "bytes": 54786,
+   "webp_quality": 60,
+   "checked": "2026-11-30"
+  },
+  "Q1061229": {
+   "local_path": "/img/landmarks/Q1061229.webp",
+   "landmark_name": "piazza del Campo",
+   "item_qids": [
+    "Q940390"
+   ],
+   "warmup": false,
+   "commons_file": "Il campo view from torre.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Il_campo_view_from_torre.jpg",
+   "author": "Mark Sehnert",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Il_campo_view_from_torre.jpg",
+   "width": 640,
+   "height": 480,
+   "bytes": 53080,
+   "webp_quality": 68,
+   "checked": "2026-11-30"
+  },
+  "Q10855544": {
+   "local_path": "/img/landmarks/Q10855544.webp",
+   "landmark_name": "Galleria dell'Accademia",
+   "item_qids": [
+    "Q10855544"
+   ],
+   "warmup": false,
+   "commons_file": "Florence 13 09 07 817000.jpeg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Florence_13_09_07_817000.jpeg",
+   "author": "Robot8A",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 54568,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q1114231": {
+   "local_path": "/img/landmarks/Q1114231.webp",
+   "landmark_name": "Fontana della Barcaccia",
+   "item_qids": [
+    "Q1114231"
+   ],
+   "warmup": false,
+   "commons_file": "Barcaccia e scalinata.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Barcaccia_e_scalinata.jpg",
+   "author": "WikiRomaWiki",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 535,
+   "height": 480,
+   "bytes": 50440,
+   "webp_quality": 52,
+   "checked": "2026-11-30"
+  },
+  "Q1126723": {
+   "local_path": "/img/landmarks/Q1126723.webp",
+   "landmark_name": "Villa Farnesina",
+   "item_qids": [
+    "Q1126723"
+   ],
+   "warmup": false,
+   "commons_file": "Βίλα Φαρνεζίνα 2025-10-12 6129.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:%CE%92%CE%AF%CE%BB%CE%B1_%CE%A6%CE%B1%CF%81%CE%BD%CE%B5%CE%B6%CE%AF%CE%BD%CE%B1_2025-10-12_6129.jpg",
+   "author": "C messier",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 480,
+   "height": 360,
+   "bytes": 48268,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
   "Q12512": {
    "local_path": "/img/landmarks/Q12512.webp",
    "landmark_name": "St. Peter's Basilica",
@@ -18,6 +108,24 @@
    "width": 640,
    "height": 334,
    "bytes": 39880,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q1338582": {
+   "local_path": "/img/landmarks/Q1338582.webp",
+   "landmark_name": "Porta Pia",
+   "item_qids": [
+    "Q2604547"
+   ],
+   "warmup": false,
+   "commons_file": "Porta Pia - internal side.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Porta_Pia_-_internal_side.jpg",
+   "author": "Monticiano",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 521,
+   "height": 480,
+   "bytes": 32434,
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
@@ -39,6 +147,43 @@
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
+  "Q1478407": {
+   "local_path": "/img/landmarks/Q1478407.webp",
+   "landmark_name": "Palermo Cathedral",
+   "item_qids": [
+    "Q2708273"
+   ],
+   "warmup": false,
+   "commons_file": "Palermo Cathedral BW 2025-04-29 11-57-44.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palermo_Cathedral_BW_2025-04-29_11-57-44.jpg",
+   "author": "Berthold Werner",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 304,
+   "bytes": 37792,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q150066": {
+   "local_path": "/img/landmarks/Q150066.webp",
+   "landmark_name": "Pinacoteca di Brera",
+   "item_qids": [
+    "Q1195035",
+    "Q546297"
+   ],
+   "warmup": false,
+   "commons_file": "Milan - Pinacothèque de Brera - Cour intérieure.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Milan_-_Pinacoth%C3%A8que_de_Brera_-_Cour_int%C3%A9rieure.jpg",
+   "author": "Jean-Christophe BENOIST",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "width": 640,
+   "height": 426,
+   "bytes": 51254,
+   "webp_quality": 52,
+   "checked": "2026-11-30"
+  },
   "Q15124814": {
    "local_path": "/img/landmarks/Q15124814.webp",
    "landmark_name": "Piazza di Spagna",
@@ -55,6 +200,42 @@
    "height": 480,
    "bytes": 51482,
    "webp_quality": 60,
+   "checked": "2026-11-30"
+  },
+  "Q1546906": {
+   "local_path": "/img/landmarks/Q1546906.webp",
+   "landmark_name": "Ca' Foscari University of Venice",
+   "item_qids": [
+    "Q1546906"
+   ],
+   "warmup": false,
+   "commons_file": "(Venice) Ca' Foscari.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:(Venice)_Ca%27_Foscari.jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 487,
+   "height": 480,
+   "bytes": 53714,
+   "webp_quality": 60,
+   "checked": "2026-11-30"
+  },
+  "Q1641504": {
+   "local_path": "/img/landmarks/Q1641504.webp",
+   "landmark_name": "University of Palermo",
+   "item_qids": [
+    "Q1641504"
+   ],
+   "warmup": false,
+   "commons_file": "Facoltà di Architettura a Palermo.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Facolt%C3%A0_di_Architettura_a_Palermo.jpg",
+   "author": "Archipenzolo",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 33874,
+   "webp_quality": 80,
    "checked": "2026-11-30"
   },
   "Q18068": {
@@ -112,6 +293,114 @@
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
+  "Q19826": {
+   "local_path": "/img/landmarks/Q19826.webp",
+   "landmark_name": "Palazzo Madama and Casaforte degli Acaja, Turin",
+   "item_qids": [
+    "Q836963"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Madama (Torino).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Madama_(Torino).jpg",
+   "author": "Federico Spadaro",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 46672,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q19829": {
+   "local_path": "/img/landmarks/Q19829.webp",
+   "landmark_name": "Palazzo Carignano",
+   "item_qids": [
+    "Q3922436"
+   ],
+   "warmup": false,
+   "commons_file": "Torino Palazzo Carignano Esterno 1.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Torino_Palazzo_Carignano_Esterno_1.jpg",
+   "author": "Zairon",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 480,
+   "height": 324,
+   "bytes": 52344,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q2034331": {
+   "local_path": "/img/landmarks/Q2034331.webp",
+   "landmark_name": "Palazzo Rosso",
+   "item_qids": [
+    "Q2034331"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo rosso 00.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_rosso_00.JPG",
+   "author": "sailko",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 360,
+   "height": 480,
+   "bytes": 37560,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q2047548": {
+   "local_path": "/img/landmarks/Q2047548.webp",
+   "landmark_name": "Palazzo Chigi",
+   "item_qids": [
+    "Q2047548"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Chigi - esterno.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Chigi_-_esterno.jpg",
+   "author": "DellaGherardesca",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "width": 640,
+   "height": 433,
+   "bytes": 44522,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q2047566": {
+   "local_path": "/img/landmarks/Q2047566.webp",
+   "landmark_name": "Doge's Palace",
+   "item_qids": [
+    "Q2047566"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Ducale piazza Matteotti 2.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_piazza_Matteotti_2.JPG",
+   "author": "Piergiulio90",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 46370,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q2094778": {
+   "local_path": "/img/landmarks/Q2094778.webp",
+   "landmark_name": "Villa Castello",
+   "item_qids": [
+    "Q338489"
+   ],
+   "warmup": false,
+   "commons_file": "Villa Castello Florence Apr 2008 (37).JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Villa_Castello_Florence_Apr_2008_(37).JPG",
+   "author": "Gryffindor",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 434,
+   "bytes": 49308,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
   "Q217527": {
    "local_path": "/img/landmarks/Q217527.webp",
    "landmark_name": "Piazza San Marco",
@@ -148,6 +437,42 @@
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
+  "Q241410": {
+   "local_path": "/img/landmarks/Q241410.webp",
+   "landmark_name": "San Francesco di Paola",
+   "item_qids": [
+    "Q241410"
+   ],
+   "warmup": false,
+   "commons_file": "San Francesco di Paola (Naples) exterior.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:San_Francesco_di_Paola_(Naples)_exterior.jpg",
+   "author": "PaestumPaestum",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "width": 640,
+   "height": 265,
+   "bytes": 29138,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q2517648": {
+   "local_path": "/img/landmarks/Q2517648.webp",
+   "landmark_name": "Palazzo Corsini",
+   "item_qids": [
+    "Q137500576"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Corsini rear entrance angle AvL.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Corsini_rear_entrance_angle_AvL.JPG",
+   "author": "AlexanderVanLoon",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 427,
+   "bytes": 50656,
+   "webp_quality": 60,
+   "checked": "2026-11-30"
+  },
   "Q271928": {
    "local_path": "/img/landmarks/Q271928.webp",
    "landmark_name": "Palazzo Vecchio",
@@ -165,6 +490,25 @@
    "height": 480,
    "bytes": 35230,
    "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q290549": {
+   "local_path": "/img/landmarks/Q290549.webp",
+   "landmark_name": "Museo di Capodimonte",
+   "item_qids": [
+    "Q1192570",
+    "Q2247406"
+   ],
+   "warmup": false,
+   "commons_file": "Reggia di Capodimonte 1.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Reggia_di_Capodimonte_1.JPG",
+   "author": "Mentnafunangann",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 53734,
+   "webp_quality": 68,
    "checked": "2026-11-30"
   },
   "Q29286": {
@@ -201,6 +545,24 @@
    "height": 480,
    "bytes": 47738,
    "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q303001": {
+   "local_path": "/img/landmarks/Q303001.webp",
+   "landmark_name": "Janiculum",
+   "item_qids": [
+    "Q1072140"
+   ],
+   "warmup": false,
+   "commons_file": "Monteverde tempio di Iside 2873.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Monteverde_tempio_di_Iside_2873.JPG",
+   "author": "Lalupa",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "width": 640,
+   "height": 480,
+   "bytes": 53620,
+   "webp_quality": 52,
    "checked": "2026-11-30"
   },
   "Q333906": {
@@ -368,6 +730,42 @@
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
+  "Q533269": {
+   "local_path": "/img/landmarks/Q533269.webp",
+   "landmark_name": "Palazzo San Giorgio",
+   "item_qids": [
+    "Q806209"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo San Giorgio, Genoa.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_San_Giorgio,_Genoa.jpg",
+   "author": "Luca Galli from Torino, Italy",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 53184,
+   "webp_quality": 68,
+   "checked": "2026-11-30"
+  },
+  "Q533680": {
+   "local_path": "/img/landmarks/Q533680.webp",
+   "landmark_name": "Santa Maria dei Miracoli, Venice",
+   "item_qids": [
+    "Q533680"
+   ],
+   "warmup": false,
+   "commons_file": "Santa Maria dei Miracoli (facciata).jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_dei_Miracoli_(facciata).jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 319,
+   "height": 480,
+   "bytes": 37040,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
   "Q5471": {
    "local_path": "/img/landmarks/Q5471.webp",
    "landmark_name": "La Scala",
@@ -384,6 +782,24 @@
    "width": 640,
    "height": 333,
    "bytes": 46846,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q593321": {
+   "local_path": "/img/landmarks/Q593321.webp",
+   "landmark_name": "University of Genoa",
+   "item_qids": [
+    "Q593321"
+   ],
+   "warmup": false,
+   "commons_file": "GE Facolta Lettere.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:GE_Facolta_Lettere.jpg",
+   "author": "Microsoikos at Italian Wikipedia",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:GE_Facolta_Lettere.jpg",
+   "width": 640,
+   "height": 480,
+   "bytes": 47430,
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
@@ -405,6 +821,42 @@
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
+  "Q638283": {
+   "local_path": "/img/landmarks/Q638283.webp",
+   "landmark_name": "San Luigi dei Francesi",
+   "item_qids": [
+    "Q638283"
+   ],
+   "warmup": false,
+   "commons_file": "Église San Luigi Francesi - Rome (IT62) - 2021-08-28 - 2.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_San_Luigi_Francesi_-_Rome_(IT62)_-_2021-08-28_-_2.jpg",
+   "author": "Chabe01",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 477,
+   "height": 480,
+   "bytes": 44644,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q685940": {
+   "local_path": "/img/landmarks/Q685940.webp",
+   "landmark_name": "Basilica of the Holy Cross in Jerusalem",
+   "item_qids": [
+    "Q685940"
+   ],
+   "warmup": false,
+   "commons_file": "Santa croce di gerusalemme at Night.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Santa_croce_di_gerusalemme_at_Night.jpg",
+   "author": "Livioandronico2013",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 558,
+   "height": 480,
+   "bytes": 32908,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
   "Q719794": {
    "local_path": "/img/landmarks/Q719794.webp",
    "landmark_name": "Church of the Gesù",
@@ -420,6 +872,61 @@
    "width": 427,
    "height": 480,
    "bytes": 37454,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q756807": {
+   "local_path": "/img/landmarks/Q756807.webp",
+   "landmark_name": "Ca' Pesaro",
+   "item_qids": [
+    "Q756807"
+   ],
+   "warmup": false,
+   "commons_file": "Ca'Pesaro di Baldassarre Longhena facciata sul Canal Grande.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Ca%27Pesaro_di_Baldassarre_Longhena_facciata_sul_Canal_Grande.jpg",
+   "author": "This Photo was taken by Wolfgang Moroder.  \n\nFeel free to use my photos, but please mention me as the author and send me a  message. \n\n\n\nThis image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate.\n\n\n\nPlease do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 474,
+   "bytes": 53822,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
+  },
+  "Q810103": {
+   "local_path": "/img/landmarks/Q810103.webp",
+   "landmark_name": "San Petronio Basilica",
+   "item_qids": [
+    "Q3623133",
+    "Q86009145"
+   ],
+   "warmup": false,
+   "commons_file": "Bologna italy basilica di San Petronio.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Bologna_italy_basilica_di_San_Petronio.jpg",
+   "author": "No machine-readable author provided. Rnt20 assumed (based on copyright claims).",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Bologna_italy_basilica_di_San_Petronio.jpg",
+   "width": 512,
+   "height": 296,
+   "bytes": 45424,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q820872": {
+   "local_path": "/img/landmarks/Q820872.webp",
+   "landmark_name": "Ca' d'Oro",
+   "item_qids": [
+    "Q820872"
+   ],
+   "warmup": false,
+   "commons_file": "Ca' d'Oro facciata.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Ca%27_d%27Oro_facciata.jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 410,
+   "height": 360,
+   "bytes": 47850,
    "webp_quality": 80,
    "checked": "2026-11-30"
   },
@@ -441,6 +948,42 @@
    "webp_quality": 74,
    "checked": "2026-11-30"
   },
+  "Q823685": {
+   "local_path": "/img/landmarks/Q823685.webp",
+   "landmark_name": "Santa Maria sopra Minerva",
+   "item_qids": [
+    "Q2517983"
+   ],
+   "warmup": false,
+   "commons_file": "Santa Maria sopra Minerva.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_sopra_Minerva.jpg",
+   "author": "Merulana",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 455,
+   "bytes": 27078,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q824997": {
+   "local_path": "/img/landmarks/Q824997.webp",
+   "landmark_name": "piazza del Popolo",
+   "item_qids": [
+    "Q824997"
+   ],
+   "warmup": false,
+   "commons_file": "PIAZZA DEL POPOLO VISTA AEREA.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:PIAZZA_DEL_POPOLO_VISTA_AEREA.jpg",
+   "author": "DellaGherardesca",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 53390,
+   "webp_quality": 52,
+   "checked": "2026-11-30"
+  },
   "Q841506": {
    "local_path": "/img/landmarks/Q841506.webp",
    "landmark_name": "Galleria Borghese",
@@ -458,7 +1001,263 @@
    "bytes": 39754,
    "webp_quality": 80,
    "checked": "2026-11-30"
+  },
+  "Q848072": {
+   "local_path": "/img/landmarks/Q15124814.webp",
+   "commons_file": "Scalinata della Trinità dei Monti.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Scalinata_della_Trinit%C3%A0_dei_Monti.jpg",
+   "author": "Hugo DK",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 638,
+   "height": 480,
+   "bytes": 51482,
+   "checked": "2026-11-30",
+   "landmark_name": "Spanish Steps",
+   "item_qids": [
+    "Q6682302"
+   ],
+   "warmup": false,
+   "alias_of": "Q15124814"
+  },
+  "Q848386": {
+   "local_path": "/img/landmarks/Q848386.webp",
+   "landmark_name": "Palazzo Farnese",
+   "item_qids": [
+    "Q848386"
+   ],
+   "warmup": false,
+   "commons_file": "Palais Farnese.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palais_Farnese.jpg",
+   "author": "Myrabella",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 53354,
+   "webp_quality": 68,
+   "checked": "2026-11-30"
+  },
+  "Q859732": {
+   "local_path": "/img/landmarks/Q859732.webp",
+   "landmark_name": "Certosa di San Martino",
+   "item_qids": [
+    "Q859732"
+   ],
+   "warmup": false,
+   "commons_file": "Certosa di San Martino from Sant'Elmo.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Certosa_di_San_Martino_from_Sant%27Elmo.jpg",
+   "author": "Pinotto992",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Certosa_di_San_Martino_from_Sant%27Elmo.jpg",
+   "width": 360,
+   "height": 480,
+   "bytes": 30634,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q860816": {
+   "local_path": "/img/landmarks/Q860816.webp",
+   "landmark_name": "Orsanmichele",
+   "item_qids": [
+    "Q860816"
+   ],
+   "warmup": false,
+   "commons_file": "La chiesa di Orsanmichele, detta anticamente anche chiesa di San Michele in Orto.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:La_chiesa_di_Orsanmichele,_detta_anticamente_anche_chiesa_di_San_Michele_in_Orto.jpg",
+   "author": "Guido Castelli66",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 360,
+   "height": 480,
+   "bytes": 50650,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q863593": {
+   "local_path": "/img/landmarks/Q863593.webp",
+   "landmark_name": "Santa Maria della Vittoria",
+   "item_qids": [
+    "Q863593"
+   ],
+   "warmup": false,
+   "commons_file": "Santa Maria della Vittoria in Rome - Front.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Santa_Maria_della_Vittoria_in_Rome_-_Front.jpg",
+   "author": "Architas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 337,
+   "height": 480,
+   "bytes": 25720,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q867329": {
+   "local_path": "/img/landmarks/Q867329.webp",
+   "landmark_name": "Saint Charles at the Four Fountains",
+   "item_qids": [
+    "Q867329"
+   ],
+   "warmup": false,
+   "commons_file": "San Carlo alle Quattro Fontane - Front.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:San_Carlo_alle_Quattro_Fontane_-_Front.jpg",
+   "author": "Architas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 334,
+   "height": 480,
+   "bytes": 37732,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q907964": {
+   "local_path": "/img/landmarks/Q907964.webp",
+   "landmark_name": "Palazzo Grassi",
+   "item_qids": [
+    "Q907964"
+   ],
+   "warmup": false,
+   "commons_file": "Palais Grassi.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palais_Grassi.jpg",
+   "author": "Didier Descouens",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 423,
+   "bytes": 52040,
+   "webp_quality": 68,
+   "checked": "2026-11-30"
+  },
+  "Q911047": {
+   "local_path": "/img/landmarks/Q911047.webp",
+   "landmark_name": "Palazzo Medici Riccardi",
+   "item_qids": [
+    "Q806191"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Medici Riccardi.JPG",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Medici_Riccardi.JPG",
+   "author": "Sailko",
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "width": 502,
+   "height": 480,
+   "bytes": 51092,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q913058": {
+   "local_path": "/img/landmarks/Q913058.webp",
+   "landmark_name": "Vasari Corridor",
+   "item_qids": [
+    "Q913058"
+   ],
+   "warmup": false,
+   "commons_file": "Vasari corridor and Ponte Vecchio seen from the Uffizi.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Vasari_corridor_and_Ponte_Vecchio_seen_from_the_Uffizi.jpg",
+   "author": "Armin Kleiner",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "width": 640,
+   "height": 480,
+   "bytes": 47312,
+   "webp_quality": 80,
+   "checked": "2026-11-30"
+  },
+  "Q925549": {
+   "local_path": "/img/landmarks/Q925549.webp",
+   "landmark_name": "Palazzo Salimbeni",
+   "item_qids": [
+    "Q46730"
+   ],
+   "warmup": false,
+   "commons_file": "Palazzo Salimbeni, Siena, Headquarters of Monte dei Paschi di Siena, the worlds oldest surviving bank.jpg",
+   "commons_page": "https://commons.wikimedia.org/wiki/File:Palazzo_Salimbeni,_Siena,_Headquarters_of_Monte_dei_Paschi_di_Siena,_the_worlds_oldest_surviving_bank.jpg",
+   "author": ". Ray in Manila",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "width": 480,
+   "height": 317,
+   "bytes": 48052,
+   "webp_quality": 74,
+   "checked": "2026-11-30"
   }
+ },
+ "items": {
+  "itv-00576": "Q2517648",
+  "itv-02943": "Q2943",
+  "itv-04547": "Q1338582",
+  "itv-05471": "Q5471",
+  "itv-06191": "Q911047",
+  "itv-06209": "Q533269",
+  "itv-07317": "Q5471",
+  "itv-07964": "Q907964",
+  "itv-08273": "Q1478407",
+  "itv-09145": "Q810103",
+  "itv-13058": "Q913058",
+  "itv-14231": "Q1114231",
+  "itv-16438": "Q51175",
+  "itv-17983": "Q823685",
+  "itv-18068": "Q18068",
+  "itv-19794": "Q719794",
+  "itv-20872": "Q820872",
+  "itv-20887": "Q820887",
+  "itv-22436": "Q19829",
+  "itv-23133": "Q810103",
+  "itv-23164": "Q18068",
+  "itv-23942": "Q223942",
+  "itv-24814": "Q15124814",
+  "itv-24997": "Q824997",
+  "itv-26723": "Q1126723",
+  "itv-27875": "Q51252",
+  "itv-28284": "Q531979",
+  "itv-28491": "Q628491",
+  "itv-31719": "Q271928",
+  "itv-33680": "Q533680",
+  "itv-33906": "Q333906",
+  "itv-34331": "Q2034331",
+  "itv-35085": "Q388448",
+  "itv-35242": "Q12512",
+  "itv-36963": "Q19826",
+  "itv-37576": "Q217527",
+  "itv-38283": "Q638283",
+  "itv-38489": "Q2094778",
+  "itv-40390": "Q1061229",
+  "itv-41410": "Q241410",
+  "itv-41504": "Q1641504",
+  "itv-43332": "Q43332",
+  "itv-45093": "Q145093",
+  "itv-46297": "Q150066",
+  "itv-46730": "Q925549",
+  "itv-46906": "Q1546906",
+  "itv-47406": "Q290549",
+  "itv-47548": "Q2047548",
+  "itv-47566": "Q2047566",
+  "itv-48386": "Q848386",
+  "itv-48501": "Q29286",
+  "itv-51105": "Q338330",
+  "itv-51175": "Q51175",
+  "itv-51252": "Q51252",
+  "itv-52171": "Q1052171",
+  "itv-52789": "Q841506",
+  "itv-55544": "Q10855544",
+  "itv-56807": "Q756807",
+  "itv-59732": "Q859732",
+  "itv-60816": "Q860816",
+  "itv-63593": "Q863593",
+  "itv-65627": "Q486382",
+  "itv-67329": "Q867329",
+  "itv-72140": "Q303001",
+  "itv-72874": "Q191739",
+  "itv-82302": "Q848072",
+  "itv-85940": "Q685940",
+  "itv-88448": "Q388448",
+  "itv-89883": "Q189883",
+  "itv-92570": "Q290549",
+  "itv-92673": "Q271928",
+  "itv-93321": "Q593321",
+  "itv-95035": "Q150066",
+  "itv-99911": "Q499911"
  },
  "skipped": []
 }

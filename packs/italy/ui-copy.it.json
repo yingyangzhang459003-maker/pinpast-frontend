@@ -455,5 +455,35 @@
     "row_tpl_other": "La tua sfida {code}: {n} nuove partite ({wins} battuti, {losses} ti hanno superato)",
     "open_btn": "Apri classifica",
     "dismiss_btn": "Ignora"
+  },
+  "blitz": {
+    "title": "Blitz in città",
+    "sub": "Percorsi gratuiti di 5 tappe, una città alla volta.",
+    "rounds_badge": "5 tappe",
+    "played_tpl": "Giocato: {score}",
+    "new_badge": "Nuovo",
+    "list_label": "Percorsi Blitz in città",
+    "name": {
+      "rome": "Roma",
+      "florence": "Firenze",
+      "venice": "Venezia",
+      "south": "Napoli e Palermo",
+      "north": "Da Milano a Siena"
+    },
+    "theme": {
+      "rome": "1471–1870 · Dai Musei Capitolini a Porta Pia",
+      "florence": "1321–1865 · Dall'Università al Bargello",
+      "venice": "1424–1868 · Dalla Ca' d'Oro a Ca' Foscari",
+      "south": "1325–1848 · Dalla Certosa di San Martino alla Cattedrale di Palermo",
+      "north": "1386–1796 · Dal Duomo di Milano a San Petronio"
+    }
+  },
+  "streak": {
+    "flame_tpl": "Serie x{n}",
+    "aria_tpl": "{n} puntine di fila entro 50 km"
+  },
+  "reveal": {
+    "era_tpl": "{year} · {place}",
+    "photo_alt_tpl": "Foto di {place}"
   }
 }

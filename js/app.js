@@ -112,6 +112,26 @@
       return this._loadDuel().then((D) => D[fn](this, ...args)).catch(() => null);
     }
 
+    // V4 CP5: reveal extras for every mode (landmark photo card + display-only streak flame), lazy like duel.js.
+    _loadRevealFx() {
+      if (root.PP_REVEAL) return Promise.resolve(root.PP_REVEAL);
+      if (!this._revealLoading) {
+        this._revealLoading = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = '/js/reveal_fx.js';
+          s.async = true;
+          s.onload = () => resolve(root.PP_REVEAL);
+          s.onerror = () => { this._revealLoading = null; reject(new Error('reveal_fx')); };
+          document.head.appendChild(s);
+        });
+      }
+      return this._revealLoading;
+    }
+
+    _revealFx(q, reveal) {
+      return this._loadRevealFx().then((R) => R.onReveal(this, q, reveal)).catch(() => null);
+    }
+
     _duelInbox(seq) {
       root.PP_API.get('/api/me/challenges').then((r) => {
         if (r && r.total_unseen > 0 && seq === this._routeSeq) return this._duel('renderInbox', r);

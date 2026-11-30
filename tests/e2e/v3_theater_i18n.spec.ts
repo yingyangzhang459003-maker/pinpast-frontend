@@ -5,7 +5,9 @@ import { resetBackend, waitReady, tapGeo, isMobile, ROOT } from './helpers';
 
 const ZH_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'packs/italy/ui-copy.zh.json'), 'utf8'));
 const POLITY_NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'packs/italy/polity-names.json'), 'utf8')).names as Record<string, Record<string, string>>;
-const SHOT_DIR = String.raw`C:\Users\12395\.gemini\antigravity\brain\3a70be2b-3687-4ad7-b71c-06e5b93f2e39\scratch\v3-verify`;
+const SHOT_DIR = process.env.V3_SHOTS_DIR || '';
+const saveShot = (page: Page, name: string) =>
+  SHOT_DIR ? page.screenshot({ path: path.join(SHOT_DIR, name) }) : Promise.resolve();
 
 const V3_STOPS = [
   { qid: 'Q189883', itemId: 'itv-89883', year: 1340, lm: 'Q189883', polityEn: 'Republic of Venice', tfig: '01_venice_doge.webp', fig: '01_venice_doge.webp' },
@@ -48,7 +50,7 @@ function attachGuards(page: Page) {
 
 test.beforeEach(async ({ request }) => {
   await resetBackend(request);
-  fs.mkdirSync(SHOT_DIR, { recursive: true });
+  if (SHOT_DIR) fs.mkdirSync(SHOT_DIR, { recursive: true });
 });
 
 test('/zh/ locale: localized map labels, switcher zh->de->en, film auto-pop once with .zh.vtt and #film-modal-tour entry', async ({ page }, info) => {
@@ -66,7 +68,7 @@ test('/zh/ locale: localized map labels, switcher zh->de->en, film auto-pop once
   const track = page.locator('#film-modal-video track[kind="subtitles"]');
   await expect(track).toHaveAttribute('srclang', 'zh');
   await expect(track).toHaveAttribute('src', '/media/italy-1861-climax.zh.vtt');
-  if (!isMobile(info)) await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-film-zh.png') });
+  if (!isMobile(info)) await saveShot(page, 'desktop-film-zh.png');
 
   // Dismiss via close stays on /zh/ Home (does not enter the tour).
   await page.locator('#film-modal-close').click();
@@ -80,7 +82,7 @@ test('/zh/ locale: localized map labels, switcher zh->de->en, film auto-pop once
   const mapLabels = await page.locator('#layer-labels .polity-label').allTextContents();
   expect(mapLabels).toContain(POLITY_NAMES['Republic of Venice'].zh);
   expect(mapLabels).toContain(POLITY_NAMES['Papal States'].zh);
-  await page.screenshot({ path: path.join(SHOT_DIR, `${prefix}-home-zh.png`) });
+  await saveShot(page, `${prefix}-home-zh.png`);
 
   // 2) Reload /zh/ in same browser storage does not auto-pop film modal.
   await page.reload();
@@ -134,7 +136,7 @@ test('Story Theater 5-stop V3 arc on /zh/q/italy-warmup: transitions, figurines,
       await expect(figImg).toHaveAttribute('src', `/img/figurines/${s.tfig}`);
       await expect.poll(async () => figImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
       if (i === 2) {
-        await page.screenshot({ path: path.join(SHOT_DIR, `${prefix}-theater-transition-zh.png`) });
+        await saveShot(page, `${prefix}-theater-transition-zh.png`);
       }
       if (i === 1) {
         await page.locator('#pp-theater-skip').click();
@@ -180,13 +182,13 @@ test('Story Theater 5-stop V3 arc on /zh/q/italy-warmup: transitions, figurines,
 
     await expect(rb.locator('.pp-ribbon-dot.is-done')).toHaveCount(i + 1);
     if (i === 0) {
-      await page.screenshot({ path: path.join(SHOT_DIR, `${prefix}-reveal-zh.png`) });
+      await saveShot(page, `${prefix}-reveal-zh.png`);
     }
     await page.locator('#btn-next').click();
   }
 
   await expect(page.locator('#tour-finale')).toBeVisible();
-  if (!isMobile(info)) await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-finale-zh.png') });
+  if (!isMobile(info)) await saveShot(page, 'desktop-finale-zh.png');
   g.assertClean();
 });
 

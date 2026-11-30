@@ -455,5 +455,35 @@
     "row_tpl_other": "Your challenge {code}: {n} new finishes (you beat {wins}, {losses} beat you)",
     "open_btn": "Open scoreboard",
     "dismiss_btn": "Dismiss"
+  },
+  "blitz": {
+    "title": "City Blitz",
+    "sub": "Free 5-stop routes, one city at a time.",
+    "rounds_badge": "5 stops",
+    "played_tpl": "Played: {score}",
+    "new_badge": "New",
+    "list_label": "City Blitz routes",
+    "name": {
+      "rome": "Rome",
+      "florence": "Florence",
+      "venice": "Venice",
+      "south": "Naples & Palermo",
+      "north": "Milan to Siena"
+    },
+    "theme": {
+      "rome": "1471–1870 · Capitoline Museums to Porta Pia",
+      "florence": "1321–1865 · University to Bargello",
+      "venice": "1424–1868 · Ca' d'Oro to Ca' Foscari",
+      "south": "1325–1848 · Certosa di San Martino to Palermo Cathedral",
+      "north": "1386–1796 · Milan Cathedral to San Petronio"
+    }
+  },
+  "streak": {
+    "flame_tpl": "{n}x streak",
+    "aria_tpl": "{n} pins in a row within 50 km"
+  },
+  "reveal": {
+    "era_tpl": "{year} · {place}",
+    "photo_alt_tpl": "Photo of {place}"
   }
 }

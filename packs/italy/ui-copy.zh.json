@@ -455,5 +455,35 @@
     "row_tpl_other": "你的挑战 {code}：新增 {n} 人完成（累计你赢 {wins} 人，{losses} 人超过你）",
     "open_btn": "查看挑战榜",
     "dismiss_btn": "忽略"
+  },
+  "blitz": {
+    "title": "城市闪击",
+    "sub": "免费 5 站短线，一次一座城。",
+    "rounds_badge": "5 题",
+    "played_tpl": "已玩：{score} 分",
+    "new_badge": "未玩",
+    "list_label": "城市闪击路线",
+    "name": {
+      "rome": "罗马",
+      "florence": "佛罗伦萨",
+      "venice": "威尼斯",
+      "south": "那不勒斯与巴勒莫",
+      "north": "米兰到锡耶纳"
+    },
+    "theme": {
+      "rome": "1471–1870 · 卡比托利欧博物馆到庇亚门",
+      "florence": "1321–1865 · 佛罗伦萨大学到巴杰罗美术馆",
+      "venice": "1424–1868 · 黄金宫到威尼斯大学",
+      "south": "1325–1848 · 圣玛蒂诺修道院到巴勒莫主教座堂",
+      "north": "1386–1796 · 米兰主教座堂到圣白托略大殿"
+    }
+  },
+  "streak": {
+    "flame_tpl": "{n} 连击",
+    "aria_tpl": "连续 {n} 题落在 50 公里内"
+  },
+  "reveal": {
+    "era_tpl": "{year} · {place}",
+    "photo_alt_tpl": "{place} 的照片"
   }
 }

@@ -455,5 +455,35 @@
     "row_tpl_other": "Votre défi {code} : {n} nouvelles parties ({wins} battus, {losses} vous ont dépassé)",
     "open_btn": "Voir le classement",
     "dismiss_btn": "Ignorer"
+  },
+  "blitz": {
+    "title": "Blitz urbain",
+    "sub": "Parcours gratuits de 5 étapes, une ville à la fois.",
+    "rounds_badge": "5 étapes",
+    "played_tpl": "Joué : {score}",
+    "new_badge": "Nouveau",
+    "list_label": "Parcours Blitz urbain",
+    "name": {
+      "rome": "Rome",
+      "florence": "Florence",
+      "venice": "Venise",
+      "south": "Naples et Palerme",
+      "north": "De Milan à Sienne"
+    },
+    "theme": {
+      "rome": "1471–1870 · Des musées du Capitole à la Porta Pia",
+      "florence": "1321–1865 · De l'université au Bargello",
+      "venice": "1424–1868 · De la Ca' d'Oro à la Ca' Foscari",
+      "south": "1325–1848 · De la chartreuse Saint-Martin à la cathédrale de Palerme",
+      "north": "1386–1796 · Du Dôme de Milan à San Petronio"
+    }
+  },
+  "streak": {
+    "flame_tpl": "Série x{n}",
+    "aria_tpl": "{n} épingles d'affilée à moins de 50 km"
+  },
+  "reveal": {
+    "era_tpl": "{year} · {place}",
+    "photo_alt_tpl": "Photo : {place}"
   }
 }

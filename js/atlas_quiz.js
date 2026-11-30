@@ -96,6 +96,7 @@
       this._syncChallengeScrubberState(true);
       if (o.challengeCode && typeof this._duel === 'function') this._duel('startRun', this.challenge);
       window.PP_PACK.prefetch(this.challenge.items.map((i) => i.year));
+      if (typeof this._loadRevealFx === 'function') this._loadRevealFx().catch(() => {});
       this.presentChallengeRound();
     }
 
@@ -360,6 +361,8 @@
         this.renderCard(reveal.card, { itemId: reveal.item_id, allowMap: false }),
         h('div', { class: 'play-actions' }, next));
       if (typeof this._tourAfterReveal === 'function') this._tourAfterReveal(q.idx, reveal);
+      // V4 CP5: landmark photo card (all modes) + display-only streak flame; the score above is untouched.
+      if (typeof this._revealFx === 'function') this._revealFx(q, reveal);
       next.focus({ preventScroll: true });
     }
 
@@ -476,6 +479,8 @@
         q.kind === 'daily' && res.streak ? h('p', { id: 'result-streak' }, t('result.streak_tpl', { n: res.streak.cur })) : null,
         res.ranked === false ? h('p', { class: 'small muted' }, t('result.unranked_note')) : null,
         h('div', { class: 'result-actions secondary-row' }, share, poster)));
+      // V4 CP5: remember finished City Blitz routes locally (Home badges, "Next duel" rotation), before the rematch card reads it.
+      if (q.kind === 'quest' && /^city-/.test(q.slug || '') && typeof this._duel === 'function') this._duel('saveBlitzRun', q, res);
       if (q.code && typeof this._duel === 'function') this._duel('renderResult', q, res);
       if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
       if (typeof this._syncMapChrome === 'function') this._syncMapChrome();

@@ -64,3 +64,10 @@ body[data-mode="play"] .pp-ribbon, body[data-mode="tour"] .pp-ribbon { display: 
   .pp-ribbon-fill { transition: none; }
   .polity.is-theater-pulse { animation: none; }
 }
+
+/* V4 CP5 hot-streak flame (display only; js/reveal_fx.js). No pulse under prefers-reduced-motion. */
+.streak-flame { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: #fff1df; color: #9a3a10; font-weight: 700; font-size: 13px; border: 1px solid #f0b37e; white-space: nowrap; }
+.streak-flame.lv-4, .streak-flame.lv-5 { background: #ffe0c4; border-color: #e0782c; }
+.streak-flame.is-pulse { animation: pp-flame 900ms ease-out 1; }
+@keyframes pp-flame { 0% { transform: scale(.7); opacity: 0; } 55% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .streak-flame.is-pulse { animation: none; } }

@@ -30,3 +30,15 @@
 .home-inbox .inbox-row:first-of-type { border-top: 0; }
 @media (max-width: 900px) { .duel-hud { top: 50px; left: 10px; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ghost-arc.is-drawn { animation: none; } }
+/* V4 CP5 City Blitz list (Home). Rows are full-width links, at least 44 px tall, no horizontal overflow at 390 px. */
+.home-blitz h2 { margin: 0 0 2px; }
+.blitz-sub { margin: 0 0 8px; }
+.blitz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.blitz-city { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name meta" "theme meta"; align-items: center; column-gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule, #d9cbb0); border-radius: 10px; text-decoration: none; color: inherit; box-sizing: border-box; max-width: 100%; }
+.blitz-city:hover, .blitz-city:focus-visible { border-color: var(--accent, #9a3a10); }
+.blitz-name { grid-area: name; font-weight: 700; overflow-wrap: anywhere; }
+.blitz-theme { grid-area: theme; color: var(--text-muted, #6b5d4b); overflow-wrap: anywhere; }
+.blitz-meta { grid-area: meta; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12px; white-space: nowrap; }
+.blitz-rounds { color: var(--text-muted, #6b5d4b); }
+.blitz-badge { padding: 1px 8px; border-radius: 999px; background: #efe6d4; }
+.blitz-badge.is-played { background: #e3efe0; color: #2f6b3a; font-weight: 600; }

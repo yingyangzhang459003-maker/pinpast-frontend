@@ -24,7 +24,8 @@ rows.push(`first screen: index.html + ${refs.length} assets = ${first} B (limit 
 if (first > LIMITS.first) failures.push(`first screen ${first} B > ${LIMITS.first} B`);
 // V2A-2: js/recap_video.js (Export 15s Video) and js/render_hook.js (?render=1) are lazy too.
 // V4 CP4: js/duel.js + css/duel.css (friend duels) are injected on demand by app.js / duel.js.
-const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'js/duel.js', 'css/duel.css', 'data/italy/relief.webp'];
+// V4 CP5: js/reveal_fx.js (landmark card + streak flame) is injected on demand by app.js (_loadRevealFx).
+const LAZY = ['js/timelapse.js', 'js/recap_video.js', 'js/render_hook.js', 'js/duel.js', 'css/duel.css', 'js/reveal_fx.js', 'data/italy/relief.webp'];
 const LAZY_LIMIT = { js: LIMITS.js, css: 8 * KB, webp: 256 * KB };
 for (const rel of LAZY) {
   const ext = rel.split('.').pop();
@@ -50,7 +51,7 @@ for (const rel of ['media/italy-1861-climax.mp4', 'media/italy-1861-climax.webm'
 }
 // V3 CP3 story theater: landmark photos / figurines are created on demand only, never referenced by index.html.
 // Each img/landmarks/*.webp <= 55 KB and <= 640 px wide (width from the VP8 / VP8L / VP8X header).
-for (const dir of ['img/landmarks/', 'img/figurines/']) if (html.includes(dir)) failures.push(`index.html references ${dir}`);
+for (const dir of ['img/landmarks/', 'img/figurines/', 'landmark-credits.json']) if (html.includes(dir)) failures.push(`index.html references ${dir}`);
 function webpWidth(buf) {
   if (buf.length < 30 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') return null;
   const chunk = buf.toString('ascii', 12, 16);

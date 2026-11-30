@@ -154,6 +154,36 @@
       "free": false,
       "sku": "pass_italy",
       "rounds": 5
+    },
+    {
+      "slug": "city-rome",
+      "free": true,
+      "sku": null,
+      "rounds": 5
+    },
+    {
+      "slug": "city-florence",
+      "free": true,
+      "sku": null,
+      "rounds": 5
+    },
+    {
+      "slug": "city-venice",
+      "free": true,
+      "sku": null,
+      "rounds": 5
+    },
+    {
+      "slug": "city-south",
+      "free": true,
+      "sku": null,
+      "rounds": 5
+    },
+    {
+      "slug": "city-north",
+      "free": true,
+      "sku": null,
+      "rounds": 5
     }
   ],
   "skus": {

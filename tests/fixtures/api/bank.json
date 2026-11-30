@@ -331,6 +331,781 @@
     ],
     "map_link": "/italy?y=1477&lat=45.4384&lng=10.9916&z=4"
    }
+  },
+  {
+   "item_id": "fx-012",
+   "year": 1471,
+   "date_precision": "year",
+   "clue": "Fixture clue 12 (test data, not a real question): a City Blitz stop placed in 1471.",
+   "answer": {
+    "lat": 41.8931,
+    "lng": 12.4828
+   },
+   "atlas": false,
+   "card": {
+    "year": 1471,
+    "what": "Fixture card 12: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Capitoline Museums.",
+    "landmark": {
+     "name": "Capitoline Museums",
+     "qid": "Q333906",
+     "lat": 41.8931,
+     "lng": 12.4828
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1471&lat=41.8931&lng=12.4828&z=4"
+   }
+  },
+  {
+   "item_id": "fx-013",
+   "year": 1568,
+   "date_precision": "year",
+   "clue": "Fixture clue 13 (test data, not a real question): a City Blitz stop placed in 1568.",
+   "answer": {
+    "lat": 41.8958,
+    "lng": 12.4797
+   },
+   "atlas": false,
+   "card": {
+    "year": 1568,
+    "what": "Fixture card 13: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Church of the Gesù.",
+    "landmark": {
+     "name": "Church of the Gesù",
+     "qid": "Q719794",
+     "lat": 41.8958,
+     "lng": 12.4797
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1568&lat=41.8958&lng=12.4797&z=4"
+   }
+  },
+  {
+   "item_id": "fx-014",
+   "year": 1638,
+   "date_precision": "year",
+   "clue": "Fixture clue 14 (test data, not a real question): a City Blitz stop placed in 1638.",
+   "answer": {
+    "lat": 41.9018,
+    "lng": 12.4907
+   },
+   "atlas": false,
+   "card": {
+    "year": 1638,
+    "what": "Fixture card 14: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Saint Charles at the Four Fountains.",
+    "landmark": {
+     "name": "Saint Charles at the Four Fountains",
+     "qid": "Q867329",
+     "lat": 41.9018,
+     "lng": 12.4907
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1638&lat=41.9018&lng=12.4907&z=4"
+   }
+  },
+  {
+   "item_id": "fx-015",
+   "year": 1725,
+   "date_precision": "year",
+   "clue": "Fixture clue 15 (test data, not a real question): a City Blitz stop placed in 1725.",
+   "answer": {
+    "lat": 41.9061,
+    "lng": 12.4828
+   },
+   "atlas": false,
+   "card": {
+    "year": 1725,
+    "what": "Fixture card 15: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Spanish Steps.",
+    "landmark": {
+     "name": "Spanish Steps",
+     "qid": "Q848072",
+     "lat": 41.9061,
+     "lng": 12.4828
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1725&lat=41.9061&lng=12.4828&z=4"
+   }
+  },
+  {
+   "item_id": "fx-016",
+   "year": 1870,
+   "date_precision": "year",
+   "clue": "Fixture clue 16 (test data, not a real question): a City Blitz stop placed in 1870.",
+   "answer": {
+    "lat": 41.9093,
+    "lng": 12.5013
+   },
+   "atlas": false,
+   "card": {
+    "year": 1870,
+    "what": "Fixture card 16: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Porta Pia.",
+    "landmark": {
+     "name": "Porta Pia",
+     "qid": "Q1338582",
+     "lat": 41.9093,
+     "lng": 12.5013
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1870&lat=41.9093&lng=12.5013&z=4"
+   }
+  },
+  {
+   "item_id": "fx-017",
+   "year": 1321,
+   "date_precision": "year",
+   "clue": "Fixture clue 17 (test data, not a real question): a City Blitz stop placed in 1321.",
+   "answer": {
+    "lat": 43.7778,
+    "lng": 11.2595
+   },
+   "atlas": false,
+   "card": {
+    "year": 1321,
+    "what": "Fixture card 17: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: University of Florence.",
+    "landmark": {
+     "name": "University of Florence",
+     "qid": "Q820887",
+     "lat": 43.7778,
+     "lng": 11.2595
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1321&lat=43.7778&lng=11.2595&z=4"
+   }
+  },
+  {
+   "item_id": "fx-018",
+   "year": 1458,
+   "date_precision": "year",
+   "clue": "Fixture clue 18 (test data, not a real question): a City Blitz stop placed in 1458.",
+   "answer": {
+    "lat": 43.7743,
+    "lng": 11.2494
+   },
+   "atlas": false,
+   "card": {
+    "year": 1458,
+    "what": "Fixture card 18: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Basilica of Santa Maria Novella.",
+    "landmark": {
+     "name": "Basilica of Santa Maria Novella",
+     "qid": "Q51175",
+     "lat": 43.7743,
+     "lng": 11.2494
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1458&lat=43.7743&lng=11.2494&z=4"
+   }
+  },
+  {
+   "item_id": "fx-019",
+   "year": 1560,
+   "date_precision": "year",
+   "clue": "Fixture clue 19 (test data, not a real question): a City Blitz stop placed in 1560.",
+   "answer": {
+    "lat": 43.7683,
+    "lng": 11.2553
+   },
+   "atlas": false,
+   "card": {
+    "year": 1560,
+    "what": "Fixture card 19: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Uffizi Gallery.",
+    "landmark": {
+     "name": "Uffizi Gallery",
+     "qid": "Q51252",
+     "lat": 43.7683,
+     "lng": 11.2553
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1560&lat=43.7683&lng=11.2553&z=4"
+   }
+  },
+  {
+   "item_id": "fx-020",
+   "year": 1784,
+   "date_precision": "year",
+   "clue": "Fixture clue 20 (test data, not a real question): a City Blitz stop placed in 1784.",
+   "answer": {
+    "lat": 43.7769,
+    "lng": 11.2589
+   },
+   "atlas": false,
+   "card": {
+    "year": 1784,
+    "what": "Fixture card 20: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Galleria dell'Accademia.",
+    "landmark": {
+     "name": "Galleria dell'Accademia",
+     "qid": "Q10855544",
+     "lat": 43.7769,
+     "lng": 11.2589
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1784&lat=43.7769&lng=11.2589&z=4"
+   }
+  },
+  {
+   "item_id": "fx-021",
+   "year": 1865,
+   "date_precision": "year",
+   "clue": "Fixture clue 21 (test data, not a real question): a City Blitz stop placed in 1865.",
+   "answer": {
+    "lat": 43.7704,
+    "lng": 11.258
+   },
+   "atlas": false,
+   "card": {
+    "year": 1865,
+    "what": "Fixture card 21: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Bargello National Museum.",
+    "landmark": {
+     "name": "Bargello National Museum",
+     "qid": "Q388448",
+     "lat": 43.7704,
+     "lng": 11.258
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1865&lat=43.7704&lng=11.258&z=4"
+   }
+  },
+  {
+   "item_id": "fx-022",
+   "year": 1424,
+   "date_precision": "year",
+   "clue": "Fixture clue 22 (test data, not a real question): a City Blitz stop placed in 1424.",
+   "answer": {
+    "lat": 45.4406,
+    "lng": 12.3339
+   },
+   "atlas": false,
+   "card": {
+    "year": 1424,
+    "what": "Fixture card 22: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Ca' d'Oro.",
+    "landmark": {
+     "name": "Ca' d'Oro",
+     "qid": "Q820872",
+     "lat": 45.4406,
+     "lng": 12.3339
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1424&lat=45.4406&lng=12.3339&z=4"
+   }
+  },
+  {
+   "item_id": "fx-023",
+   "year": 1573,
+   "date_precision": "year",
+   "clue": "Fixture clue 23 (test data, not a real question): a City Blitz stop placed in 1573.",
+   "answer": {
+    "lat": 45.4311,
+    "lng": 12.3281
+   },
+   "atlas": false,
+   "card": {
+    "year": 1573,
+    "what": "Fixture card 23: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Gallerie dell'Accademia.",
+    "landmark": {
+     "name": "Gallerie dell'Accademia",
+     "qid": "Q338330",
+     "lat": 45.4311,
+     "lng": 12.3281
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1573&lat=45.4311&lng=12.3281&z=4"
+   }
+  },
+  {
+   "item_id": "fx-024",
+   "year": 1667,
+   "date_precision": "year",
+   "clue": "Fixture clue 24 (test data, not a real question): a City Blitz stop placed in 1667.",
+   "answer": {
+    "lat": 45.4341,
+    "lng": 12.3244
+   },
+   "atlas": false,
+   "card": {
+    "year": 1667,
+    "what": "Fixture card 24: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Ca' Rezzonico.",
+    "landmark": {
+     "name": "Ca' Rezzonico",
+     "qid": "Q1052171",
+     "lat": 45.4341,
+     "lng": 12.3244
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1667&lat=45.4341&lng=12.3244&z=4"
+   }
+  },
+  {
+   "item_id": "fx-025",
+   "year": 1772,
+   "date_precision": "year",
+   "clue": "Fixture clue 25 (test data, not a real question): a City Blitz stop placed in 1772.",
+   "answer": {
+    "lat": 45.4338,
+    "lng": 12.3279
+   },
+   "atlas": false,
+   "card": {
+    "year": 1772,
+    "what": "Fixture card 25: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Palazzo Grassi.",
+    "landmark": {
+     "name": "Palazzo Grassi",
+     "qid": "Q907964",
+     "lat": 45.4338,
+     "lng": 12.3279
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1772&lat=45.4338&lng=12.3279&z=4"
+   }
+  },
+  {
+   "item_id": "fx-026",
+   "year": 1868,
+   "date_precision": "year",
+   "clue": "Fixture clue 26 (test data, not a real question): a City Blitz stop placed in 1868.",
+   "answer": {
+    "lat": 45.4345,
+    "lng": 12.3266
+   },
+   "atlas": false,
+   "card": {
+    "year": 1868,
+    "what": "Fixture card 26: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Ca' Foscari University of Venice.",
+    "landmark": {
+     "name": "Ca' Foscari University of Venice",
+     "qid": "Q1546906",
+     "lat": 45.4345,
+     "lng": 12.3266
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1868&lat=45.4345&lng=12.3266&z=4"
+   }
+  },
+  {
+   "item_id": "fx-027",
+   "year": 1325,
+   "date_precision": "year",
+   "clue": "Fixture clue 27 (test data, not a real question): a City Blitz stop placed in 1325.",
+   "answer": {
+    "lat": 40.8434,
+    "lng": 14.2411
+   },
+   "atlas": false,
+   "card": {
+    "year": 1325,
+    "what": "Fixture card 27: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Certosa di San Martino.",
+    "landmark": {
+     "name": "Certosa di San Martino",
+     "qid": "Q859732",
+     "lat": 40.8434,
+     "lng": 14.2411
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1325&lat=40.8434&lng=14.2411&z=4"
+   }
+  },
+  {
+   "item_id": "fx-028",
+   "year": 1568,
+   "date_precision": "year",
+   "clue": "Fixture clue 28 (test data, not a real question): a City Blitz stop placed in 1568.",
+   "answer": {
+    "lat": 40.867,
+    "lng": 14.2503
+   },
+   "atlas": false,
+   "card": {
+    "year": 1568,
+    "what": "Fixture card 28: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Museo di Capodimonte.",
+    "landmark": {
+     "name": "Museo di Capodimonte",
+     "qid": "Q290549",
+     "lat": 40.867,
+     "lng": 14.2503
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1568&lat=40.867&lng=14.2503&z=4"
+   }
+  },
+  {
+   "item_id": "fx-029",
+   "year": 1737,
+   "date_precision": "year",
+   "clue": "Fixture clue 29 (test data, not a real question): a City Blitz stop placed in 1737.",
+   "answer": {
+    "lat": 40.8374,
+    "lng": 14.2497
+   },
+   "atlas": false,
+   "card": {
+    "year": 1737,
+    "what": "Fixture card 29: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Teatro di San Carlo.",
+    "landmark": {
+     "name": "Teatro di San Carlo",
+     "qid": "Q628491",
+     "lat": 40.8374,
+     "lng": 14.2497
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1737&lat=40.8374&lng=14.2497&z=4"
+   }
+  },
+  {
+   "item_id": "fx-030",
+   "year": 1806,
+   "date_precision": "year",
+   "clue": "Fixture clue 30 (test data, not a real question): a City Blitz stop placed in 1806.",
+   "answer": {
+    "lat": 38.1177,
+    "lng": 13.3701
+   },
+   "atlas": false,
+   "card": {
+    "year": 1806,
+    "what": "Fixture card 30: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: University of Palermo.",
+    "landmark": {
+     "name": "University of Palermo",
+     "qid": "Q1641504",
+     "lat": 38.1177,
+     "lng": 13.3701
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1806&lat=38.1177&lng=13.3701&z=4"
+   }
+  },
+  {
+   "item_id": "fx-031",
+   "year": 1848,
+   "date_precision": "year",
+   "clue": "Fixture clue 31 (test data, not a real question): a City Blitz stop placed in 1848.",
+   "answer": {
+    "lat": 38.1144,
+    "lng": 13.3561
+   },
+   "atlas": false,
+   "card": {
+    "year": 1848,
+    "what": "Fixture card 31: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Palermo Cathedral.",
+    "landmark": {
+     "name": "Palermo Cathedral",
+     "qid": "Q1478407",
+     "lat": 38.1144,
+     "lng": 13.3561
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1848&lat=38.1144&lng=13.3561&z=4"
+   }
+  },
+  {
+   "item_id": "fx-032",
+   "year": 1386,
+   "date_precision": "year",
+   "clue": "Fixture clue 32 (test data, not a real question): a City Blitz stop placed in 1386.",
+   "answer": {
+    "lat": 45.464,
+    "lng": 9.1906
+   },
+   "atlas": false,
+   "card": {
+    "year": 1386,
+    "what": "Fixture card 32: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Milan Cathedral.",
+    "landmark": {
+     "name": "Milan Cathedral",
+     "qid": "Q18068",
+     "lat": 45.464,
+     "lng": 9.1906
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1386&lat=45.464&lng=9.1906&z=4"
+   }
+  },
+  {
+   "item_id": "fx-033",
+   "year": 1472,
+   "date_precision": "year",
+   "clue": "Fixture clue 33 (test data, not a real question): a City Blitz stop placed in 1472.",
+   "answer": {
+    "lat": 43.3214,
+    "lng": 11.3308
+   },
+   "atlas": false,
+   "card": {
+    "year": 1472,
+    "what": "Fixture card 33: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Palazzo Salimbeni.",
+    "landmark": {
+     "name": "Palazzo Salimbeni",
+     "qid": "Q925549",
+     "lat": 43.3214,
+     "lng": 11.3308
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1472&lat=43.3214&lng=11.3308&z=4"
+   }
+  },
+  {
+   "item_id": "fx-034",
+   "year": 1559,
+   "date_precision": "year",
+   "clue": "Fixture clue 34 (test data, not a real question): a City Blitz stop placed in 1559.",
+   "answer": {
+    "lat": 45.0709,
+    "lng": 7.6858
+   },
+   "atlas": false,
+   "card": {
+    "year": 1559,
+    "what": "Fixture card 34: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Palazzo Madama and Casaforte degli Acaja, Turin.",
+    "landmark": {
+     "name": "Palazzo Madama and Casaforte degli Acaja, Turin",
+     "qid": "Q19826",
+     "lat": 45.0709,
+     "lng": 7.6858
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1559&lat=45.0709&lng=7.6858&z=4"
+   }
+  },
+  {
+   "item_id": "fx-035",
+   "year": 1677,
+   "date_precision": "year",
+   "clue": "Fixture clue 35 (test data, not a real question): a City Blitz stop placed in 1677.",
+   "answer": {
+    "lat": 44.4113,
+    "lng": 8.9321
+   },
+   "atlas": false,
+   "card": {
+    "year": 1677,
+    "what": "Fixture card 35: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: Palazzo Rosso.",
+    "landmark": {
+     "name": "Palazzo Rosso",
+     "qid": "Q2034331",
+     "lat": 44.4113,
+     "lng": 8.9321
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1677&lat=44.4113&lng=8.9321&z=4"
+   }
+  },
+  {
+   "item_id": "fx-036",
+   "year": 1796,
+   "date_precision": "year",
+   "clue": "Fixture clue 36 (test data, not a real question): a City Blitz stop placed in 1796.",
+   "answer": {
+    "lat": 44.4934,
+    "lng": 11.3433
+   },
+   "atlas": false,
+   "card": {
+    "year": 1796,
+    "what": "Fixture card 36: placeholder text for automated tests only. Real cards come from the verified bank.",
+    "polity": null,
+    "polity_feature": null,
+    "now": "Today: San Petronio Basilica.",
+    "landmark": {
+     "name": "San Petronio Basilica",
+     "qid": "Q810103",
+     "lat": 44.4934,
+     "lng": 11.3433
+    },
+    "sources": [
+     {
+      "kind": "wikidata",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+     }
+    ],
+    "map_link": "/italy?y=1796&lat=44.4934&lng=11.3433&z=4"
+   }
   }
  ]
 }

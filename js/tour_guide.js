@@ -130,6 +130,8 @@
         captionKey: 'tour.finale.clip_caption',
       });
       view.append(focus, homeFilm, more);
+      // V4 CP5: City Blitz list right under the main CTA (lazy duel.js; free 5-stop city routes).
+      if (typeof this._duel === 'function') this._duel('renderCityList');
       const reduce = Boolean(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
       const isRender = /[?&]render=1(?:&|$)/.test(root.location ? root.location.search : '');
       // V3 CP3: the film pops only on the very first visit (pp.film.seen); the home film card stays for rewatching.

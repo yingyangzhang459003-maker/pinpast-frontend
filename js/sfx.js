@@ -4,6 +4,7 @@
  *   pin    220 Hz sine, fast decay ~80 ms (pin lands)
  *   seal   80 Hz thump + short noise ~180 ms (wax seal on a close hit)
  *   reel   low-passed noise bed for the timelapse (start / stop)
+ *   chime  V4 CP5 streak flame: soft sine, one pentatonic step higher per streak level
  * The AudioContext is created on the first user gesture only. Default on at about -18 dB; the mute
  * toggle (top-right map tools) is stored in localStorage.
  * New file (not upstream code). GPL-3.0, see LICENSE.
@@ -77,7 +78,14 @@
     return src;
   }
 
-  function play(kind) {
+  // V4 CP5 streak chime: a soft sine on a rising pentatonic step (2x = C5 ... 5x = A5).
+  const CHIME_HZ = [523.25, 587.33, 659.25, 783.99, 880];
+  function chimeHz(step) {
+    const i = Math.min(CHIME_HZ.length - 1, Math.max(0, (Math.floor(Number(step)) || 2) - 2));
+    return CHIME_HZ[i];
+  }
+
+  function play(kind, step) {
     if (!unlocked || isMuted()) return false;
     const c = ensure();
     if (!c || c.state !== 'running') return false;
@@ -127,6 +135,14 @@
       o.start(t0);
       o.stop(t0 + 0.2);
       n.start(t0, 0.2, 0.07);
+    } else if (kind === 'chime') {
+      const o = c.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(chimeHz(step), t0);
+      o.connect(out);
+      env(out, 0.01, 0.32, 0.35);
+      o.start(t0);
+      o.stop(t0 + 0.36);
     } else return false;
     setTimeout(() => out.disconnect(), 400);
     return true;
@@ -161,7 +177,7 @@
     } catch (_) {}
   }
 
-  const PP_SFX = { KEY, MASTER_DB, dbToGain, envelope, isMuted, setMuted, unlock, play, startReel, stopReel };
+  const PP_SFX = { KEY, MASTER_DB, CHIME_HZ, chimeHz, dbToGain, envelope, isMuted, setMuted, unlock, play, startReel, stopReel };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_SFX;
   if (typeof window === 'undefined') return;
   root.PP_SFX = PP_SFX;

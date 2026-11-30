@@ -2,6 +2,8 @@
  * V4 CP4 friend duels: challenger ghost pin + round verdict during a /c/{code} run, a target-score HUD pill,
  * social proof + podium on the challenge landing, a rematch card on the result page, and the Home challenger
  * inbox. Injected on demand by app.js (_loadDuel); never referenced by index.html. css/duel.css is injected here.
+ * V4 CP5: the Home "City Blitz" list (5 free 5-stop city routes) and the "Next duel" rotation through the
+ * routes not played yet (local record pp.blitz, merged with the server's played_total), then Daily / Warmup.
  * The challenger's coordinates arrive only after your own guess is scored (POST /api/guess ghost); the HUD shows
  * the target score only, never a location.
  * New file (not upstream code). GPL-3.0, see LICENSE.
@@ -97,8 +99,60 @@
     });
   }
 
-  function nextDuelPath(dailyPlayed) {
+  // ---------- V4 CP5 City Blitz ----------
+  const BLITZ = Object.freeze(['rome', 'florence', 'venice', 'south', 'north'].map((k) => Object.freeze({ key: k, slug: `city-${k}` })));
+  const BLITZ_KEY = 'pp.blitz';
+  const isBlitzSlug = (slug) => BLITZ.some((b) => b.slug === slug);
+
+  // { slug: total } of finished City Blitz routes; junk in storage reads as empty.
+  function readBlitz(storage) {
+    try {
+      const raw = storage && storage.getItem(BLITZ_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      const out = {};
+      for (const b of BLITZ) if (obj && Number.isFinite(Number(obj[b.slug])) && obj[b.slug] !== null) out[b.slug] = Math.round(Number(obj[b.slug]));
+      return out;
+    } catch (_) { return {}; }
+  }
+
+  function saveBlitz(storage, slug, total) {
+    if (!isBlitzSlug(slug) || !Number.isFinite(Number(total))) return readBlitz(storage);
+    const rec = readBlitz(storage);
+    rec[slug] = Math.round(Number(total));
+    try { if (storage) storage.setItem(BLITZ_KEY, JSON.stringify(rec)); } catch (_) {}
+    return rec;
+  }
+
+  // Next unplayed route in list order, starting after `current` (wrapping); null when all five are played.
+  function nextCitySlug(record, current) {
+    const rec = record || {};
+    const start = BLITZ.findIndex((b) => b.slug === current);
+    for (let i = 1; i <= BLITZ.length; i++) {
+      const b = BLITZ[(start + i + BLITZ.length) % BLITZ.length];
+      if (b.slug !== current && !(b.slug in rec)) return b.slug;
+    }
+    return null;
+  }
+
+  // "Next duel": an unplayed City Blitz route first (when a record is known), then today's Daily, then the Warmup.
+  function nextDuelPath(dailyPlayed, record, current) {
+    if (record) {
+      const city = nextCitySlug(record, current);
+      if (city) return `/q/${city}`;
+    }
     return dailyPlayed ? '/q/italy-warmup' : '/daily';
+  }
+
+  // Rows for the Home list: local record merged with /api/quests played_total (server wins when present).
+  function blitzRows(record, quests) {
+    const server = {};
+    for (const q of (quests && Array.isArray(quests.quests) ? quests.quests : [])) {
+      if (q && isBlitzSlug(q.slug) && q.played_total !== null && q.played_total !== undefined) server[q.slug] = Number(q.played_total);
+    }
+    return BLITZ.map((b) => {
+      const v = b.slug in server ? server[b.slug] : (record || {})[b.slug];
+      return { key: b.key, slug: b.slug, played: v === undefined ? null : v };
+    });
   }
 
   function reducedMotion() {
@@ -232,8 +286,11 @@
     const copy = app.h('button', { type: 'button', class: 'btn primary', id: 'duel-copy' }, t('duel.copy_btn'));
     copy.addEventListener('click', () => copyText(app, text));
     const todayDaily = q.kind === 'daily' && q.date === app.playDate();
-    const next = app.h('a', { href: nextDuelPath(todayDaily), 'data-route': '', class: 'btn secondary', id: 'duel-next' }, t('duel.next_btn'));
-    if (!todayDaily && root.PP_API) {
+    const record = readBlitz(storageOf());
+    if (q.kind === 'quest' && isBlitzSlug(q.slug)) record[q.slug] = res.total;
+    const current = q.kind === 'quest' ? q.slug : null;
+    const next = app.h('a', { href: nextDuelPath(todayDaily, record, current), 'data-route': '', class: 'btn secondary', id: 'duel-next' }, t('duel.next_btn'));
+    if (!todayDaily && !nextCitySlug(record, current) && root.PP_API) {
       root.PP_API.get('/api/daily', { pack: app.pack.id, d: app.playDate() })
         .then((run) => { if (run && run.played) next.setAttribute('href', nextDuelPath(true)); })
         .catch(() => {});
@@ -247,6 +304,53 @@
     const anchor = result.querySelector('.cal-box') || row;
     if (anchor && anchor.parentNode === result) result.insertBefore(card, anchor.nextSibling);
     else result.append(card);
+    return card;
+  }
+
+  function storageOf() {
+    try { return root.localStorage || null; } catch (_) { return null; }
+  }
+
+  function saveBlitzRun(app, q, res) {
+    if (!q || q.kind !== 'quest' || !res) return null;
+    return saveBlitz(storageOf(), q.slug, res.total);
+  }
+
+  function fillBlitzList(app, list, rows) {
+    list.textContent = '';
+    for (const r of rows) {
+      const badge = r.played === null
+        ? app.h('span', { class: 'blitz-badge is-new' }, t('blitz.new_badge'))
+        : app.h('span', { class: 'blitz-badge is-played', 'data-score': r.played }, t('blitz.played_tpl', { score: r.played }));
+      list.append(app.h('li', {},
+        app.h('a', { href: `/q/${r.slug}`, 'data-route': '', class: 'blitz-city', id: `blitz-${r.key}`, 'data-slug': r.slug, 'data-played': r.played === null ? '0' : '1' },
+          app.h('span', { class: 'blitz-name' }, t(`blitz.name.${r.key}`)),
+          app.h('span', { class: 'blitz-theme small' }, t(`blitz.theme.${r.key}`)),
+          app.h('span', { class: 'blitz-meta' }, app.h('span', { class: 'blitz-rounds' }, t('blitz.rounds_badge')), badge))));
+    }
+  }
+
+  // Home: compact City Blitz list under the main CTA (below the challenger inbox when that is shown).
+  function renderCityList(app) {
+    const view = app._id('view');
+    const home = view && view.querySelector('.panel.home');
+    if (!home || app._id('home-blitz')) return null;
+    ensureCss();
+    const list = app.h('ul', { class: 'blitz-list', 'aria-label': t('blitz.list_label') });
+    const card = app.h('section', { class: 'panel home-blitz', id: 'home-blitz' },
+      app.h('h2', {}, t('blitz.title')), app.h('p', { class: 'small blitz-sub' }, t('blitz.sub')), list);
+    const record = readBlitz(storageOf());
+    fillBlitzList(app, list, blitzRows(record, null));
+    const inbox = app._id('home-inbox');
+    (inbox && inbox.parentNode === home.parentNode ? inbox : home).after(card);
+    if (root.PP_API) {
+      quiet(root.PP_API.get('/api/quests', { pack: app.pack.id }).then((res) => {
+        if (!card.isConnected) return;
+        const rows = blitzRows(record, res);
+        for (const r of rows) if (r.played !== null && record[r.slug] !== r.played) saveBlitz(storageOf(), r.slug, r.played);
+        fillBlitzList(app, list, rows);
+      }));
+    }
     return card;
   }
 
@@ -283,6 +387,7 @@
   const PP_DUEL = {
     NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, inboxSummary, ghostFrameBox,
     proofLine, podium, nextDuelPath, decorateLanding, startRun, onReveal, renderResult, renderInbox,
+    BLITZ, BLITZ_KEY, readBlitz, saveBlitz, nextCitySlug, blitzRows, saveBlitzRun, renderCityList,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_DUEL;
   if (typeof window !== 'undefined') root.PP_DUEL = PP_DUEL;

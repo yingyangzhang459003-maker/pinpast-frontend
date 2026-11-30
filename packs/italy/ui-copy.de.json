@@ -455,5 +455,35 @@
     "row_tpl_other": "Deine Herausforderung {code}: {n} neue Abschlüsse ({wins} besiegt, {losses} waren besser)",
     "open_btn": "Rangliste öffnen",
     "dismiss_btn": "Ausblenden"
+  },
+  "blitz": {
+    "title": "Stadt-Blitz",
+    "sub": "Kostenlose Routen mit 5 Stationen, je eine Stadt.",
+    "rounds_badge": "5 Stationen",
+    "played_tpl": "Gespielt: {score}",
+    "new_badge": "Neu",
+    "list_label": "Stadt-Blitz-Routen",
+    "name": {
+      "rome": "Rom",
+      "florence": "Florenz",
+      "venice": "Venedig",
+      "south": "Neapel & Palermo",
+      "north": "Mailand bis Siena"
+    },
+    "theme": {
+      "rome": "1471–1870 · Kapitolinische Museen bis Porta Pia",
+      "florence": "1321–1865 · Universität bis Bargello",
+      "venice": "1424–1868 · Ca' d'Oro bis Ca' Foscari",
+      "south": "1325–1848 · Certosa di San Martino bis Kathedrale von Palermo",
+      "north": "1386–1796 · Mailänder Dom bis San Petronio"
+    }
+  },
+  "streak": {
+    "flame_tpl": "{n}er-Serie",
+    "aria_tpl": "{n} Pins in Folge unter 50 km"
+  },
+  "reveal": {
+    "era_tpl": "{year} · {place}",
+    "photo_alt_tpl": "Foto: {place}"
   }
 }
