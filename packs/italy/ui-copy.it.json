@@ -333,7 +333,8 @@
     "timelapse_close": "Esci dal timelapse",
     "timelapse_next_era": "Epoca successiva",
     "timelapse_replay": "Rivedi",
-    "timelapse_scrub_label": "Anno del timelapse"
+    "timelapse_scrub_label": "Anno del timelapse",
+    "bubble_blitz_tpl": "Gioca: {name} · {stops}"
   },
   "tour": {
     "title": "Il tour d'Italia in 5 minuti",
@@ -565,9 +566,11 @@
     },
     "passport_share_btn": "Condividi il passaporto",
     "passport_share_tpl": "{who}Passaporto delle città {brand}: {done}/{n} timbri. Inizia il tuo: {url}",
+    "passport_share_full_tpl": "{who}Passaporto delle città {brand} completo ({done}/{n} timbri)! Inizia il tuo: {url}",
     "stamp_replay_tpl": "Rigioca {name} per battere il tuo punteggio",
     "camp_rival_tpl": "{a} contro {b}: una sfida amichevole tra città su questa classifica",
-    "camp_same_tpl": "{a} per entrambi: si viaggia insieme"
+    "camp_same_tpl": "{a} per entrambi: si viaggia insieme",
+    "passport_complete": "Tutti e 6 i timbri raccolti. Passaporto completo."
   },
   "og": {
     "title_tpl": "{who} ha fatto {score} punti su {route}. Tocca a te?",

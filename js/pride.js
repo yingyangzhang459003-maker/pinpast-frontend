@@ -223,6 +223,10 @@
       list.append(app.h('li', { id: `stamp-${r.key}`, 'data-slug': r.slug, 'data-done': r.done ? '1' : '0' }, el));
     }
     card.append(list);
+    // V4 CP16: 6/6 ceremony line + full-passport share copy.
+    const full = rows.length > 0 && done === rows.length;
+    if (card.classList) card.classList.toggle('is-complete', full);
+    if (full) card.append(app.h('p', { class: 'pp-pass-complete', id: 'passport-complete', role: 'status' }, t('pride.passport_complete')));
     // V4 CP14: share only with at least one stamp (no "0 stamps" brag).
     if (done < 1) return;
     card.append(app.h('button', {
@@ -230,7 +234,7 @@
       onclick: async () => {
         const S = root.PP_SHARE;
         const url = `${(app.baseUrl ? app.baseUrl() : '') || ''}${S && S.localPath ? S.localPath('/') : '/'}`;
-        const text = passportShareText(t, { alias: aliasLabel(app._profile), done, n: rows.length, url });
+        const text = passportShareText(t, { alias: aliasLabel(app._profile), done, n: rows.length, url, full });
         const res = S ? await S.share({ text, url }) : 'failed';
         if (res === 'copied' && app.toast) app.toast(t('result.copied'));
       },
@@ -242,9 +246,10 @@
     return ak ? t(ak) : '';
   }
 
-  /** V4 CP14: {who} is "alias · " with a profile title, empty otherwise. */
+  /** V4 CP14: {who} is "alias · " with a profile title, empty otherwise. V4 CP16: o.full (6/6) uses the full-passport copy. */
   function passportShareText(tr, o) {
-    return tr('pride.passport_share_tpl', { who: o.alias ? `${o.alias} · ` : '', done: o.done, n: o.n, url: o.url });
+    const full = Boolean(o.full) && o.n > 0 && o.done === o.n;
+    return tr(full ? 'pride.passport_share_full_tpl' : 'pride.passport_share_tpl', { who: o.alias ? `${o.alias} · ` : '', done: o.done, n: o.n, url: o.url });
   }
 
   function renderHome(app) {

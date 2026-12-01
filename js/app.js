@@ -69,6 +69,13 @@
     return { key: k, slug: { wars: 'italy-renaissance-wars', risorgimento: 'italy-risorgimento', warmup: 'italy-warmup' }[k], free: k === 'warmup' };
   }
 
+  // V4 CP16: polity QID -> free City Blitz / warm-up slug from pack.polity_blitz; null when unmapped or not a free quest.
+  function polityBlitzSlug(pack, q) {
+    const s = q && pack && pack.polity_blitz ? pack.polity_blitz[q] : null;
+    const ok = s && (s === 'italy-warmup' || /^city-[a-z]+$/.test(s)) && (pack.quests || []).some((x) => x.slug === s && x.free);
+    return ok ? s : null;
+  }
+
   function localDate() {
     const d = new Date();
     const p = (n) => String(n).padStart(2, '0');
@@ -714,11 +721,18 @@
         return;
       }
       const name = root.PP_MAP_LABELS ? root.PP_MAP_LABELS.displayName(p.n) : String(p.n).replace(/^\((.*)\)$/, '$1');
+      // V4 CP16: play-this-place button, never mid-run (no spoilers) or during the guided tour.
+      const slug = (!this.challenge || this.challenge.finished) && this.mode !== 'tour' ? polityBlitzSlug(this.pack, p.q) : null;
+      const play = slug ? h('button', {
+        type: 'button', id: 'bubble-blitz', class: 'btn secondary bubble-blitz', 'data-slug': slug,
+        onclick: () => this.navigate(`/q/${slug}`),
+      }, t('map.bubble_blitz_tpl', { name: t(slug === 'italy-warmup' ? 'nav.warmup' : `blitz.name.${slug.slice(5)}`), stops: t('blitz.rounds_badge') })) : null;
       bubble.append(
         typeof this._fxBubbleSeal === 'function' ? this._fxBubbleSeal() : null,
         h('strong', { class: 'bubble-name', translate: 'no' }, name),
         h('span', { class: 'bubble-years' }, `${p.f}–${p.t}`),
         p.w ? extLink(`https://en.wikipedia.org/wiki/${encodeURIComponent(String(p.w).replace(/ /g, '_'))}`, 'Wikipedia', 'bubble-link') : null,
+        play,
         h('small', { class: 'bubble-attr' }, t(this.pack.polities.attribution_key)),
         h('button', { type: 'button', class: 'bubble-close', 'aria-label': t('a11y.close'), onclick: () => { bubble.hidden = true; } }, '×'));
       bubble.hidden = false;
@@ -1362,7 +1376,8 @@
   root.PP_hashColor = hashColor;
   root.PP_eraRouteForYear = eraRouteForYear;
   root.PP_challengeRunDate = challengeRunDate;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear, challengeRunDate, challengePlayDate };
+  root.PP_polityBlitzSlug = polityBlitzSlug;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear, challengeRunDate, challengePlayDate, polityBlitzSlug };
   for (const install of root.__ATLAS_MIXINS || []) install(AtlasController);
   root.__ATLAS_MIXINS = [];
 

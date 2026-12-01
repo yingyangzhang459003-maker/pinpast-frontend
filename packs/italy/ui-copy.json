@@ -333,7 +333,8 @@
     "timelapse_close": "Exit timelapse",
     "timelapse_next_era": "Next era",
     "timelapse_replay": "Replay",
-    "timelapse_scrub_label": "Timelapse year"
+    "timelapse_scrub_label": "Timelapse year",
+    "bubble_blitz_tpl": "Play {name} · {stops}"
   },
   "tour": {
     "title": "The 5-minute Italy tour",
@@ -565,9 +566,11 @@
     },
     "passport_share_btn": "Share passport",
     "passport_share_tpl": "{who}{brand} city passport: {done}/{n} stamps. Start yours: {url}",
+    "passport_share_full_tpl": "{who}{brand} city passport complete ({done}/{n} stamps)! Try yours: {url}",
     "stamp_replay_tpl": "Replay {name} to beat your score",
     "camp_rival_tpl": "{a} vs {b}: a friendly city rivalry on this board",
-    "camp_same_tpl": "Same camp, {a}: travelling together"
+    "camp_same_tpl": "Same camp, {a}: travelling together",
+    "passport_complete": "All 6 stamps collected. Tour complete."
   },
   "og": {
     "title_tpl": "{who} scored {score} on {route}. Your turn?",

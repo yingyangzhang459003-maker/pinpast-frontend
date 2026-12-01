@@ -58,6 +58,28 @@
     "manifest": "/data/italy/polities/manifest.json",
     "attribution_key": "legal.attr_cliopatria"
   },
+  "polity_blitz": {
+    "Q4948": "city-venice",
+    "Q148540": "city-florence",
+    "Q154849": "city-florence",
+    "Q170174": "city-rome",
+    "Q175881": "city-rome",
+    "Q173065": "city-south",
+    "Q48779892": "city-south",
+    "Q180393": "city-south",
+    "Q188586": "city-south",
+    "Q939200": "city-south",
+    "Q153529": "city-north",
+    "Q174306": "city-north",
+    "Q2577303": "city-north",
+    "Q200229": "city-north",
+    "Q426025": "city-north",
+    "Q172579": "italy-warmup",
+    "Q223936": "italy-warmup",
+    "Q1365493": "italy-warmup",
+    "Q165040": "italy-warmup",
+    "Q252580": "italy-warmup"
+  },
   "modern": {
     "regions": "/data/italy/modern/regions.topo.json",
     "attribution_key": "legal.attr_istat"

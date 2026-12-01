@@ -333,7 +333,8 @@
     "timelapse_close": "Quitter l’accéléré",
     "timelapse_next_era": "Époque suivante",
     "timelapse_replay": "Revoir",
-    "timelapse_scrub_label": "Année de l’accéléré"
+    "timelapse_scrub_label": "Année de l’accéléré",
+    "bubble_blitz_tpl": "Jouer : {name} · {stops}"
   },
   "tour": {
     "title": "La visite de l’Italie en 5 minutes",
@@ -565,9 +566,11 @@
     },
     "passport_share_btn": "Partager le passeport",
     "passport_share_tpl": "{who}Passeport des villes {brand} : {done}/{n} tampons. Commence le tien : {url}",
+    "passport_share_full_tpl": "{who}Passeport des villes {brand} complet ({done}/{n} tampons) ! Commence le tien : {url}",
     "stamp_replay_tpl": "Rejouer {name} pour battre ton score",
     "camp_rival_tpl": "{a} contre {b} : un duel amical entre villes sur ce classement",
-    "camp_same_tpl": "{a} des deux côtés : on voyage ensemble"
+    "camp_same_tpl": "{a} des deux côtés : on voyage ensemble",
+    "passport_complete": "Les 6 tampons sont réunis. Ton tour d’Italie est complet."
   },
   "og": {
     "title_tpl": "{who} a marqué {score} sur {route}. À toi ?",

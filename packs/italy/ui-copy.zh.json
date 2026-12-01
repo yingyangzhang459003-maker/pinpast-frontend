@@ -333,7 +333,8 @@
     "timelapse_close": "退出延时演变",
     "timelapse_next_era": "下一个时代",
     "timelapse_replay": "重播",
-    "timelapse_scrub_label": "演变年份"
+    "timelapse_scrub_label": "演变年份",
+    "bubble_blitz_tpl": "玩「{name}」· {stops}"
   },
   "tour": {
     "title": "5 分钟意大利导览",
@@ -565,9 +566,11 @@
     },
     "passport_share_btn": "分享护照",
     "passport_share_tpl": "{who}{brand} 意大利集邮护照：{done}/{n} 枚印章。来开启你的一本：{url}",
+    "passport_share_full_tpl": "{who}集齐了 {brand} 全部 {done}/{n} 枚意大利城市印章！来集你的：{url}",
     "stamp_replay_tpl": "再玩一次{name}，刷新个人纪录",
     "camp_rival_tpl": "{a} 对 {b}：榜上一场城市友谊赛",
-    "camp_same_tpl": "同属{a}，结伴同行"
+    "camp_same_tpl": "同属{a}，结伴同行",
+    "passport_complete": "集齐全部 6 枚城市印章，壮游护照圆满。"
   },
   "og": {
     "title_tpl": "{who} 在{route}拿了 {score} 分，轮到你了？",

@@ -188,6 +188,7 @@ body[data-mode="play"] #map { cursor: crosshair; }
 .bubble-name { font: 600 18px/1.25 var(--serif-stack); }
 .bubble-years { color: var(--text-secondary); font-size: 14px; }
 .bubble-link { min-height: var(--tap); display: inline-flex; align-items: center; }
+.bubble-blitz { min-height: var(--tap); justify-content: flex-start; margin-top: 2px; max-width: 100%; text-align: left; white-space: normal; }
 .bubble-attr { color: var(--text-secondary); font-size: 12px; }
 .bubble-close {
   position: absolute;
