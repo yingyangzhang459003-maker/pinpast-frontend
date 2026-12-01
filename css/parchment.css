@@ -125,6 +125,7 @@ body[data-mode="play"] #map { cursor: crosshair; }
 .pin-hit { fill: transparent; stroke: none; }
 .event-pin { fill: var(--amber-gold); stroke: #fff; stroke-width: 1.6; }
 .event-pin-g:focus-visible .event-pin { stroke: var(--vermilion); stroke-width: 3; }
+.event-pin-g.is-focus .event-pin { fill: var(--vermilion); stroke-width: 3; }
 .guess-pin { fill: rgba(255, 255, 255, 0.6); stroke: var(--text-main); stroke-width: 2.2; }
 .answer-pin { fill: var(--vermilion); stroke: #fff; stroke-width: 2; animation: pin-in 260ms ease-out both; }
 .gc-arc {
@@ -448,3 +449,5 @@ label { font-weight: 600; font-size: 14px; }
 .atlas-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
 .atlas-count { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--text-secondary); }
 .atlas-step { min-width: 0; padding: 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
+/* V4 CP14: share the open /italy event (?y=&e=). */
+.atlas-copy-link { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; margin: 8px 0; overflow-wrap: anywhere; }

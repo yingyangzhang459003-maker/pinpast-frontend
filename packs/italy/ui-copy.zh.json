@@ -556,7 +556,10 @@
       "f04": "阿尔卑斯骑士",
       "f05": "拿破仑",
       "f06": "加里波第"
-    }
+    },
+    "passport_share_btn": "分享护照",
+    "passport_share_tpl": "{who}{brand} 意大利集邮护照：{done}/{n} 枚印章。来开启你的一本：{url}",
+    "stamp_replay_tpl": "再玩一次{name}，刷新个人纪录"
   },
   "og": {
     "title_tpl": "{who} 在{route}拿了 {score} 分，轮到你了？",
@@ -633,5 +636,9 @@
     "next_label": "下一个时刻：{year} 年",
     "prev_none": "没有更早的时刻",
     "next_none": "没有更晚的时刻"
+  },
+  "atlas_share": {
+    "copy_btn": "复制这一刻的地图链接",
+    "text_tpl": "{year} 年：{title}。在地图上看：{url}"
   }
 }

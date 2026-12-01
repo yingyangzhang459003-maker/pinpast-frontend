@@ -78,6 +78,7 @@ test('Pride: pick identity → persists → Ask a friend → 3:4 poster → pass
   await expect(pass.locator('li[data-done="1"]')).toHaveCount(0);
   await expect(pass.locator('#stamp-rome a')).toHaveAttribute('href', '/q/city-rome');
   await expect(pass.locator('#passport-count')).toHaveText(c('pride.passport_count_tpl', { done: 0, n: 6 }));
+  await expect(pass.locator('#passport-share')).toHaveCount(0); // V4 CP14: no "0 stamps" share
   if (isMobile(info)) await noHorizontalScroll(page);
 
   // 2. Picker: figurine 02, title a7, camp Florence, save (PUT).
@@ -181,6 +182,22 @@ test('Pride: pick identity → persists → Ask a friend → 3:4 poster → pass
   await expect(page.locator('#stamp-rome')).toHaveAttribute('data-done', '1');
   await expect(page.locator('#stamp-florence')).toHaveAttribute('data-done', '0');
   await expect(page.locator('#passport-count')).toHaveText(c('pride.passport_count_tpl', { done: 1, n: 6 }));
+  if (isMobile(info)) await noHorizontalScroll(page);
+  // V4 CP14: the done stamp is a replay link; the passport share appears at 1/6 and sends alias · 1/6 + home URL.
+  const romeLink = page.locator('#stamp-rome a');
+  await expect(romeLink).toHaveAttribute('href', '/q/city-rome');
+  expect(await romeLink.getAttribute('aria-label')).toContain(c('pride.stamp_replay_tpl', { name: await page.locator('#stamp-rome .pr-stamp-name').innerText() }));
+  const pshare = page.locator('#passport-share');
+  await expect(pshare).toBeVisible();
+  await expect(pshare).toHaveText(c('pride.passport_share_btn'));
+  const box = await pshare.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  await page.evaluate(() => { (window as any).__copied = []; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
+  await pshare.click();
+  await expect.poll(() => page.evaluate(() => (window as any).__copied.length)).toBe(1);
+  const origin = new URL(page.url()).origin;
+  const ptext = await page.evaluate(() => (window as any).__copied[0] as string);
+  expect(ptext).toBe(c('pride.passport_share_tpl', { who: `${c('pride.aliases.a7')} · `, done: 1, n: 6, url: `${origin}/` }));
   if (isMobile(info)) await noHorizontalScroll(page);
   await page.locator('#home-passport').scrollIntoViewIfNeeded();
   await shot(page, 'passport');

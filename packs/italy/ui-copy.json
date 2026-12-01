@@ -556,7 +556,10 @@
       "f04": "Alpine knight",
       "f05": "Napoleon",
       "f06": "Garibaldi"
-    }
+    },
+    "passport_share_btn": "Share passport",
+    "passport_share_tpl": "{who}{brand} city passport: {done}/{n} stamps. Start yours: {url}",
+    "stamp_replay_tpl": "Replay {name} to beat your score"
   },
   "og": {
     "title_tpl": "{who} scored {score} on {route}. Your turn?",
@@ -633,5 +636,9 @@
     "next_label": "Next moment: {year}",
     "prev_none": "No earlier moment",
     "next_none": "No later moment"
+  },
+  "atlas_share": {
+    "copy_btn": "Copy link to this moment",
+    "text_tpl": "{year}: {title}. See it on the map: {url}"
   }
 }

@@ -11,6 +11,9 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const SCRUB_DEBOUNCE_MS = 120;
+  // V4 CP14: /italy?e= event id. Real ids are ita-/itv- + 5 digits; the mock fixture bank uses fx-NNN.
+  // The value is only looked up in the loaded window (never sent to the API), so a strict charset is enough.
+  const ATLAS_E_RE = /^[a-z]{2,8}-\d{3,5}$/;
   const t = (k, v) => root.PP_COPY.t(k, v);
   // V3 i18n (js/i18n.js): routes are matched without the /zh/… prefix; links are re-prefixed on navigate.
   const I18N = () => root.PP_I18N;
@@ -856,6 +859,11 @@
     // Atlas: /italy?y=1478&lat=..&lng=..&z=4
     viewAtlas(q) {
       this._setMode('atlas', 'peek');
+      // V4 CP14: one-shot deep link; an open event from a previous /italy view does not carry over.
+      clearTimeout(this._urlTimer);
+      this._atlasActiveId = null;
+      const pe = q.get('e');
+      this._atlasPendingE = pe !== null && ATLAS_E_RE.test(pe) ? pe : null;
       const yr = q.get('y');
       const y = yr === null ? this.pack.years.atlas_default : Number(yr);
       const view = this._id('view');
@@ -880,6 +888,7 @@
       } else if (z) {
         this.setCamera(Object.assign({}, this.camera, { k: z }));
       } else this._resetCamera(false);
+      if (pe !== null && !this._atlasPendingE) this._syncAtlasUrl();
     }
 
     _syncAtlasUrl() {
@@ -888,6 +897,10 @@
         if (this.mode !== 'atlas') return;
         const q = new URLSearchParams(location.search);
         q.set('y', String(this.year));
+        // V4 CP14: keep e only while that event is open and inside the loaded window (and a deep link is not pending).
+        const id = this._atlasActiveId;
+        if (id && this._atlasEvents && this._atlasEvents.has(id)) q.set('e', id);
+        else if (!this._atlasPendingE) q.delete('e');
         const atlasUrl = `/italy?${q.toString()}`;
         history.replaceState(null, '', I18N() ? I18N().localizePath(atlasUrl) : atlasUrl);
       }, 300);
@@ -925,6 +938,30 @@
         });
       }
       this._rescalePins();
+      // V4 CP14: a pending ?e= opens its card only if the Worker returned it in this window. A missing, pulled or
+      // not-yet-scheduled id looks the same here, so it is dropped from the URL silently (no toast, no extra request).
+      const pe = this._atlasPendingE;
+      this._atlasPendingE = null;
+      if (pe && this._atlasEvents.has(pe)) return this._openAtlasEvent(pe);
+      if (this._atlasActiveId && this._atlasEvents.has(this._atlasActiveId)) this._focusAtlasPin(this._atlasActiveId);
+      else if (pe || this._atlasActiveId) {
+        this._atlasActiveId = null;
+        this._syncAtlasUrl();
+      }
+      return null;
+    }
+
+    _focusAtlasPin(id) {
+      for (const el of this.grpEvents.querySelectorAll('.event-pin-g')) el.classList.toggle('is-focus', el.dataset.eventId === id);
+    }
+
+    async _shareAtlasEvent(ev) {
+      const S = root.PP_SHARE;
+      const url = `${this.baseUrl()}${S.localPath(`${this.pack.route}?y=${ev.year}&e=${encodeURIComponent(ev.item_id)}`)}`;
+      const title = ev.title || (ev.card && ev.card.what) || '';
+      const r = await S.share({ text: t('atlas_share.text_tpl', { year: ev.year, title, url }), url });
+      if (r === 'copied') this.toast(t('result.copied'));
+      return r;
     }
 
     _renderAtlasNav(res, from, to) {
@@ -956,7 +993,13 @@
       if (!ev || !box) return;
       box.textContent = '';
       const card = box.appendChild(this.renderCard(ev.card, { itemId: ev.item_id, allowMap: true }));
+      box.append(h('button', {
+        type: 'button', id: 'atlas-copy-link', class: 'btn secondary atlas-copy-link', onclick: () => this._shareAtlasEvent(ev),
+      }, t('atlas_share.copy_btn')));
       this._loadRevealFx().then((R) => R.atlasPhoto(this, card, ev)).catch(() => {});
+      this._atlasActiveId = id;
+      this._focusAtlasPin(id);
+      this._syncAtlasUrl();
       this.setSheet('half');
     }
 

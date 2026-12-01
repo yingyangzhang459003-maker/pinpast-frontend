@@ -556,7 +556,10 @@
       "f04": "Alpenritter",
       "f05": "Napoleon",
       "f06": "Garibaldi"
-    }
+    },
+    "passport_share_btn": "Pass teilen",
+    "passport_share_tpl": "{who}{brand}-Städtepass: {done}/{n} Stempel. Starte deinen: {url}",
+    "stamp_replay_tpl": "{name} erneut spielen und deinen Rekord schlagen"
   },
   "og": {
     "title_tpl": "{who} hat {score} Punkte bei {route}. Du bist dran?",
@@ -633,5 +636,9 @@
     "next_label": "Nächstes Ereignis: {year}",
     "prev_none": "Kein früheres Ereignis",
     "next_none": "Kein späteres Ereignis"
+  },
+  "atlas_share": {
+    "copy_btn": "Link zu diesem Moment kopieren",
+    "text_tpl": "{year}: {title}. Auf der Karte ansehen: {url}"
   }
 }

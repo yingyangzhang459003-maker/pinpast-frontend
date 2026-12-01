@@ -154,3 +154,61 @@ test('V4 CP12: #atlas-nav counts the window and jumps to the nearest visible yea
   await expect(page.locator('#year-label')).toHaveText(String(b.prev_year));
   expect(c3.events.some((e) => e.year === b.prev_year)).toBe(true);
 });
+
+test('V4 CP14: open event writes ?e=, deep link reopens it with is-focus, copy link sends text + URL', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    const w = window as any;
+    w.__clip = [];
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s: string) => { w.__clip.push(s); } }, configurable: true });
+  });
+  await page.goto('/italy?y=1478');
+  await waitReady(page);
+  const { picked } = await findAtlasWindowWithEvents(page, 1);
+  await page.goto(`/italy?y=${picked.year}`);
+  await waitReady(page);
+  const pin = page.locator(`#layer-events [data-event-id="${picked.item_id}"]`);
+  await expect(pin).toBeAttached();
+  if (isMobile(info)) await page.evaluate(([la, ln]) => (window as any).ppApp.centerOn(la, ln, 6), [picked.lat, picked.lng]);
+  await pin.click();
+  await expect(page.locator('#atlas-card .learn-card')).toHaveAttribute('data-item', picked.item_id);
+  await expect(page).toHaveURL(new RegExp(`/italy\\?y=${picked.year}&e=${picked.item_id}$`));
+  await expect(pin).toHaveClass(/is-focus/);
+
+  // Fresh load of the shared link.
+  await page.goto(`/italy?y=${picked.year}&e=${picked.item_id}`);
+  await waitReady(page);
+  await expect(page.locator('#atlas-card .learn-card')).toHaveAttribute('data-item', picked.item_id);
+  await expect(page.locator(`#layer-events [data-event-id="${picked.item_id}"]`)).toHaveClass(/is-focus/);
+  await expect(page.locator('#layer-events .is-focus')).toHaveCount(1);
+  const btn = page.locator('#atlas-copy-link');
+  await expect(btn).toHaveText(c('atlas_share.copy_btn'));
+  await btn.scrollIntoViewIfNeeded();
+  const box = await btn.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  if (isMobile(info)) expect(box!.x + box!.width).toBeLessThanOrEqual(390.5);
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => (window as any).__clip.length)).toBe(1);
+  const text = await page.evaluate(() => (window as any).__clip[0] as string);
+  const origin = new URL(page.url()).origin;
+  const url = `${origin}/italy?y=${picked.year}&e=${picked.item_id}`;
+  const ev = await page.evaluate((id) => { const e = (window as any).ppApp._atlasEvents.get(id); return { title: e.title, year: e.year }; }, picked.item_id);
+  expect(text).toBe(c('atlas_share.text_tpl', { year: ev.year, title: ev.title, url }));
+  await expect(page).toHaveURL(new RegExp(`&e=${picked.item_id}$`));
+});
+
+test('V4 CP14: bad, missing or not-yet-visible ?e= opens nothing and is dropped from the URL', async ({ page }) => {
+  // fx-012 (1471) is in the mock bank but not atlas-visible: same as an unscheduled future item on the Worker.
+  await page.goto('/italy?y=1471');
+  await waitReady(page);
+  const ids = await page.evaluate(async () => ((await (await fetch('/api/atlas/events?pack=italy&from=1461&to=1481')).json()).events || []).map((e: any) => e.item_id));
+  expect(ids).not.toContain('fx-012');
+  for (const e of ['bad', 'ita-99999', 'fx-012', 'ita-0001%3Cx']) {
+    await page.goto(`/italy?y=1471&e=${e}`);
+    await waitReady(page);
+    await expect(page).toHaveURL(/\/italy\?y=1471$/);
+    await expect(page.locator('#atlas-card .learn-card')).toHaveCount(0);
+    await expect(page.locator('#atlas-copy-link')).toHaveCount(0);
+    await expect(page.locator('#layer-events .is-focus')).toHaveCount(0);
+  }
+});

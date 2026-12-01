@@ -556,7 +556,10 @@
       "f04": "Caballero alpino",
       "f05": "Napoleón",
       "f06": "Garibaldi"
-    }
+    },
+    "passport_share_btn": "Compartir pasaporte",
+    "passport_share_tpl": "{who}Pasaporte de ciudades {brand}: {done}/{n} sellos. Empieza el tuyo: {url}",
+    "stamp_replay_tpl": "Vuelve a jugar {name} para superar tu puntuación"
   },
   "og": {
     "title_tpl": "{who} sacó {score} en {route}. ¿Te toca?",
@@ -633,5 +636,9 @@
     "next_label": "Momento siguiente: {year}",
     "prev_none": "No hay momentos anteriores",
     "next_none": "No hay momentos posteriores"
+  },
+  "atlas_share": {
+    "copy_btn": "Copiar el enlace a este momento",
+    "text_tpl": "{year}: {title}. Míralo en el mapa: {url}"
   }
 }

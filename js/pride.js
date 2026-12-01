@@ -217,12 +217,34 @@
       const label = t(r.done ? 'pride.stamp_done_tpl' : 'pride.stamp_todo_tpl', { name });
       const seal = app.h('span', { class: 'pp-seal', 'aria-hidden': 'true' }, name.charAt(0));
       const inner = [seal, app.h('span', { class: 'pr-stamp-name' }, name)];
-      const el = r.done
-        ? app.h('span', { class: 'pr-stamp is-done', 'aria-label': label, title: label }, ...inner)
-        : app.h('a', { class: 'pr-stamp is-todo', href: `/q/${r.slug}`, 'data-route': '', 'aria-label': label, title: label }, ...inner);
+      // V4 CP14: a done stamp is a replay link too (beat the personal best, chronicle #result-pb).
+      const aria = r.done ? `${label}. ${t('pride.stamp_replay_tpl', { name })}` : label;
+      const el = app.h('a', { class: `pr-stamp ${r.done ? 'is-done' : 'is-todo'}`, href: `/q/${r.slug}`, 'data-route': '', 'aria-label': aria, title: aria }, ...inner);
       list.append(app.h('li', { id: `stamp-${r.key}`, 'data-slug': r.slug, 'data-done': r.done ? '1' : '0' }, el));
     }
     card.append(list);
+    // V4 CP14: share only with at least one stamp (no "0 stamps" brag).
+    if (done < 1) return;
+    card.append(app.h('button', {
+      type: 'button', id: 'passport-share', class: 'btn link pp-pass-share',
+      onclick: async () => {
+        const S = root.PP_SHARE;
+        const url = `${(app.baseUrl ? app.baseUrl() : '') || ''}${S && S.localPath ? S.localPath('/') : '/'}`;
+        const text = passportShareText(t, { alias: aliasLabel(app._profile), done, n: rows.length, url });
+        const res = S ? await S.share({ text, url }) : 'failed';
+        if (res === 'copied' && app.toast) app.toast(t('result.copied'));
+      },
+    }, t('pride.passport_share_btn')));
+  }
+
+  function aliasLabel(p) {
+    const ak = p ? aliasKey(p.alias_id) : null;
+    return ak ? t(ak) : '';
+  }
+
+  /** V4 CP14: {who} is "alias · " with a profile title, empty otherwise. */
+  function passportShareText(tr, o) {
+    return tr('pride.passport_share_tpl', { who: o.alias ? `${o.alias} · ` : '', done: o.done, n: o.n, url: o.url });
   }
 
   function renderHome(app) {
@@ -434,7 +456,7 @@
     ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
     cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
     askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
-    decorateBoard, decorateRematch, posterIdentity, duelRibbon, loadImage,
+    decorateBoard, decorateRematch, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
   if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;
