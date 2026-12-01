@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "Pass teilen",
     "passport_share_tpl": "{who}{brand}-Städtepass: {done}/{n} Stempel. Starte deinen: {url}",
-    "stamp_replay_tpl": "{name} erneut spielen und deinen Rekord schlagen"
+    "stamp_replay_tpl": "{name} erneut spielen und deinen Rekord schlagen",
+    "camp_rival_tpl": "{a} gegen {b}: ein freundschaftliches Städteduell auf dieser Liste",
+    "camp_same_tpl": "{a} auf beiden Seiten: gemeinsam unterwegs"
   },
   "og": {
     "title_tpl": "{who} hat {score} Punkte bei {route}. Du bist dran?",

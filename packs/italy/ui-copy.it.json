@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "Condividi il passaporto",
     "passport_share_tpl": "{who}Passaporto delle città {brand}: {done}/{n} timbri. Inizia il tuo: {url}",
-    "stamp_replay_tpl": "Rigioca {name} per battere il tuo punteggio"
+    "stamp_replay_tpl": "Rigioca {name} per battere il tuo punteggio",
+    "camp_rival_tpl": "{a} contro {b}: una sfida amichevole tra città su questa classifica",
+    "camp_same_tpl": "{a} per entrambi: si viaggia insieme"
   },
   "og": {
     "title_tpl": "{who} ha fatto {score} punti su {route}. Tocca a te?",

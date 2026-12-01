@@ -169,7 +169,7 @@
     "expired": "找不到这个挑战链接。",
     "route_city_tpl": "城市闪击：{city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
-    "route_daily_tpl": "每日五题 · {date}",
+    "route_daily_tpl": "每日 5 题 · {date}",
     "closed_note": "当天的对局已截止，今天已换新题。",
     "group_title": "邀更多旅伴上榜",
     "group_invite_btn": "再拉一位旅伴"
@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "分享护照",
     "passport_share_tpl": "{who}{brand} 意大利集邮护照：{done}/{n} 枚印章。来开启你的一本：{url}",
-    "stamp_replay_tpl": "再玩一次{name}，刷新个人纪录"
+    "stamp_replay_tpl": "再玩一次{name}，刷新个人纪录",
+    "camp_rival_tpl": "{a} 对 {b}：榜上一场城市友谊赛",
+    "camp_same_tpl": "同属{a}，结伴同行"
   },
   "og": {
     "title_tpl": "{who} 在{route}拿了 {score} 分，轮到你了？",

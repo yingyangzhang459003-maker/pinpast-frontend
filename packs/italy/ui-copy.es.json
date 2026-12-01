@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "Compartir pasaporte",
     "passport_share_tpl": "{who}Pasaporte de ciudades {brand}: {done}/{n} sellos. Empieza el tuyo: {url}",
-    "stamp_replay_tpl": "Vuelve a jugar {name} para superar tu puntuación"
+    "stamp_replay_tpl": "Vuelve a jugar {name} para superar tu puntuación",
+    "camp_rival_tpl": "{a} contra {b}: un duelo amistoso entre ciudades en esta tabla",
+    "camp_same_tpl": "{a} en ambos lados: viajamos juntos"
   },
   "og": {
     "title_tpl": "{who} sacó {score} en {route}. ¿Te toca?",

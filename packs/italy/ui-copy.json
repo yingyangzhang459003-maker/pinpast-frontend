@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "Share passport",
     "passport_share_tpl": "{who}{brand} city passport: {done}/{n} stamps. Start yours: {url}",
-    "stamp_replay_tpl": "Replay {name} to beat your score"
+    "stamp_replay_tpl": "Replay {name} to beat your score",
+    "camp_rival_tpl": "{a} vs {b}: a friendly city rivalry on this board",
+    "camp_same_tpl": "Same camp, {a}: travelling together"
   },
   "og": {
     "title_tpl": "{who} scored {score} on {route}. Your turn?",

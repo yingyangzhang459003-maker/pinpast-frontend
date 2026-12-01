@@ -268,7 +268,8 @@
       h1.after(app.h('p', { class: 'challenge-route', id: 'challenge-route' }, routeLabel(c, t, date)));
     }
     const board = section.querySelector('#friend-board');
-    if (c.you_played && board && !section.querySelector('#landing-actions')) board.after(landingActions(app, c, date));
+    // CP15b: pride.js may have placed #camp-spark first (lazy modules race); keep board, spark, actions.
+    if (c.you_played && board && !section.querySelector('#landing-actions')) (section.querySelector('#camp-spark') || board).after(landingActions(app, c, date));
   }
 
   function startRun(app, q) {

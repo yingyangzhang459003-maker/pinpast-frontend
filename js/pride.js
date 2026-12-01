@@ -373,6 +373,48 @@
   }
 
   // ---------- challenge landing + rematch ----------
+  function validCamp(p) {
+    const v = p && p.home_city;
+    return CAMPS.includes(v) ? v : null;
+  }
+
+  /**
+   * V4 CP15b camp spark (pure). Compares me (viewer) with from (challenger). When me has no camp
+   * (or the caller passes null because the viewer is the challenger), the top-ranked finished friend
+   * with a valid camp (not the viewer's own row) stands in. Self side first: a = me, else a = from.
+   * Returns {kind:'rival', a, b} | {kind:'same', a} | null; only the 5 enum camps count.
+   */
+  function campSpark(me, from, friends) {
+    const f = validCamp(from);
+    if (!f) return null;
+    let a = validCamp(me);
+    let b = f;
+    if (!a) {
+      const top = (Array.isArray(friends) ? friends : []).find((x) => x && !x.is_you && validCamp(x));
+      if (!top) return null;
+      a = f;
+      b = validCamp(top);
+    }
+    return a === b ? { kind: 'same', a } : { kind: 'rival', a, b };
+  }
+
+  function sparkNode(app, spark) {
+    if (!spark) return null;
+    const camp = (k) => t(`pride.camps.${k}`);
+    const text = spark.kind === 'rival'
+      ? t('pride.camp_rival_tpl', { a: camp(spark.a), b: camp(spark.b) })
+      : t('pride.camp_same_tpl', { a: camp(spark.a) });
+    return app.h('p', { class: `small camp-spark spark-${spark.a}`, id: 'camp-spark', 'data-kind': spark.kind, 'data-a': spark.a, 'data-b': spark.b || spark.a }, text);
+  }
+
+  function placeSpark(app, spark, anchor) {
+    const old = root.document.getElementById('camp-spark');
+    if (old) old.remove();
+    const node = sparkNode(app, spark);
+    if (node && anchor) anchor.after(node);
+    return node;
+  }
+
   function decorateBoard(app, c) {
     ensureCss();
     const section = root.document.querySelector('.challenge-landing');
@@ -391,6 +433,13 @@
       const id = identityChip(app, f);
       if (id) li.prepend(id);
     });
+    // CP15b: spark right after #friend-board (before #landing-actions). The challenger revisiting
+    // (played, but no own row) is compared with the top friend instead of with itself.
+    const board = section.querySelector('#friend-board');
+    const friends = c.friends || [];
+    const isFrom = Boolean(c.you_played) && !friends.some((f) => f && f.is_you);
+    const me = isFrom ? null : cleanProfile(app._profile || readProfile());
+    if (board) placeSpark(app, campSpark(me, c.from_profile, friends), board);
     return chip;
   }
 
@@ -409,6 +458,16 @@
     const h2 = card.querySelector('h2');
     if (h2) h2.after(row);
     else card.prepend(row);
+    // CP15b: only when both sides have a camp (no friend stand-in here). A profile saved on another
+    // device is read from the server once when the local copy has no camp.
+    const spark = () => placeSpark(app, validCamp(me) && validCamp(them) ? campSpark(me, them, []) : null, row);
+    if (validCamp(me) || !validCamp(them) || !root.PP_API) spark();
+    else {
+      root.PP_API.get('/api/me/profile').then((res) => {
+        const p = cleanProfile(res && (res.profile || res));
+        if (validCamp(p) && row.isConnected) placeSpark(app, campSpark(p, them, []), row);
+      }).catch(() => null);
+    }
     return row;
   }
 
@@ -456,7 +515,7 @@
     ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
     cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
     askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
-    decorateBoard, decorateRematch, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
+    decorateBoard, decorateRematch, campSpark, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
   if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;

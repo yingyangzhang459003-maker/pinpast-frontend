@@ -565,7 +565,9 @@
     },
     "passport_share_btn": "Partager le passeport",
     "passport_share_tpl": "{who}Passeport des villes {brand} : {done}/{n} tampons. Commence le tien : {url}",
-    "stamp_replay_tpl": "Rejouer {name} pour battre ton score"
+    "stamp_replay_tpl": "Rejouer {name} pour battre ton score",
+    "camp_rival_tpl": "{a} contre {b} : un duel amical entre villes sur ce classement",
+    "camp_same_tpl": "{a} des deux côtés : on voyage ensemble"
   },
   "og": {
     "title_tpl": "{who} a marqué {score} sur {route}. À toi ?",

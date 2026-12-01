@@ -49,3 +49,7 @@
 .landing-actions { margin: 14px 0 0; }
 .landing-actions h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .landing-actions .btn { min-height: 44px; }
+/* V4 CP15b camp spark: after #friend-board and under #duel-vs; left rule in the self-side camp colour. */
+.camp-spark { margin: 8px 0; padding: 6px 10px; font-size: 13px; line-height: 1.45; color: #3b4470; background: rgba(75, 86, 132, 0.06); border: 1px solid rgba(75, 86, 132, 0.18); border-left: 4px solid #3b4470; border-radius: 6px; overflow-wrap: anywhere; }
+.spark-rome { border-left-color: #8e2c1d; } .spark-florence { border-left-color: #6b3f8a; } .spark-venice { border-left-color: #1f5f7a; }
+.spark-south { border-left-color: #a5651a; } .spark-north { border-left-color: #3f6b3a; }

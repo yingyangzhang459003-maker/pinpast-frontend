@@ -222,6 +222,13 @@ test('Pride: pick identity → persists → Ask a friend → 3:4 poster → pass
   await expect(pageB.locator('#duel-rematch')).toBeVisible();
   await expect(pageB.locator('#duel-vs')).toBeVisible();
   await expect(pageB.locator('#duel-vs')).toContainText(c('pride.aliases.a7'));
+  // CP15b: B (Venice, saved on the server only) vs A (Florence) on the rematch card, self side first.
+  const sparkB = pageB.locator('#duel-rematch #camp-spark');
+  await expect(sparkB).toBeVisible();
+  await expect(sparkB).toHaveAttribute('data-kind', 'rival');
+  await expect(sparkB).toHaveText(c('pride.camp_rival_tpl', { a: c('pride.camps.venice'), b: c('pride.camps.florence') }));
+  await expect(pageB.locator('#camp-spark')).toHaveCount(1);
+  if (isMobile(info)) await noHorizontalScroll(pageB);
 
   await page.goto(`/c/${code}`);
   await waitReady(page);
@@ -235,7 +242,48 @@ test('Pride: pick identity → persists → Ask a friend → 3:4 poster → pass
   const avatarBox = await rowB.locator('img.pp-avatar').boundingBox();
   expect(Math.round(avatarBox!.width)).toBe(28);
   await expect(page.locator('#challenge-from-id')).toContainText(c('pride.aliases.a7'));
+  // CP15b: A revisits own board, so A (Florence) is set against the top friend with a camp (B, Venice).
+  const sparkA = page.locator('#camp-spark');
+  await expect(sparkA).toHaveCount(1);
+  await expect(sparkA).toHaveAttribute('data-kind', 'rival');
+  await expect(sparkA).toHaveText(c('pride.camp_rival_tpl', { a: c('pride.camps.florence'), b: c('pride.camps.venice') }));
+  expect(await page.evaluate(() => {
+    const s = document.getElementById('camp-spark');
+    const actions = document.getElementById('landing-actions');
+    return s!.previousElementSibling!.id + '|' + (actions ? s!.nextElementSibling!.id : 'none');
+  })).toBe('friend-board|landing-actions');
+  await expect(rowB.locator('.camp-spark')).toHaveCount(0);
   if (isMobile(info)) await noHorizontalScroll(page);
   await shot(page, 'board');
   await ctxB.close();
+});
+
+// CP15b: same camp and no camp on a stubbed /c/ board (visitor profile in localStorage, no play needed).
+test('CP15b camp spark: same camp line, nothing without a visitor camp', async ({ page }, info) => {
+  const CODE = 'ABCDEFGH';
+  const body = {
+    code: CODE, run_id: 'q-city-rome', kind: 'quest', slug: 'city-rome', date: null, from_total: 3100, from_emoji: '',
+    from_profile: { alias_id: 7, figurine: '02', home_city: 'rome' },
+    friends: [{ total: 2900, emoji: '', is_you: false, alias_id: 3, figurine: '04', home_city: null }],
+    you_played: false, opens: 2, finishes: 1,
+  };
+  await page.route(`**/api/c/${CODE}`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) }));
+  await page.addInitScript(() => localStorage.setItem('pp.profile', JSON.stringify({ alias_id: 1, figurine: '01', home_city: 'rome' })));
+  await page.goto(`/c/${CODE}`);
+  await waitReady(page);
+  const spark = page.locator('#camp-spark');
+  await expect(spark).toHaveAttribute('data-kind', 'same');
+  await expect(spark).toHaveText(c('pride.camp_same_tpl', { a: c('pride.camps.rome') }));
+  expect(await page.evaluate(() => document.getElementById('camp-spark')!.previousElementSibling!.id)).toBe('friend-board');
+  const fs = await spark.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(fs).toBeGreaterThanOrEqual(12);
+  if (isMobile(info)) await noHorizontalScroll(page);
+
+  // No visitor camp and no friend with a camp: no spark at all.
+  await page.evaluate(() => localStorage.setItem('pp.profile', JSON.stringify({ alias_id: 1, figurine: '01', home_city: null })));
+  await page.addInitScript(() => localStorage.setItem('pp.profile', JSON.stringify({ alias_id: 1, figurine: '01', home_city: null })));
+  await page.reload();
+  await waitReady(page);
+  await expect(page.locator('#friend-board')).toBeVisible();
+  await expect(page.locator('#camp-spark')).toHaveCount(0);
 });
