@@ -28,6 +28,10 @@
 .duel-actions, .inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .home-inbox .inbox-row { padding: 6px 0; border-top: 1px solid var(--hairline); }
 .home-inbox .inbox-row:first-of-type { border-top: 0; }
+/* V4 CP19: 3 rematch buttons wrap at 390 px with 44 px targets; inbox route line + quiet left rule when someone is above you. */
+.duel-rematch .duel-actions .btn { flex: 1 1 auto; min-height: 44px; }
+.home-inbox .inbox-route { margin: 0 0 2px; font-size: 13px; overflow-wrap: anywhere; }
+.inbox-row[data-beaten="1"] { border-left: 3px solid var(--accent, #b5452f); padding-left: 10px; }
 /* V4 CP15 A2: 8 px under #year-badge (bottom y=52) and left of #map-tools; long de/fr/it/es lines wrap. */
 @media (max-width: 900px) { .duel-hud { top: 60px; left: 8px; transform: none; max-width: calc(45% - 20px); white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .ghost-arc.is-drawn { animation: none; } }

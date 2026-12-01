@@ -586,7 +586,7 @@
     "route_countdown": "dem Reise-Countdown",
     "route_warmup": "dem Italien-Warm-up",
     "route_quest": "einer Italien-Route",
-    "route_city_tpl": "City Blitz: {city}",
+    "route_city_tpl": "Stadt-Blitz: {city}",
     "image_alt_tpl": "{brand} Herausforderung: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",

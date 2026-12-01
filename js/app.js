@@ -860,7 +860,10 @@
       view.append(h('section', { class: 'panel' }, h('h1', {}, t('quest.list_title')), list));
       const res = await root.PP_API.get('/api/quests', { pack: this.pack.id });
       if (!res.quests.length) list.append(h('li', { class: 'muted' }, t('empty.no_quests')));
-      for (const q of res.quests) {
+      // V4 CP19 (R8-4): playable routes first, locked Pass routes after; stable sort keeps the server order inside
+      // each group (a Pass holder sees the server order unchanged). Played vs unplayed is never reordered.
+      const quests = [...res.quests].sort((a, b) => Number(Boolean(a.locked)) - Number(Boolean(b.locked)));
+      for (const q of quests) {
         list.append(h('li', { class: 'quest-row' },
           h('a', { href: `/q/${q.slug}`, 'data-route': '', class: 'quest-link' },
             h('span', { class: 'quest-title' }, q.meta.title),

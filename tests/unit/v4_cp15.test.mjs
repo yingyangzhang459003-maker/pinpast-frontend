@@ -58,7 +58,9 @@ test('routeLabel: city, daily (with and without date), countdown, warmup, other 
   assert.equal(D.routeLabel({ kind: 'countdown', slug: null }, en, '2026-12-02'), 'Trip Countdown · 2026-12-02');
   assert.equal(D.routeLabel({ kind: 'countdown', slug: null }, en, null), 'Trip Countdown');
   assert.equal(D.routeLabel({ kind: 'quest', slug: 'italy-warmup' }, en, null), 'Italy Warmup · 5 stops');
-  assert.equal(D.routeLabel({ kind: 'quest', slug: 'italy-risorgimento' }, en, null), 'Italy Route · 5 stops');
+  assert.equal(D.routeLabel({ kind: 'quest', slug: 'italy-renaissance-wars' }, en, null), 'The Italian Wars (1494–1559) · 5 stops');
+  assert.equal(D.routeLabel({ kind: 'quest', slug: 'italy-risorgimento' }, en, null), 'Road to Unification (1848–1871) · 5 stops');
+  assert.equal(D.routeLabel({ kind: 'quest', slug: 'italy-unknown' }, en, null), 'Italy Route · 5 stops');
   assert.equal(D.routeLabel({ kind: 'quest', slug: 'city-venice' }, tr('zh'), null), '城市闪击：威尼斯 · 5 题');
   assert.equal(D.routeLabel(null, en, null), '');
   for (const l of LANGS) assert.ok(!/\{[a-z_]+\}/.test(D.routeLabel({ kind: 'quest', slug: 'city-north' }, tr(l), null)), l);

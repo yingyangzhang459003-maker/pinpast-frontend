@@ -586,7 +586,7 @@
     "route_countdown": "le compte à rebours du voyage",
     "route_warmup": "l'échauffement Italie",
     "route_quest": "un parcours italien",
-    "route_city_tpl": "City Blitz : {city}",
+    "route_city_tpl": "Blitz urbain : {city}",
     "image_alt_tpl": "Défi {brand} : {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",

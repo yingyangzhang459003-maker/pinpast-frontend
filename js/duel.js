@@ -69,8 +69,9 @@
     return gap > 0 && gap <= Math.max(1, Math.round(m * 0.05)) ? gap : null;
   }
 
-  // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, max?, youKms?, fromKms? }
+  // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, max?, youKms?, fromKms?, route? }
   // emoji already carries the hint marker (💡) when a hint was used (V1.1 disclosure rule).
+  // V4 CP19 (R8-3a): an optional route name goes on line 2, so line 1 stays the outcome and the last line the link.
   function buildDuelShare(ctx) {
     const t = ctx.t;
     const head = { win: 'duel.share_win_tpl', lose: 'duel.share_lose_tpl', tie: 'duel.share_tie_tpl' }[ctx.outcome] || 'duel.share_tie_tpl';
@@ -78,6 +79,7 @@
     const lines = [gap === null
       ? t(head, { you: ctx.youTotal, from: ctx.fromTotal })
       : t('duel.share_close_tpl', { gap, you: ctx.youTotal, from: ctx.fromTotal })];
+    if (typeof ctx.route === 'string' && ctx.route.trim()) lines.push(ctx.route.trim());
     if (ctx.emoji) lines.push(ctx.emoji);
     const yk = ctx.youKms || [];
     const fk = ctx.fromKms || [];
@@ -89,10 +91,14 @@
   }
 
   // /api/me/challenges → rows with unseen finishes (most unseen first, at most 3) for the Home inbox card.
+  // V4 CP19 (R8-2): kind / slug / date ride along only when the Worker sent a kind (for the route line).
   function inboxSummary(list) {
     const items = (list && Array.isArray(list.challenges) ? list.challenges : Array.isArray(list) ? list : [])
       .filter((c) => c && c.code && Number(c.unseen) > 0)
-      .map((c) => ({ code: c.code, n: Number(c.unseen) || 0, wins: Number(c.wins) || 0, losses: Number(c.losses) || 0, ties: Number(c.ties) || 0 }));
+      .map((c) => ({
+        code: c.code, n: Number(c.unseen) || 0, wins: Number(c.wins) || 0, losses: Number(c.losses) || 0, ties: Number(c.ties) || 0,
+        ...(c.kind ? { kind: c.kind, slug: c.slug ?? null, date: c.date ?? null } : {}),
+      }));
     items.sort((a, b) => b.n - a.n);
     return { total: items.reduce((s, c) => s + c.n, 0), rows: items.slice(0, 3) };
   }
@@ -168,6 +174,9 @@
     return dailyPlayed ? '/q/italy-warmup' : '/daily';
   }
 
+  // V4 CP19 (R8-3b): era routes by name (local map; this lazy module stays independent of atlas_quiz.js).
+  const ERA_KEYS = Object.freeze({ 'italy-renaissance-wars': 'og.page_era_wars', 'italy-risorgimento': 'og.page_era_risorgimento' });
+
   // V4 CP15 C1: the /c/ route line from public fields only (kind, slug, run day). t = copy lookup, date = run day or null.
   // Countdown is a one-pin run, so its line carries the day instead of a stop count.
   function routeLabel(c, tr, date) {
@@ -175,6 +184,7 @@
     const stops = tr('blitz.rounds_badge');
     const city = BLITZ.find((b) => b.slug === c.slug);
     if (c.kind === 'quest' && city) return tr('challenge.route_city_tpl', { city: tr(`blitz.name.${city.key}`), stops });
+    if (c.kind === 'quest' && ERA_KEYS[c.slug]) return tr('challenge.route_kind_tpl', { kind: tr(ERA_KEYS[c.slug]), stops });
     if (c.kind === 'daily') return date ? tr('challenge.route_daily_tpl', { date }) : tr('result.kind.daily5');
     if (c.kind === 'countdown') return date ? tr('challenge.route_kind_tpl', { kind: tr('result.kind.countdown'), stops: date }) : tr('result.kind.countdown');
     const kind = c.slug === 'italy-warmup' ? tr('result.kind.warmup') : tr('result.kind.quest');
@@ -360,7 +370,7 @@
     const marker = typeof app.hintMarker === 'function' ? app.hintMarker() : '';
     const text = buildDuelShare({
       t, code: shareCode, base, youTotal: res.total, fromTotal, emoji: `${res.emoji || ''}${marker}`, outcome, max: res.max,
-      youKms: res.kms, fromKms: cmp && Array.isArray(cmp.from_kms) ? cmp.from_kms : null,
+      youKms: res.kms, fromKms: cmp && Array.isArray(cmp.from_kms) ? cmp.from_kms : null, route: routeLabel(q, t, q.date || null),
     });
     const copy = app.h('button', { type: 'button', class: 'btn primary', id: 'duel-copy' }, t('duel.copy_btn'));
     copy.addEventListener('click', () => copyText(app, text));
@@ -380,10 +390,12 @@
     if (q.kind === 'quest' && isBlitzSlug(q.slug)) record[q.slug] = res.total;
     const current = q.kind === 'quest' ? q.slug : null;
     const next = nextLink(app, todayDaily, record, current, 'duel-next');
+    // V4 CP19 (R8-1): back to this run's own board (/c/{code}), between copy and next duel.
+    const board = app.h('a', { href: `/c/${q.code}`, 'data-route': '', class: 'btn secondary', id: 'duel-board' }, t('inbox.open_btn'));
     const card = app.h('section', { class: 'duel-rematch', id: 'duel-rematch', 'data-outcome': outcome },
       app.h('h2', {}, t('duel.rematch_title')),
       app.h('p', { class: 'duel-taunt', id: 'duel-taunt' }, t(pickTaunt(outcome, q.code))),
-      app.h('div', { class: 'duel-actions' }, copy, next));
+      app.h('div', { class: 'duel-actions' }, copy, board, next));
     // Outside and after .result-actions (its first-row ids stay buddy / calendar / map).
     const row = result.querySelector('.result-actions');
     const anchor = result.querySelector('.cal-box') || row;
@@ -453,7 +465,10 @@
       const open = app.h('a', { href: `/c/${r.code}`, 'data-route': '', class: 'btn secondary inbox-open' }, t('inbox.open_btn'));
       open.addEventListener('click', () => markSeen(r.code));
       const dismiss = app.h('button', { type: 'button', class: 'btn link inbox-dismiss' }, t('inbox.dismiss_btn'));
-      const row = app.h('div', { class: 'inbox-row', 'data-code': r.code },
+      // V4 CP19 (R8-2): route name above the unchanged row text ({code} stays); data-beaten = someone is above you.
+      const route = r.kind ? routeLabel(r, t, r.date) : '';
+      const row = app.h('div', { class: 'inbox-row', 'data-code': r.code, 'data-beaten': r.losses > 0 ? '1' : null },
+        route ? app.h('p', { class: 'small inbox-route' }, route) : null,
         app.h('p', {}, t('inbox.row_tpl', { code: r.code, n: r.n, wins: r.wins, losses: r.losses })),
         app.h('div', { class: 'inbox-actions' }, open, dismiss));
       dismiss.addEventListener('click', () => {

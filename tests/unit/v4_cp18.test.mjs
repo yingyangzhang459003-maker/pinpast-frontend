@@ -59,7 +59,7 @@ test('kindLabel: the mixin delegates to the pure function; exported to module an
   assert.match(src, /_kindLabel\(\) \{\s*return kindLabel\(this\.challenge, t\);\s*\}/);
   assert.match(src, /window\.PP_kindLabel = kindLabel;/);
   assert.equal(typeof A.kindLabel, 'function');
-  // duel.js routeLabel stays untouched (v4_cp15 asserts "Italy Route · 5 stops").
+  // duel.js keeps its own era map (CP19 R8-3b) and never calls PP_kindLabel (lazy-load order).
   assert.ok(!read('js/duel.js').includes('PP_kindLabel'));
 });
 
