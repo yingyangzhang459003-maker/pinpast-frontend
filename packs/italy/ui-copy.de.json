@@ -49,6 +49,7 @@
     "hero_sub": "Sieh, wer wo herrschte, und setze dann echte Ereignisse auf die Grenzen ihrer Zeit.",
     "daily_cta": "Tages-Challenge spielen",
     "daily_done_tpl": "Heutige Punktzahl: {score}",
+    "daily_done_streak_tpl": "Heutige Punktzahl: {score} · {n}-Tage-Serie",
     "warmup_line": "Bald nach Italien? Mach das 5-minütige Geschichts-Warm-up durch fünf Städte.",
     "warmup_cta": "Warm-up starten",
     "countdown_line": "Lege dein Abreisedatum fest und bekomme bis zum Abflug jeden Tag einen Geschichts-Pin.",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "Wähle ein historisches Abzeichen",
+    "set_cta": "Figur & Stadtlager wählen",
+    "set_cta_camp_tpl": "{a} steht auf der Tafel. Wähle dein Lager",
     "badge_edit": "Ändern",
     "picker_title": "Deine historische Identität",
     "picker_sub": "Nur vorgegebene Titel, keine Namen. Freunde sehen sie auf Duell-Ranglisten.",

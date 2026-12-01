@@ -55,3 +55,5 @@ a.pr-stamp.is-done:hover .pp-seal, a.pr-stamp.is-done:focus-visible .pp-seal { b
 /* V4 CP16: 6/6 passport ceremony. */
 .home-passport.is-complete { box-shadow: inset 0 0 0 2px #c6952b, var(--card-shadow); }
 .pp-pass-complete { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid #c6952b; background: rgba(198,149,43,.12); font: 600 14px/1.35 Georgia, serif; overflow-wrap: anywhere; }
+/* V4 CP16b: set identity in place on /c/ and the rematch card. */
+.pride-set-cta { display: flex; justify-content: flex-start; min-height: 44px; margin-top: 8px; max-width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }

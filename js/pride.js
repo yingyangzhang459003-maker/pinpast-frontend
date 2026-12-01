@@ -349,9 +349,10 @@
         const res = root.PP_API ? await root.PP_API.put('/api/me/profile', body) : body;
         const p = writeProfile(undefined, res || body);
         app._profile = p;
+        // V4 CP16b: any profile GET still in flight is now stale and must not repaint over this save.
+        bumpSeq(app);
         closePicker();
-        const card = app._id('home-identity');
-        if (card) fillIdentity(app, card, p);
+        refreshAfterSave(app, p);
         app.toast(t('pride.saved'));
       } catch (e) {
         save.disabled = false;
@@ -420,6 +421,92 @@
     return node;
   }
 
+  // ---------- V4 CP16b: set identity in place (/c/ board + rematch card) ----------
+  function bumpSeq(app) {
+    app._sparkSeq = (Number(app._sparkSeq) || 0) + 1;
+    return app._sparkSeq;
+  }
+
+  /** One guarded GET /api/me/profile: resolves the clean server profile, or null when stale, detached or failed. */
+  function serverProfile(app, node) {
+    if (!root.PP_API) return Promise.resolve(null);
+    const seq = bumpSeq(app);
+    return root.PP_API.get('/api/me/profile').then((res) => {
+      if (app._sparkSeq !== seq || !node.isConnected) return null;
+      return { p: cleanProfile(res && (res.profile || res)) };
+    }).catch(() => null);
+  }
+
+  function ctaText(other) {
+    const camp = validCamp(other);
+    return camp ? t('pride.set_cta_camp_tpl', { a: t(`pride.camps.${camp}`) }) : t('pride.set_cta');
+  }
+
+  function setCta(app, other) {
+    return app.h('button', { type: 'button', id: 'pride-set-cta', class: 'btn link pride-set-cta', 'data-camp': validCamp(other) || '', onclick: () => openPicker(app) }, ctaText(other));
+  }
+
+  /** The challenger revisiting (played, no own row) is compared with the top friend, never with itself. */
+  function boardIsFrom(c) {
+    return Boolean(c.you_played) && !(c.friends || []).some((f) => f && f.is_you);
+  }
+
+  function boardSpark(app, section, c, profile) {
+    const board = section.querySelector('#friend-board');
+    const friends = c.friends || [];
+    const me = boardIsFrom(c) ? null : cleanProfile(profile);
+    if (board) placeSpark(app, campSpark(me, c.from_profile, friends), board);
+  }
+
+  /** Own row chip: replace or prepend .pp-id only; the li text, data-podium and data-medal stay. */
+  function setYouChip(app, section, p) {
+    const you = section.querySelector('#friend-board > li.is-you');
+    if (!you) return;
+    const old = you.querySelector('.pp-id');
+    if (old) old.remove();
+    const chip = identityChip(app, p);
+    if (chip) you.prepend(chip);
+  }
+
+  // A player already on the board without a local identity: ask the server once; set it in place or offer the CTA
+  // at the very end of the section (after #landing-actions, so board, spark, actions keep their order).
+  function boardCta(app, section, c) {
+    if (!c.you_played || section.querySelector('#pride-set-cta')) return;
+    if (hasProfile(app._profile || readProfile())) return;
+    serverProfile(app, section).then((r) => {
+      if (!r) return;
+      if (hasProfile(r.p)) {
+        app._profile = writeProfile(undefined, r.p);
+        refreshAfterSave(app, app._profile);
+      } else if (!section.querySelector('#pride-set-cta')) {
+        section.append(setCta(app, boardIsFrom(c) ? null : c.from_profile));
+      }
+    });
+  }
+
+  /** After a save (or a server profile found later): repaint home pill, /c/ board and rematch card without reload. */
+  function refreshAfterSave(app, p) {
+    const doc = root.document;
+    const idCard = app._id('home-identity');
+    if (idCard) fillIdentity(app, idCard, p);
+    const section = doc.querySelector('.challenge-landing');
+    const c = app._prideBoardCtx;
+    if (section && c && String(section.getAttribute('data-code')) === String(c.code)) {
+      const cta = section.querySelector('#pride-set-cta');
+      if (cta) cta.remove();
+      setYouChip(app, section, p);
+      boardSpark(app, section, c, p);
+    }
+    const card = app._id('duel-rematch');
+    if (card) {
+      for (const sel of ['#duel-vs', '#camp-spark', '#pride-set-cta']) {
+        const n = card.querySelector(sel);
+        if (n) n.remove();
+      }
+      decorateRematch(app);
+    }
+  }
+
   function decorateBoard(app, c) {
     ensureCss();
     const section = root.document.querySelector('.challenge-landing');
@@ -445,34 +532,57 @@
     const isFrom = Boolean(c.you_played) && !friends.some((f) => f && f.is_you);
     const me = isFrom ? null : cleanProfile(app._profile || readProfile());
     if (board) placeSpark(app, campSpark(me, c.from_profile, friends), board);
+    app._prideBoardCtx = c;
+    boardCta(app, section, c);
     return chip;
   }
 
-  function decorateRematch(app) {
-    ensureCss();
-    const card = app._id('duel-rematch');
-    if (!card || card.querySelector('.pp-vs')) return null;
-    const me = cleanProfile(app._profile || readProfile());
-    const them = app._duelFromProfile;
-    if (!hasProfile(me) && !hasProfile(them)) return null;
+  function vsRow(app, card, me, them) {
     const mine = identityChip(app, me);
     const theirs = them ? identityChip(app, them) : null;
+    if (!mine && !theirs) return null;
     const row = app.h('div', { class: 'pp-vs', id: 'duel-vs' },
       mine ? app.h('span', { class: 'pp-vs-side is-you' }, mine, app.h('span', { class: 'small pp-you' }, t('pride.you_tag'))) : null,
       theirs ? app.h('span', { class: 'pp-vs-side' }, theirs) : null);
     const h2 = card.querySelector('h2');
     if (h2) h2.after(row);
     else card.prepend(row);
-    // CP15b: only when both sides have a camp (no friend stand-in here). A profile saved on another
-    // device is read from the server once when the local copy has no camp.
-    const spark = () => placeSpark(app, validCamp(me) && validCamp(them) ? campSpark(me, them, []) : null, row);
-    if (validCamp(me) || !validCamp(them) || !root.PP_API) spark();
-    else {
-      root.PP_API.get('/api/me/profile').then((res) => {
-        const p = cleanProfile(res && (res.profile || res));
-        if (validCamp(p) && row.isConnected) placeSpark(app, campSpark(p, them, []), row);
-      }).catch(() => null);
+    // CP15b: only when both sides have a camp (no friend stand-in here).
+    placeSpark(app, validCamp(me) && validCamp(them) ? campSpark(me, them, []) : null, row);
+    return row;
+  }
+
+  function decorateRematch(app) {
+    ensureCss();
+    const card = app._id('duel-rematch');
+    if (!card || card.querySelector('.pp-vs') || card.querySelector('#pride-set-cta')) return null;
+    const me = cleanProfile(app._profile || readProfile());
+    const them = app._duelFromProfile;
+    const row = vsRow(app, card, me, them);
+    if (hasProfile(me)) {
+      // CP15b: a camp saved on another device is read from the server once when the local copy has none.
+      if (!validCamp(me) && validCamp(them)) {
+        serverProfile(app, card).then((r) => {
+          if (r && validCamp(r.p) && row && row.isConnected) placeSpark(app, campSpark(r.p, them, []), row);
+        });
+      }
+      return row;
     }
+    // V4 CP16b: no local identity (whatever the opponent has). The server decides: a profile from another
+    // device is set in place; an empty one gets #pride-set-cta after .duel-actions (never in .result-actions).
+    serverProfile(app, card).then((r) => {
+      if (!r) return;
+      if (hasProfile(r.p)) {
+        app._profile = writeProfile(undefined, r.p);
+        refreshAfterSave(app, app._profile);
+        return;
+      }
+      if (card.querySelector('#pride-set-cta')) return;
+      const btn = setCta(app, them);
+      const acts = card.querySelector('.duel-actions');
+      if (acts && acts.parentNode === card) acts.after(btn);
+      else card.append(btn);
+    });
     return row;
   }
 
@@ -520,7 +630,7 @@
     ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
     cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
     askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
-    decorateBoard, decorateRematch, campSpark, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
+    decorateBoard, decorateRematch, refreshAfterSave, ctaText, campSpark, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
   if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;

@@ -49,6 +49,7 @@
     "hero_sub": "Vois qui régnait où, puis place de vrais événements sur les frontières de leur époque.",
     "daily_cta": "Jouer au défi du jour",
     "daily_done_tpl": "Score du jour : {score}",
+    "daily_done_streak_tpl": "Score du jour : {score} · Série de {n} jours",
     "warmup_line": "Tu pars en Italie ? Fais l’échauffement historique de 5 minutes à travers cinq villes.",
     "warmup_cta": "Commencer l’échauffement",
     "countdown_line": "Indique ta date de départ pour recevoir un pin d’histoire par jour jusqu’au décollage.",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "Choisis un insigne historique",
+    "set_cta": "Choisis une figurine et ton camp",
+    "set_cta_camp_tpl": "{a} est sur ce classement. Choisis ton camp",
     "badge_edit": "Modifier",
     "picker_title": "Ton identité historique",
     "picker_sub": "Titres prédéfinis, aucun nom. Tes amis le voient sur les classements de défi.",

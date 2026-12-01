@@ -147,7 +147,7 @@
         const run = await root.PP_API.get('/api/daily', { pack: this.pack.id, d: this.playDate() });
         if (run.played) {
           const row = this._id('row-daily');
-          const txt = t('home.daily_done_tpl', { score: run.played.total });
+          const txt = dailyDoneCopy(t, run.played);
           if (state === 'returning') dailyNote.textContent = txt;
           else if (row) row.prepend(h('p', { class: 'daily-done' }, txt));
         }
@@ -569,7 +569,15 @@
     }
   }
 
-  const PP_TOUR = { TOUR_SLUG, TOUR_ITEMS, WARMUP_TARGETS, WARMUP_YEAR, FINALE_YEAR, homeState, warmupStep, stageFor, readFlag, writeFlag, readIntroSeen, writeIntroSeen, DONE_KEY, INTRO_KEY, TourGuideMixin };
+  /** V4 CP16b: today's score, plus the server streak (played.streak.cur) only when it is a whole number >= 1. */
+  function dailyDoneCopy(tr, played) {
+    const s = played && played.streak;
+    const n = s && Number.isInteger(s.cur) ? s.cur : 0;
+    const score = played ? played.total : 0;
+    return n >= 1 ? tr('home.daily_done_streak_tpl', { score, n }) : tr('home.daily_done_tpl', { score });
+  }
+
+  const PP_TOUR = { dailyDoneCopy, TOUR_SLUG, TOUR_ITEMS, WARMUP_TARGETS, WARMUP_YEAR, FINALE_YEAR, homeState, warmupStep, stageFor, readFlag, writeFlag, readIntroSeen, writeIntroSeen, DONE_KEY, INTRO_KEY, TourGuideMixin };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_TOUR;
   if (typeof window === 'undefined') return;
   root.PP_TOUR = PP_TOUR;

@@ -49,6 +49,7 @@
     "hero_sub": "先看清当年谁统治哪里，再把真实事件标在那个时代的疆界上。",
     "daily_cta": "开始每日挑战",
     "daily_done_tpl": "今日得分：{score}",
+    "daily_done_streak_tpl": "今日得分：{score} · 连续 {n} 天",
     "warmup_line": "要去意大利？花 5 分钟走一遍五座城市的历史热身。",
     "warmup_cta": "开始热身",
     "countdown_line": "设好出发日期，起飞前每天解锁一道历史落点题。",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "选一枚历史身份徽章",
+    "set_cta": "选一枚公仔和城市阵营",
+    "set_cta_camp_tpl": "榜上已有{a}，选你的阵营加入",
     "badge_edit": "修改",
     "picker_title": "你的历史身份",
     "picker_sub": "只有预设头衔，不填名字。好友会在挑战榜上看到。",

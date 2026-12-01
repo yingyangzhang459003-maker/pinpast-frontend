@@ -49,6 +49,7 @@
     "hero_sub": "Scopri chi governava dove, poi piazza eventi reali sui confini dell'epoca.",
     "daily_cta": "Gioca la sfida del giorno",
     "daily_done_tpl": "Punteggio di oggi: {score}",
+    "daily_done_streak_tpl": "Punteggio di oggi: {score} · Serie di {n} giorni",
     "warmup_line": "Parti per l'Italia? Fai il riscaldamento storico di 5 minuti in cinque città.",
     "warmup_cta": "Inizia il riscaldamento",
     "countdown_line": "Imposta la data di partenza e ricevi una domanda di storia al giorno fino al decollo.",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "Scegli uno stemma storico",
+    "set_cta": "Scegli una statuetta e la tua città",
+    "set_cta_camp_tpl": "{a} è in classifica. Scegli il tuo stemma",
     "badge_edit": "Modifica",
     "picker_title": "La tua identità storica",
     "picker_sub": "Solo titoli predefiniti, nessun nome. Gli amici lo vedono nelle classifiche delle sfide.",

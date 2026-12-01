@@ -49,6 +49,7 @@
     "hero_sub": "See who ruled where, then pin real events on the borders of their time.",
     "daily_cta": "Play Daily Challenge",
     "daily_done_tpl": "Today's score: {score}",
+    "daily_done_streak_tpl": "Today's score: {score} · {n}-day streak",
     "warmup_line": "Heading to Italy? Take the 5-minute history warmup across five cities.",
     "warmup_cta": "Start Warmup",
     "countdown_line": "Set your departure date for one daily history pin until takeoff.",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "Pick a historical identity badge",
+    "set_cta": "Pick a figurine & city camp",
+    "set_cta_camp_tpl": "{a} is on this board. Pick your camp",
     "badge_edit": "Edit",
     "picker_title": "Your historical identity",
     "picker_sub": "Preset titles, never names. Friends see it on challenge boards.",

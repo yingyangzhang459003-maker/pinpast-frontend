@@ -49,6 +49,7 @@
     "hero_sub": "Descubre quién gobernaba dónde y luego sitúa hechos reales sobre las fronteras de su época.",
     "daily_cta": "Juega el reto diario",
     "daily_done_tpl": "Puntuación de hoy: {score}",
+    "daily_done_streak_tpl": "Puntuación de hoy: {score} · Racha de {n} días",
     "warmup_line": "¿Vas a Italia? Haz el calentamiento histórico de 5 minutos por cinco ciudades.",
     "warmup_cta": "Empezar calentamiento",
     "countdown_line": "Indica tu fecha de salida y recibe una pregunta de historia al día hasta el despegue.",
@@ -500,6 +501,8 @@
   },
   "pride": {
     "badge_cta": "Elige una insignia histórica",
+    "set_cta": "Elige una figurita y tu bando",
+    "set_cta_camp_tpl": "{a} ya está en la tabla. Elige tu bando",
     "badge_edit": "Editar",
     "picker_title": "Tu identidad histórica",
     "picker_sub": "Solo títulos predefinidos, sin nombres. Tus amigos lo ven en las tablas de reto.",
