@@ -587,6 +587,8 @@
     "route_warmup": "dem Italien-Warm-up",
     "route_quest": "einer Italien-Route",
     "route_city_tpl": "Stadt-Blitz: {city}",
+    "route_era_wars": "den Italienischen Kriegen (1494–1559)",
+    "route_era_risorgimento": "dem Weg zur Einigung (1848–1871)",
     "image_alt_tpl": "{brand} Herausforderung: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",

@@ -587,6 +587,8 @@
     "route_warmup": "意大利热身线",
     "route_quest": "一条意大利任务线",
     "route_city_tpl": "城市闪击：{city}",
+    "route_era_wars": "意大利战争（1494–1559）",
+    "route_era_risorgimento": "意大利统一之路（1848–1871）",
     "image_alt_tpl": "{brand} 挑战卡：{route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",

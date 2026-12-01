@@ -587,6 +587,8 @@
     "route_warmup": "el calentamiento de Italia",
     "route_quest": "una ruta por Italia",
     "route_city_tpl": "Blitz urbano: {city}",
+    "route_era_wars": "las Guerras Italianas (1494–1559)",
+    "route_era_risorgimento": "Camino hacia la Unificación (1848–1871)",
     "image_alt_tpl": "Reto {brand}: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",

@@ -175,6 +175,13 @@ test('A challenges B: ghost after the guess only, verdict, rematch card, inbox f
   await expect(inbox).toBeVisible();
   await shot(page, 'a-inbox');
   await expect(inbox.locator(`.inbox-row[data-code="${code}"]`)).toBeVisible();
+  // V4 CP19b: unstubbed /api/me/challenges carries kind/slug/date, so the row names the real route.
+  const aRow = inbox.locator(`.inbox-row[data-code="${code}"]`);
+  const aRoute = aRow.locator('.inbox-route');
+  await expect(aRoute).toBeVisible();
+  await expect(aRoute).toHaveText(c('challenge.route_kind_tpl', { kind: c('result.kind.warmup'), stops: c('blitz.rounds_badge') }));
+  expect((await aRoute.innerText()).trim()).not.toBe('');
+  expect(await aRow.innerText()).not.toContain('::');
   const seenP = page.waitForResponse((r) => r.url().includes('/api/me/challenges/seen'));
   await inbox.locator('.inbox-dismiss').first().click();
   await seenP;
@@ -289,6 +296,11 @@ test('CP15 /c/ landing: route line, city camera, group actions only after playin
   // A (the challenger) opens the board from the inbox: same actions.
   await page.goto('/');
   await waitReady(page);
+  // V4 CP19b: the unstubbed inbox row shows the City Blitz route name above the row text.
+  const cityRow = page.locator(`#home-inbox .inbox-row[data-code="${code}"]`);
+  await expect(cityRow.locator('.inbox-route')).toBeVisible();
+  await expect(cityRow.locator('.inbox-route')).toHaveText(route);
+  expect(await cityRow.innerText()).not.toContain('::');
   await page.locator(`#home-inbox .inbox-row[data-code="${code}"] .inbox-open`).click();
   await expect(page.locator('#landing-actions')).toBeVisible();
   await expect(page.locator('#challenge-route')).toHaveText(route);

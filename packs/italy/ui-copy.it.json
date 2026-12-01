@@ -587,6 +587,8 @@
     "route_warmup": "il riscaldamento sull'Italia",
     "route_quest": "un percorso italiano",
     "route_city_tpl": "Blitz in città: {city}",
+    "route_era_wars": "Guerre d’Italia (1494–1559)",
+    "route_era_risorgimento": "Verso l’Unità d’Italia (1848–1871)",
     "image_alt_tpl": "Sfida {brand}: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",
