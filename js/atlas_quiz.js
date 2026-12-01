@@ -535,6 +535,7 @@
       if (q.code && typeof this._duel === 'function') {
         this._duel('renderResult', q, res).then(() => (typeof this._pride === 'function' ? this._pride('decorateRematch') : null));
       }
+      if (!q.code && typeof this._pride === 'function') this._pride('soloCta', q);
       if (typeof this._renderTourFinale === 'function') this._renderTourFinale(res);
       // V4 CP8: 5-stop chronicle + passport stamp banner, after the last .result-actions row (lazy).
       if (typeof this._chronicle === 'function') this._chronicle(q, res);

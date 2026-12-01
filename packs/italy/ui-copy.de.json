@@ -108,7 +108,7 @@
     "what_label": "Was geschah",
     "polity_label": "Wem gehörte das Land",
     "now_label": "Heute",
-    "polity_hidden": "Die Grenzen waren hier damals unklar, daher wird kein Herrscher angezeigt.",
+    "polity_hidden": "Die Quellen sind sich über den damaligen Herrscher hier uneins, daher wird keiner genannt. Kartengrenzen sind annähernd.",
     "source_label": "Quellen",
     "source_link_tpl": "{title}",
     "open_map_tpl": "Karte im Jahr {year} öffnen",
@@ -210,7 +210,8 @@
     "export_video_done": "15-s-Rückblick-Video ist fertig.",
     "export_video_bg_abort": "Aufnahme gestoppt, weil der Tab in den Hintergrund gewechselt ist. Versuch es erneut oder speichere das PNG.",
     "export_video_fallback": "Videoexport ist in diesem Browser nicht verfügbar. Stattdessen wurde die Karte als PNG gespeichert.",
-    "save_video_btn": "Video speichern"
+    "save_video_btn": "Video speichern",
+    "share_video_btn": "Video teilen"
   },
   "paywall": {
     "title": "Alle Italien-Routen freischalten",
@@ -502,6 +503,7 @@
   "pride": {
     "badge_cta": "Wähle ein historisches Abzeichen",
     "set_cta": "Figur & Stadtlager wählen",
+    "sign_cta": "Ergebnis signieren: Figur & Lager wählen",
     "set_cta_camp_tpl": "{a} steht auf der Tafel. Wähle dein Lager",
     "streak_keep_tpl": "Die heutige Tages-Challenge hält deine {n}-Tage-Serie",
     "streak_best_tpl": "Serien-Rekord beim Tages-5er: {n} Tage",

@@ -266,7 +266,7 @@
       setTimeout(() => {
         if (!this.challenge || !this.challenge.answered) return;
         this._fxRipple(ans.x, ans.y, 'fx-ripple is-ink');
-        this._fxPulseAnswerPolity(reveal.answer);
+        this._fxPulseAnswerPolity(reveal.answer, reveal.card && reveal.card.polity_feature);
         if (close) this._fxSeal(ans);
       }, reduceMotion() ? 0 : ARC_MS);
       return close;
@@ -312,14 +312,19 @@
       return off;
     }
 
-    _fxPulseAnswerPolity(answer) {
-      if (!answer || typeof this.polityAt !== 'function') return;
-      const p = this.polityAt({ lat: answer.lat, lng: answer.lng });
-      if (!p) return;
-      const el = this.grpPolities.querySelector(`path[data-n="${CSS.escape(String(p.n))}"]`);
-      if (!el) return;
+    // V4 CP21 (R10-5): no pulse when the card names no ruler (polity hidden); the ink ripple stays.
+    _fxPulseAnswerPolity(answer, polityFeature) {
+      if (!polityFeature || !this.grpPolities) return false;
+      const q = (n) => this.grpPolities.querySelector(`path[data-n="${CSS.escape(String(n))}"]`);
+      let el = q(polityFeature);
+      if (!el && answer && typeof this.polityAt === 'function') {
+        const p = this.polityAt({ lat: answer.lat, lng: answer.lng });
+        el = p ? q(p.n) : null;
+      }
+      if (!el) return false;
       el.classList.add('is-answer-pulse');
       setTimeout(() => el.classList.remove('is-answer-pulse'), 1300);
+      return true;
     }
 
     // Wax seal (spring, 250 ms) with 8 copperplate ticks, then the local flake canvas.

@@ -483,6 +483,16 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  // CP21: system share for PNG + video
+  const mkFile = (b, n, type) => (typeof File === 'function' ? new File([b], n, { type }) : null);
+  function canShareFile(f) {
+    try { return Boolean(f && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [f] })); } catch (_) { return false; }
+  }
+  function shareFile(blob, name, type) {
+    const f = mkFile(blob, name, type);
+    return canShareFile(f) ? navigator.share({ files: [f], title: t('poster.title') }).catch(() => {}) : downloadBlob(blob, name);
+  }
+
   function ensureModalDom(ctrl) {
     if (modalRefs) return modalRefs;
     const h = ctrl.h;
@@ -493,9 +503,10 @@
     // V2A-2 B2: 15 s 9:16 recap video. js/recap_video.js is injected on the first click only.
     const videoBtn = h('button', { type: 'button', class: 'btn secondary', id: 'poster-video' });
     const videoSave = h('button', { type: 'button', class: 'btn primary', id: 'poster-video-save', hidden: true });
+    const videoShare = h('button', { type: 'button', class: 'btn secondary', id: 'poster-video-share', hidden: true });
     const videoStatus = h('p', { class: 'poster-video-status small', id: 'poster-video-status', role: 'status', 'aria-live': 'polite' });
     const root = h('div', { class: 'poster-modal', id: 'poster-modal', role: 'dialog', 'aria-modal': 'true', hidden: true },
-      h('div', { class: 'poster-inner' }, canvas, h('div', { class: 'poster-actions' }, saveBtn, shareBtn, videoBtn, videoSave, closeBtn), videoStatus));
+      h('div', { class: 'poster-inner' }, canvas, h('div', { class: 'poster-actions' }, saveBtn, shareBtn, videoBtn, videoSave, videoShare, closeBtn), videoStatus));
     videoBtn.addEventListener('click', () => exportVideo(ctrl));
     document.body.appendChild(root);
     saveBtn.addEventListener('click', () => {
@@ -504,15 +515,7 @@
     });
     shareBtn.addEventListener('click', () => {
       if (!lastRenderState || typeof navigator.share !== 'function') return;
-      canvasToBlob(lastRenderState.canvas).then((blob) => {
-        if (!blob || typeof File !== 'function') return;
-        const file = new File([blob], fileName(lastRenderState.data), { type: 'image/png' });
-        if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] })) {
-          downloadBlob(blob, file.name);
-          return;
-        }
-        navigator.share({ files: [file], title: t('poster.title') }).catch(() => {});
-      });
+      canvasToBlob(lastRenderState.canvas).then((blob) => blob && typeof File === 'function' && shareFile(blob, fileName(lastRenderState.data), 'image/png'));
     });
     closeBtn.addEventListener('click', close);
     if (!escListenerAttached) {
@@ -521,7 +524,7 @@
         if (e.key === 'Escape' && modalRefs && !modalRefs.root.hidden) close();
       });
     }
-    modalRefs = { root, canvas, saveBtn, shareBtn, closeBtn, videoBtn, videoSave, videoStatus };
+    modalRefs = { root, canvas, saveBtn, shareBtn, closeBtn, videoBtn, videoSave, videoShare, videoStatus };
     return modalRefs;
   }
 
@@ -531,6 +534,8 @@
     refs.closeBtn.textContent = t('poster.close_btn');
     refs.videoBtn.textContent = t('poster.export_video_btn');
     refs.videoSave.textContent = t('poster.save_video_btn');
+    refs.videoShare.textContent = t('poster.share_video_btn');
+    if (!refs.videoBtn.disabled) { refs.videoSave.hidden = refs.videoShare.hidden = true; refs.videoStatus.textContent = ''; }
     refs.closeBtn.setAttribute('aria-label', t('a11y.close'));
     refs.canvas.setAttribute('aria-label', `${t('poster.title')} · ${t('poster.score_tpl', { total: data.total, max: data.max })}`);
     refs.root.setAttribute('aria-label', t('poster.title'));
@@ -574,13 +579,19 @@
     if (!refs || refs.videoBtn.disabled) return;
     refs.videoBtn.disabled = true;
     refs.videoSave.hidden = true;
+    refs.videoShare.hidden = true;
     refs.videoStatus.textContent = t('poster.export_video_busy', { pct: 0 });
     try {
       const R = await loadRecap();
       const out = await R.record(ctrl, { onProgress: (pct) => { refs.videoStatus.textContent = t('poster.export_video_busy', { pct }); } });
       refs.videoStatus.textContent = t('poster.export_video_done');
       refs.videoSave.hidden = false;
-      refs.videoSave.onclick = () => downloadBlob(out.blob, fileName(lastRenderState.data).replace(/\.png$/, out.ext));
+      const vName = fileName(lastRenderState.data).replace(/\.png$/, out.ext);
+      const vMime = String(out.mime || '').split(';')[0] || 'video/webm';
+      refs.videoSave.onclick = () => downloadBlob(out.blob, vName);
+      const canSys = canShareFile(mkFile(out.blob, vName, vMime));
+      refs.videoShare.hidden = !canSys;
+      refs.videoShare.onclick = canSys ? () => shareFile(out.blob, vName, vMime) : null;
       refs.root.dataset.videoMime = out.mime;
     } catch (e) {
       const code = e && e.code;

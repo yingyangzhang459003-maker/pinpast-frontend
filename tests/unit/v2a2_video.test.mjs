@@ -96,7 +96,7 @@ test('film card: preload="none", poster first, all copy from the §5 keys', () =
 
 test('new 2A-2 copy avoids banned words and em dash', () => {
   const vals = [...Object.entries(copy.tour.finale).filter(([k]) => k.startsWith('clip_')), ...Object.entries(copy.poster).filter(([k]) => /video/.test(k))].map(([, v]) => v);
-  assert.equal(vals.length, 11);
+  assert.equal(vals.length, 12);
   for (const v of vals) {
     assert.ok(!/\b(first|most|best|only|largest|oldest|iconic|vibrant)\b/i.test(v), v);
     assert.ok(!v.includes('—'), v);

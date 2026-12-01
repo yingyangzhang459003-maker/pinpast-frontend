@@ -895,6 +895,8 @@
         meta.intro ? h('p', {}, meta.intro) : null,
         h('p', { class: 'quest-meta' }, t('quest.meta_tpl', { n: run.n, min: Math.ceil((run.n * this.pack.timer.soft_sec) / 60) })),
         h('button', { type: 'button', class: 'btn primary', id: 'quest-start', onclick: start }, t(run.played ? 'quest.resume_cta' : 'quest.start_cta'))));
+      // V4 CP21: the landing opens on the route's own view (same as Q1); route() resets it on leave.
+      this._landingCam = this._routeCamera({ kind: 'quest', slug });
       return null;
     }
 

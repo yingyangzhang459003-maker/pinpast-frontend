@@ -108,7 +108,7 @@
     "what_label": "Cosa è successo",
     "polity_label": "Di chi era questa terra",
     "now_label": "Oggi",
-    "polity_hidden": "All'epoca qui i confini erano incerti, quindi non indichiamo chi governava.",
+    "polity_hidden": "Le fonti non concordano su chi governasse qui all’epoca, quindi non indichiamo alcun sovrano. I confini sulla mappa sono indicativi.",
     "source_label": "Fonti",
     "source_link_tpl": "{title}",
     "open_map_tpl": "Apri la mappa al {year}",
@@ -210,7 +210,8 @@
     "export_video_done": "Video riepilogo da 15 s pronto.",
     "export_video_bg_abort": "Registrazione interrotta perché la scheda è passata in background. Riprova o salva il PNG.",
     "export_video_fallback": "L'esportazione video non è disponibile in questo browser. Abbiamo salvato la scheda in PNG.",
-    "save_video_btn": "Salva video"
+    "save_video_btn": "Salva video",
+    "share_video_btn": "Condividi video"
   },
   "paywall": {
     "title": "Sblocca tutti i percorsi sull'Italia",
@@ -502,6 +503,7 @@
   "pride": {
     "badge_cta": "Scegli uno stemma storico",
     "set_cta": "Scegli una statuetta e la tua città",
+    "sign_cta": "Firma il punteggio: figurina e fazione",
     "set_cta_camp_tpl": "{a} è in classifica. Scegli il tuo stemma",
     "streak_keep_tpl": "La sfida del giorno continua la tua serie di {n} giorni",
     "streak_best_tpl": "Record di serie nella Sfida da 5: {n} giorni",

@@ -39,6 +39,7 @@ export class El {
   append(...xs) { this._insert(this.childNodes.length, xs); }
   appendChild(x) { this.append(x); return x; }
   prepend(...xs) { this._insert(0, xs); }
+  before(...xs) { const p = this.parentNode; if (p) p._insert(p.childNodes.indexOf(this), xs); }
   after(...xs) { const p = this.parentNode; if (p) p._insert(p.childNodes.indexOf(this) + 1, xs); }
   remove() { const p = this.parentNode; if (p) { p.childNodes.splice(p.childNodes.indexOf(this), 1); this.parentNode = null; } }
   replaceWith(x) { this.after(x); this.remove(); }

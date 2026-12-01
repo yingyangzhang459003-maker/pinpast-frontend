@@ -549,6 +549,49 @@
     });
   }
 
+  // V4 CP21 (R10-1): solo #result, no identity anywhere: "sign this score" right before .secondary-row
+  // (outside .result-actions, so #result-next / #stamp-banner / #chr-best / #result-chronicle keep their order).
+  function soloCta(app, q) {
+    if (!q || q.code) return null;
+    const result = app._id('result');
+    const sec = result && result.querySelector('.result-actions.secondary-row');
+    if (!result || !sec || result.querySelector('#pride-set-cta') || result.querySelector('#result-identity')) return null;
+    const css = ensureCss();
+    if (hasProfile(app._profile || readProfile())) return null;
+    return serverProfile(app, result).then((r) => {
+      if (!r) return null;
+      if (hasProfile(r.p)) {
+        app._profile = writeProfile(undefined, r.p);
+        refreshAfterSave(app, app._profile);
+        return null;
+      }
+      if (!result.isConnected || !sec.isConnected || result.querySelector('#pride-set-cta')) return null;
+      const waitCss = Boolean(css && !css.sheet && typeof css.addEventListener === 'function');
+      const btn = app.h('button', { type: 'button', id: 'pride-set-cta', class: 'btn link pride-set-cta', 'data-solo': '1', hidden: waitCss || null, onclick: () => openPicker(app) }, t('pride.sign_cta'));
+      if (waitCss) {
+        const show = () => { btn.hidden = false; };
+        css.addEventListener('load', show, { once: true });
+        css.addEventListener('error', show, { once: true });
+        setTimeout(show, 1500);
+      }
+      sec.before(btn);
+      return btn;
+    });
+  }
+
+  /** Solo #result after a save: drop the CTA, show the compact identity line before .secondary-row. */
+  function soloIdentity(app, p) {
+    const result = app._id('result');
+    if (!result || app._id('duel-rematch')) return;
+    const cta = result.querySelector('#pride-set-cta');
+    if (cta) cta.remove();
+    const old = result.querySelector('#result-identity');
+    if (old) old.remove();
+    const sec = result.querySelector('.result-actions.secondary-row');
+    const chip = hasProfile(p) && sec ? identityChip(app, p) : null;
+    if (chip) sec.before(app.h('p', { id: 'result-identity', class: 'result-identity' }, chip));
+  }
+
   /** After a save (or a server profile found later): repaint home pill, /c/ board and rematch card without reload. */
   function refreshAfterSave(app, p) {
     const doc = root.document;
@@ -570,6 +613,7 @@
       }
       decorateRematch(app);
     }
+    soloIdentity(app, p);
   }
 
   function decorateBoard(app, c) {
@@ -695,7 +739,7 @@
     ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
     cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
     askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
-    decorateBoard, decorateRematch, refreshAfterSave, ctaText, campSpark, dayDiff, homeStreakState, placeHomeStreak, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
+    decorateBoard, decorateRematch, refreshAfterSave, soloCta, ctaText, campSpark, dayDiff, homeStreakState, placeHomeStreak, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
   if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;

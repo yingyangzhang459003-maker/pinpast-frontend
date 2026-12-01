@@ -61,3 +61,5 @@ a.pr-stamp.is-done:hover .pp-seal, a.pr-stamp.is-done:focus-visible .pp-seal { b
 .home-streak { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; }
 .home-streak.is-keep { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; margin: 0 0 10px; border-radius: 999px; border: 1px solid rgba(176,74,47,.35); background: rgba(176,74,47,.08); color: var(--vermilion, #b04a2f); font-weight: 600; text-decoration: none; }
 .home-streak.is-best { margin: 0 0 10px; color: var(--text-secondary, #5a524a); }
+.result-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; margin: 8px 0 0; min-width: 0; }
+.result-identity .pp-id { flex-wrap: wrap; margin-right: 0; max-width: 100%; }

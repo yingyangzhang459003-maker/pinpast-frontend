@@ -108,7 +108,7 @@
     "what_label": "Ce qui s’est passé",
     "polity_label": "À qui appartenait ce territoire",
     "now_label": "Aujourd’hui",
-    "polity_hidden": "Les frontières étaient incertaines ici à l’époque, aucun souverain n’est donc indiqué.",
+    "polity_hidden": "Les sources divergent sur le souverain de ce lieu à l’époque, aucun n’est donc indiqué. Les frontières sur la carte sont approximatives.",
     "source_label": "Sources",
     "source_link_tpl": "{title}",
     "open_map_tpl": "Ouvrir la carte en {year}",
@@ -210,7 +210,8 @@
     "export_video_done": "Vidéo récap de 15 s prête.",
     "export_video_bg_abort": "Enregistrement interrompu : l’onglet est passé en arrière-plan. Réessaie ou enregistre le PNG.",
     "export_video_fallback": "L’export vidéo n’est pas disponible dans ce navigateur. La carte a été enregistrée en PNG à la place.",
-    "save_video_btn": "Enregistrer la vidéo"
+    "save_video_btn": "Enregistrer la vidéo",
+    "share_video_btn": "Partager la vidéo"
   },
   "paywall": {
     "title": "Débloque tous les parcours en Italie",
@@ -502,6 +503,7 @@
   "pride": {
     "badge_cta": "Choisis un insigne historique",
     "set_cta": "Choisis une figurine et ton camp",
+    "sign_cta": "Signez ce score : figurine et camp",
     "set_cta_camp_tpl": "Sur ce classement : {a}. Choisis ton camp",
     "streak_keep_tpl": "Le défi du jour prolonge ta série de {n} jours",
     "streak_best_tpl": "Record de série au 5 du jour : {n} jours",

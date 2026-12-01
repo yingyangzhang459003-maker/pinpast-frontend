@@ -40,9 +40,9 @@ test('R9-4: og title / alt / era routes per language; no em dash; en dash years'
   assert.ok(!/ su (il|le|la|i|gli|lo|l’) /.test(OG.it.title.replace('{route}', copy.it.og.route_warmup)));
 });
 
-test('R9-4 + R9-3: 527 keys in all 6 languages, 0 em dash anywhere in copy; generated og_copy.ts in sync', () => {
+test('R9-4 + R9-3: 529 keys in all 6 languages, 0 em dash anywhere in copy; generated og_copy.ts in sync', () => {
   const en = flatKeys(copy.en).sort();
-  assert.equal(en.length, 527);
+  assert.equal(en.length, 529);
   for (const l of LANGS) {
     assert.deepEqual(flatKeys(copy[l]).sort(), en, l);
     assert.ok(!read(l === 'en' ? 'packs/italy/ui-copy.json' : `packs/italy/ui-copy.${l}.json`).includes('\u2014'), `${l} em dash`);

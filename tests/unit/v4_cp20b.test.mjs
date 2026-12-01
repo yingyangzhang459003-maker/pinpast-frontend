@@ -174,7 +174,7 @@ test('CP20b duel.css guard: #home-blitz / #home-inbox hidden until the <link> lo
 });
 
 // ---------- budgets ----------
-test('CP20b budgets: initial load <= 409600 B, duel.js / recap_video.js lazy and <= 122880 B, 527 keys x 6, 0 em dash', () => {
+test('CP20b budgets: initial load <= 409600 B, duel.js / recap_video.js lazy and <= 122880 B, 529 keys x 6, 0 em dash', () => {
   const idx = read('index.html');
   const assets = [...idx.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css))"/g)].map((m) => m[1]);
   const total = Buffer.byteLength(idx) + assets.reduce((s, a) => s + fs.statSync(path.join(ROOT, a.slice(1))).size, 0);
@@ -184,7 +184,7 @@ test('CP20b budgets: initial load <= 409600 B, duel.js / recap_video.js lazy and
     assert.ok(!idx.includes(f), `${f} lazy`);
   }
   const en = flatKeys(copy.en).sort();
-  assert.equal(en.length, 527);
+  assert.equal(en.length, 529);
   for (const l of LANGS) {
     assert.deepEqual(flatKeys(copy[l]).sort(), en, l);
     assert.ok(!read(l === 'en' ? 'packs/italy/ui-copy.json' : `packs/italy/ui-copy.${l}.json`).includes('\u2014'), l);

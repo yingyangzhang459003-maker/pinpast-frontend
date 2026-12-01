@@ -108,7 +108,7 @@
     "what_label": "What happened",
     "polity_label": "Whose land was it",
     "now_label": "Today",
-    "polity_hidden": "Borders here were uncertain then, so no ruler is shown.",
+    "polity_hidden": "Sources disagree on who ruled this spot, so no ruler is named. Map borders are approximate.",
     "source_label": "Sources",
     "source_link_tpl": "{title}",
     "open_map_tpl": "Open the map at {year}",
@@ -210,7 +210,8 @@
     "export_video_done": "15s recap video ready.",
     "export_video_bg_abort": "Recording stopped when tab moved to background. Retry or save PNG.",
     "export_video_fallback": "Video export is unavailable in this browser. Saved PNG card instead.",
-    "save_video_btn": "Save Video"
+    "save_video_btn": "Save Video",
+    "share_video_btn": "Share video"
   },
   "paywall": {
     "title": "Unlock all Italy routes",
@@ -502,6 +503,7 @@
   "pride": {
     "badge_cta": "Pick a historical identity badge",
     "set_cta": "Pick a figurine & city camp",
+    "sign_cta": "Sign this score: pick a figurine & camp",
     "set_cta_camp_tpl": "{a} is on this board. Pick your camp",
     "streak_keep_tpl": "Today's Daily 5 keeps your {n}-day streak",
     "streak_best_tpl": "Daily 5 streak record: {n} days",

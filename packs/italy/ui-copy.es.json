@@ -108,7 +108,7 @@
     "what_label": "Qué pasó",
     "polity_label": "De quién era esta tierra",
     "now_label": "Hoy",
-    "polity_hidden": "Aquí las fronteras eran inciertas en esa época, así que no indicamos quién gobernaba.",
+    "polity_hidden": "Las fuentes discrepan sobre quién gobernaba aquí en esa época, así que no indicamos ningún gobernante. Las fronteras del mapa son aproximadas.",
     "source_label": "Fuentes",
     "source_link_tpl": "{title}",
     "open_map_tpl": "Abrir el mapa en {year}",
@@ -210,7 +210,8 @@
     "export_video_done": "Vídeo resumen de 15 s listo.",
     "export_video_bg_abort": "La grabación se detuvo porque la pestaña pasó a segundo plano. Reinténtalo o guarda el PNG.",
     "export_video_fallback": "La exportación de vídeo no está disponible en este navegador. Hemos guardado la tarjeta en PNG.",
-    "save_video_btn": "Guardar vídeo"
+    "save_video_btn": "Guardar vídeo",
+    "share_video_btn": "Compartir vídeo"
   },
   "paywall": {
     "title": "Desbloquea todas las rutas de Italia",
@@ -502,6 +503,7 @@
   "pride": {
     "badge_cta": "Elige una insignia histórica",
     "set_cta": "Elige una figurita y tu bando",
+    "sign_cta": "Firma esta puntuación: figura y bando",
     "set_cta_camp_tpl": "{a} ya está en la tabla. Elige tu bando",
     "streak_keep_tpl": "El reto diario mantiene tu racha de {n} días",
     "streak_best_tpl": "Récord de racha en el Reto de 5: {n} días",
