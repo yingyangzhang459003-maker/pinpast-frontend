@@ -25,6 +25,7 @@
   ];
   const UNIFY_YEAR = 1861;
   const MAP_BOX = { x: 40, y: 250, w: 640, h: 640 };
+  const GHOST = '#4b5684';
 
   // ---------- pure helpers (unit-tested) ----------
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -154,12 +155,12 @@
     return cv;
   }
 
-  function arc(x, a, b, p, color) {
+  function arc(x, a, b, p, color, width) {
     if (!a || !b || p <= 0) return;
     const mx = (a[0] + b[0]) / 2;
     const my = (a[1] + b[1]) / 2 - Math.min(140, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.35 + 20);
     x.strokeStyle = color;
-    x.lineWidth = 4;
+    x.lineWidth = width || 4;
     x.lineCap = 'round';
     x.beginPath();
     x.moveTo(a[0], a[1]);
@@ -189,6 +190,7 @@
     const data = QP.buildPosterData(ctrl);
     const q = ctrl.challenge;
     const guesses = q.guesses || [];
+    const ghosts = q.ghosts || [];
     const kms = (q.result && q.result.kms) || [];
     const cells = Array.from(data.emoji || '');
     const toXY = project(MAP_BOX, data.pack.bounds);
@@ -208,7 +210,15 @@
         answer: r.answer ? toXY(r.answer.lat, r.answer.lng) : null,
         guess: guesses[idx] ? toXY(guesses[idx].lat, guesses[idx].lng) : null,
         reveal: r,
+        // V4 CP20b: challenger pin from duel.js onReveal, on the same round index.
+        ghost: null,
+        ghostKm: null,
+        ghostPts: null,
       };
+      const g = ghosts[idx];
+      if (g && Number.isFinite(Number(g.lat)) && Number.isFinite(Number(g.lng))) s.ghost = toXY(Number(g.lat), Number(g.lng));
+      if (g && g.km != null && g.km !== '' && Number.isFinite(Number(g.km))) s.ghostKm = Number(g.km);
+      if (g && g.pts != null && g.pts !== '' && Number.isFinite(Number(g.pts))) s.ghostPts = Math.round(Number(g.pts));
       s.name = stopLabel(s, q, today);
       stops.push(s);
     });
@@ -275,9 +285,23 @@
       x.globalAlpha = prev ? b.map : Math.max(b.map, 0.0001);
       if (sc.maps.get(s.year)) x.drawImage(sc.maps.get(s.year), 0, 0);
       x.globalAlpha = 1;
+      // V4 CP20b: pins and arcs stay inside the map box; the challenger (slate dashed) sits under the player.
+      x.save();
+      x.beginPath();
+      x.rect(MAP_BOX.x, MAP_BOX.y, MAP_BOX.w, MAP_BOX.h);
+      x.clip();
+      if (s.ghost) {
+        x.globalAlpha = 0.75;
+        x.setLineDash([8, 6]);
+        arc(x, s.ghost, s.answer, b.arc, GHOST, 3);
+        x.setLineDash([]);
+        x.globalAlpha = 1;
+        pin(x, s.ghost, GHOST, 7);
+      }
       pin(x, s.guess, K.INK_2, 8);
       arc(x, s.guess, s.answer, b.arc, K.VERMILION);
       if (b.arc >= 1) pin(x, s.answer, K.VERMILION, 10);
+      x.restore();
       const flipY = 1 - b.flip;
       x.save();
       x.translate(W / 2, 940);
@@ -300,6 +324,19 @@
       }
       if (kmStr) text(x, kmStr, 28, 1062, { font: K.SANS, color: K.INK_2, x: left + 68, align: 'left', alpha: b.chip });
       text(x, ptsStr, 44, 1068, { font: K.SERIF, color: K.INK, x: left + 68 + kmW, align: 'left', alpha: b.chip });
+      if (s.ghost && Number.isFinite(s.ghostKm) && Number.isFinite(s.ghostPts) && b.chip > 0) {
+        const line = t('duel.ghost_line_tpl', { km: Math.round(s.ghostKm * 10) / 10, pts: s.ghostPts });
+        const px = fitFont(x, line, 22, 14, W - 104, K.SANS);
+        const lw = x.measureText(line).width;
+        const lx = W / 2 - (lw + 22) / 2;
+        x.globalAlpha = b.chip;
+        x.fillStyle = GHOST;
+        x.beginPath();
+        x.arc(lx + 6, 1114 - px * 0.35, 6, 0, Math.PI * 2);
+        x.fill();
+        x.globalAlpha = 1;
+        text(x, line, px, 1114, { font: K.SANS, color: GHOST, x: lx + 22, align: 'left', alpha: b.chip });
+      }
       for (let i = 0; i < ph.stop; i++) running += stops[i].pts;
       running += Math.round(s.pts * b.score);
     } else {
@@ -422,7 +459,7 @@
     });
   }
 
-  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, MAP_BOX, pickMime, phaseAt, stopBeats, pct, localizedFooterDomain, stopLabel, isOriginCleanImg, fitFont, makeScene, loadMaps, loadExtras, drawFrame, record, abort };
+  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, MAP_BOX, GHOST, pickMime, phaseAt, stopBeats, pct, localizedFooterDomain, stopLabel, isOriginCleanImg, fitFont, makeScene, loadMaps, loadExtras, drawFrame, record, abort };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_RECAP;
   if (typeof window !== 'undefined') root.PP_RECAP = PP_RECAP;
 })(typeof window !== 'undefined' ? window : globalThis);

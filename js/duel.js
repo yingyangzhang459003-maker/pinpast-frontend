@@ -211,13 +211,31 @@
   const t = (k, v) => root.PP_COPY.t(k, v);
   const quiet = (p) => { if (p && typeof p.catch === 'function') p.catch(() => {}); };
 
+  // V4 CP20b: returns the <link> so first-paint cards can wait for it (same pattern as pride.js).
   function ensureCss() {
-    if (!root.document || root.document.getElementById('duel-css')) return;
-    const link = root.document.createElement('link');
-    link.id = 'duel-css';
-    link.rel = 'stylesheet';
-    link.href = '/css/duel.css';
-    root.document.head.appendChild(link);
+    const doc = root.document;
+    if (!doc) return null;
+    let link = doc.getElementById('duel-css');
+    if (!link) {
+      link = doc.createElement('link');
+      link.id = 'duel-css';
+      link.rel = 'stylesheet';
+      link.href = '/css/duel.css';
+      doc.head.appendChild(link);
+    }
+    return link;
+  }
+
+  // Hidden until duel.css applies (load / error / 1.5 s), so a cold load never paints unstyled tap targets.
+  function waitForCss(css) {
+    return Boolean(css && !css.sheet && typeof css.addEventListener === 'function');
+  }
+
+  function revealAfterCss(css, card) {
+    const show = () => { card.hidden = false; };
+    css.addEventListener('load', show, { once: true });
+    css.addEventListener('error', show, { once: true });
+    setTimeout(show, 1500);
   }
 
   // "Next duel" link shared by the result card (#duel-next) and the /c/ landing (#landing-next). When no City Blitz
@@ -317,6 +335,13 @@
     if (!ghost || !Number.isFinite(Number(ghost.lat)) || !Number.isFinite(Number(ghost.lng))) return null;
     if (app.challenge !== q || !q.answered || app._id('duel-round')) return null;
     ensureCss();
+    // V4 CP20b: keep the challenger pin for the recap film (memory only, like q.guesses).
+    (q.ghosts = q.ghosts || [])[q.idx] = {
+      lat: Number(ghost.lat),
+      lng: Number(ghost.lng),
+      km: Number.isFinite(Number(ghost.km)) ? Number(ghost.km) : null,
+      pts: Number.isFinite(Number(ghost.pts)) ? Math.round(Number(ghost.pts)) : null,
+    };
     drawGhost(app, guess, ans, reveal, ghost);
     const v = roundVerdict(reveal.km, reveal.pts, ghost.km, ghost.pts);
     (q.duel = q.duel || [])[q.idx] = v.state;
@@ -432,10 +457,12 @@
     const view = app._id('view');
     const home = view && view.querySelector('.panel.home');
     if (!home || app._id('home-blitz')) return null;
-    ensureCss();
+    const css = ensureCss();
+    const waitCss = waitForCss(css);
     const list = app.h('ul', { class: 'blitz-list', 'aria-label': t('blitz.list_label') });
-    const card = app.h('section', { class: 'panel home-blitz', id: 'home-blitz' },
+    const card = app.h('section', { class: 'panel home-blitz', id: 'home-blitz', hidden: waitCss || null },
       app.h('h2', {}, t('blitz.title')), app.h('p', { class: 'small blitz-sub' }, t('blitz.sub')), list);
+    if (waitCss) revealAfterCss(css, card);
     const record = readBlitz(storageOf());
     fillBlitzList(app, list, blitzRows(record, null));
     const inbox = app._id('home-inbox');
@@ -459,8 +486,10 @@
     const sum = inboxSummary(data);
     const view = app._id('view');
     if (!sum.rows.length || !view || app._id('home-inbox')) return null;
-    ensureCss();
-    const card = app.h('section', { class: 'panel home-inbox', id: 'home-inbox', 'aria-live': 'polite' }, app.h('h2', {}, t('inbox.title')));
+    const css = ensureCss();
+    const waitCss = waitForCss(css);
+    const card = app.h('section', { class: 'panel home-inbox', id: 'home-inbox', 'aria-live': 'polite', hidden: waitCss || null }, app.h('h2', {}, t('inbox.title')));
+    if (waitCss) revealAfterCss(css, card);
     for (const r of sum.rows) {
       const open = app.h('a', { href: `/c/${r.code}`, 'data-route': '', class: 'btn secondary inbox-open' }, t('inbox.open_btn'));
       open.addEventListener('click', () => markSeen(r.code));

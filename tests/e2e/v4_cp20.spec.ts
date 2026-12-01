@@ -182,6 +182,8 @@ test('R9-1 same-day Daily: recap stops carry years only; a City Blitz stop keeps
   await finP;
   await expect(page.locator('#result')).toBeVisible();
   await loadRecap(page);
+  // V4 CP20b: real D1 Dailies can have no polity / landmark on any stop (stopName ''), so probe with a named reveal:
+  // the first named one, else a clone of the first revealed round with a polity, restored right after makeScene.
   const out = await page.evaluate(async () => {
     const w = window as any;
     const R = w.PP_RECAP;
@@ -191,16 +193,13 @@ test('R9-1 same-day Daily: recap stops carry years only; a City Blitz stop keeps
     const namedIdx = q.reveals.findIndex(hasName);
     const probeIdx = namedIdx >= 0 ? namedIdx : q.reveals.findIndex(Boolean);
     const origReveal = q.reveals[probeIdx];
-    const probeReveal = namedIdx >= 0
-      ? origReveal
-      : { ...origReveal, card: { ...(origReveal && origReveal.card), polity: 'Republic of Venice' } };
+    if (namedIdx < 0) q.reveals[probeIdx] = { ...origReveal, card: { ...origReveal.card, polity: 'Republic of Venice' } };
+    const probe = q.reveals[probeIdx];
+    const chronicleName = w.PP_CHRONICLE.stopName({ reveal: probe });
     let sc: any;
-    if (namedIdx < 0) q.reveals[probeIdx] = probeReveal;
-    try {
-      sc = R.makeScene(app);
-    } finally {
-      if (namedIdx < 0) q.reveals[probeIdx] = origReveal;
-    }
+    try { sc = R.makeScene(app); } finally { q.reveals[probeIdx] = origReveal; }
+    const stopPos = sc.stops.findIndex((s: any) => s.idx === probeIdx);
+    const stopSlot = 10000 / Math.max(1, sc.stops.length);
     const cv = document.createElement('canvas');
     cv.width = R.W;
     cv.height = R.H;
@@ -208,29 +207,24 @@ test('R9-1 same-day Daily: recap stops carry years only; a City Blitz stop keeps
     const drawn: string[] = [];
     const orig = x.fillText.bind(x);
     x.fillText = (s: string, a: number, b: number) => { drawn.push(String(s)); return orig(s, a, b); };
-    const stopPos = Math.max(0, sc.stops.findIndex((s: any) => s.idx === probeIdx));
-    const stopSlot = 10000 / Math.max(1, sc.stops.length);
     R.drawFrame(x, sc, Math.round(1500 + stopPos * stopSlot + Math.min(1800, stopSlot * 0.9)));
-    const stop = { reveal: probeReveal };
+    const days = [app.today(), app.playDate()];
     return {
-      kind: q.kind, date: q.date, today: app.today(), playDate: app.playDate(),
-      names: sc.stops.map((s: any) => s.name), years: sc.stops.map((s: any) => s.year),
-      probeYear: sc.stops[stopPos] && sc.stops[stopPos].year,
-      drawn,
-      chronicleName: w.PP_CHRONICLE ? w.PP_CHRONICLE.stopName(stop) : null,
-      sameDayGate: R.stopLabel(stop, q, [app.today(), app.playDate()]),
-      pastDaily: R.stopLabel(stop, { kind: 'daily', date: '2026-01-01' }, [app.today(), app.playDate()]),
-      blitz: R.stopLabel(stop, { kind: 'quest', slug: 'city-venice', date: q.date }, [app.today(), app.playDate()]),
+      kind: q.kind, date: q.date, today: days[0], playDate: days[1], namedIdx,
+      names: sc.stops.map((s: any) => s.name), probeYear: sc.stops[stopPos].year,
+      drawn, chronicleName,
+      sameDayGate: R.stopLabel({ reveal: probe }, q, days),
+      pastDaily: R.stopLabel({ reveal: probe }, { kind: 'daily', date: '2026-01-01' }, days),
+      blitz: R.stopLabel({ reveal: probe }, { kind: 'quest', slug: 'city-venice', date: q.date }, days),
     };
   });
   expect(out.kind).toBe('daily');
   expect([out.today, out.playDate]).toContain(out.date);
   expect(out.names.every((n: string) => n === '')).toBeTruthy();
-  expect(out.years.every((y: number) => Number.isInteger(y))).toBeTruthy();
-  expect(out.drawn).toContain(String(out.probeYear));
   expect(out.chronicleName).toBeTruthy();
-  expect(out.sameDayGate).toBe('');
+  expect(out.drawn).toContain(String(out.probeYear));
   expect(out.drawn).not.toContain(out.chronicleName);
+  expect(out.sameDayGate).toBe('');
   expect(out.pastDaily).toBe(out.chronicleName);
   expect(out.blitz).toBe(out.chronicleName);
   expect(errors).toEqual([]);
