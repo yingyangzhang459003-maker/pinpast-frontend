@@ -15,9 +15,9 @@ const vars = (s) => [...String(s).matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]).s
 const fill = (s, v) => String(s).replace(/\{([a-z_]+)\}/g, (_, k) => (v && v[k] !== undefined ? String(v[k]) : `{${k}}`));
 const tr = (lang) => (k, v) => fill(get(copy[lang], k), v);
 
-test('polity_blitz: 20 QIDs, every target is a free quest and a passport stamp', () => {
+test('polity_blitz: 21 QIDs, every target is a free quest and a passport stamp', () => {
   const m = pack.polity_blitz;
-  assert.equal(Object.keys(m).length, 20);
+  assert.equal(Object.keys(m).length, 21);
   const free = new Set(pack.quests.filter((q) => q.free).map((q) => q.slug));
   for (const [q, slug] of Object.entries(m)) {
     assert.match(q, /^Q\d+$/, q);
@@ -29,6 +29,7 @@ test('polity_blitz: 20 QIDs, every target is a free quest and a passport stamp',
   assert.equal(m.Q170174, 'city-rome');
   assert.equal(m.Q173065, 'city-south');
   assert.equal(m.Q48779892, 'city-south', 'both Kingdom of Naples QIDs');
+  assert.equal(m.Q1232887, 'city-north', 'County of Savoy (CP17), same as its successor Duchy Q426025');
 });
 
 test('polity_blitz: every mapped QID exists in the real topo epochs (data/italy/polities)', { skip: !fs.existsSync(path.join(ROOT, 'data/italy/polities/manifest.json')) && 'no polity data' }, () => {

@@ -77,6 +77,13 @@
         home_city: HOME_CITIES.includes(p.home_city) ? p.home_city : null,
       };
     }
+    // V4 CP17: same shape as Worker profile.ts loadStreak (null when no Daily ever counted).
+    function streakOf(u) {
+      const s = u && u.streak;
+      return s && (s.cur > 0 || s.best > 0)
+        ? { cur: s.cur, best: s.best, last_date: s.last || null, shields: s.shields || 0 }
+        : null;
+    }
     function emojiFor(km) {
       for (const r of pack.emoji) if (r.lt_km === null || km < r.lt_km) return r.char;
       return '';
@@ -272,6 +279,7 @@
         return ok(Object.assign(profileOf(u.uid), {
           stamps: slugs.map((rid) => rid.slice(6)),
           stamp_best: Object.fromEntries(slugs.map((rid) => [rid.slice(6), mine[rid].total])),
+          streak: streakOf(u),
         }));
       }],
       ['PUT', /^\/api\/me\/profile$/, (u, m, q, b) => {
@@ -288,6 +296,7 @@
         return ok(Object.assign(profileOf(u.uid), {
           stamps: slugs.map((rid) => rid.slice(6)),
           stamp_best: Object.fromEntries(slugs.map((rid) => [rid.slice(6), mine[rid].total])),
+          streak: streakOf(u),
         }));
       }],
       // V4 CP4 challenger inbox (owner view; wins = friends below the owner's total).

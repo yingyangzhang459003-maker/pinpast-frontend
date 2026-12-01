@@ -503,6 +503,8 @@
     "badge_cta": "Elige una insignia histórica",
     "set_cta": "Elige una figurita y tu bando",
     "set_cta_camp_tpl": "{a} ya está en la tabla. Elige tu bando",
+    "streak_keep_tpl": "El reto diario mantiene tu racha de {n} días",
+    "streak_best_tpl": "Mejor racha: {n} días",
     "badge_edit": "Editar",
     "picker_title": "Tu identidad histórica",
     "picker_sub": "Solo títulos predefinidos, sin nombres. Tus amigos lo ven en las tablas de reto.",

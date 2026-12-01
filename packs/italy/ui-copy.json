@@ -503,6 +503,8 @@
     "badge_cta": "Pick a historical identity badge",
     "set_cta": "Pick a figurine & city camp",
     "set_cta_camp_tpl": "{a} is on this board. Pick your camp",
+    "streak_keep_tpl": "Today's Daily 5 keeps your {n}-day streak",
+    "streak_best_tpl": "Daily 5 streak record: {n} days",
     "badge_edit": "Edit",
     "picker_title": "Your historical identity",
     "picker_sub": "Preset titles, never names. Friends see it on challenge boards.",

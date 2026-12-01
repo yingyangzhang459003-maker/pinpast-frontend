@@ -57,3 +57,7 @@ a.pr-stamp.is-done:hover .pp-seal, a.pr-stamp.is-done:focus-visible .pp-seal { b
 .pp-pass-complete { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid #c6952b; background: rgba(198,149,43,.12); font: 600 14px/1.35 Georgia, serif; overflow-wrap: anywhere; }
 /* V4 CP16b: set identity in place on /c/ and the rematch card. */
 .pride-set-cta { display: flex; justify-content: flex-start; min-height: 44px; margin-top: 8px; max-width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+/* V4 CP17: pre-play streak line under the identity pill. */
+.home-streak { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font-size: 14px; line-height: 1.35; }
+.home-streak.is-keep { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; margin: 0 0 10px; border-radius: 999px; border: 1px solid rgba(176,74,47,.35); background: rgba(176,74,47,.08); color: var(--vermilion, #b04a2f); font-weight: 600; text-decoration: none; }
+.home-streak.is-best { margin: 0 0 10px; color: var(--text-secondary, #5a524a); }

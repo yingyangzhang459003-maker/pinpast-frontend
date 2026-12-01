@@ -252,6 +252,66 @@
     return tr(full ? 'pride.passport_share_full_tpl' : 'pride.passport_share_tpl', { who: o.alias ? `${o.alias} · ` : '', done: o.done, n: o.n, url: o.url });
   }
 
+  // ---------- V4 CP17: honest pre-play streak line (profile.streak, client play date) ----------
+  const YMD = /^(\d{4})-(\d{2})-(\d{2})$/;
+  function ymdUtc(v) {
+    const m = typeof v === 'string' ? YMD.exec(v) : null;
+    if (!m) return null;
+    const y = Number(m[1]); const mo = Number(m[2]); const d = Number(m[3]);
+    const ms = Date.UTC(y, mo - 1, d);
+    const back = new Date(ms);
+    // Reject calendar overflow such as 2026-02-30.
+    if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return null;
+    return ms;
+  }
+  /** Whole calendar days from fromYmd to toYmd, or null when either is not a valid YYYY-MM-DD. */
+  function dayDiff(fromYmd, toYmd) {
+    const a = ymdUtc(fromYmd);
+    const b = ymdUtc(toYmd);
+    if (a === null || b === null) return null;
+    return Math.round((b - a) / 86400000);
+  }
+  /**
+   * today must be app.playDate() (the date the Worker counts the Daily under), never server UTC.
+   * keep: yesterday (or two days ago with a shield) and cur >= 1. best: an old best >= 2.
+   * null: no streak, already played today (CP16b #daily-note owns that line), or nothing worth showing.
+   */
+  function homeStreakState(streak, today) {
+    if (!streak || typeof streak !== 'object' || (!streak.cur && !streak.best)) return null;
+    const gap = dayDiff(streak.last_date, today);
+    if (gap !== null && gap <= 0) return null;
+    const cur = streak.cur;
+    const best = streak.best;
+    if ((gap === 1 || (gap === 2 && Number(streak.shields) > 0)) && Number.isInteger(cur) && cur >= 1) {
+      return { kind: 'keep', cur, best: Number.isInteger(best) && best >= cur ? best : cur };
+    }
+    if (Number.isInteger(best) && best >= 2) return { kind: 'best', best };
+    return null;
+  }
+
+  function streakNode(app, st) {
+    if (!st) return null;
+    if (st.kind === 'keep') {
+      return app.h('a', { id: 'home-streak', href: '/daily', 'data-route': '', class: 'home-streak is-keep', 'data-kind': 'keep', 'data-cur': String(st.cur) },
+        t('pride.streak_keep_tpl', { n: st.cur }));
+    }
+    return app.h('p', { id: 'home-streak', class: 'small home-streak is-best', 'data-kind': 'best', 'data-best': String(st.best) },
+      t('pride.streak_best_tpl', { n: st.best }));
+  }
+
+  /** Replace #home-streak right after the identity pill. Returns the new node or null. */
+  function placeHomeStreak(app, idCard, streak) {
+    const old = app._id('home-streak');
+    if (old) old.remove();
+    if (!idCard || !idCard.isConnected) return null;
+    const today = typeof app.playDate === 'function' ? app.playDate() : null;
+    const el = streakNode(app, today ? homeStreakState(streak, today) : null);
+    if (!el) return null;
+    el.hidden = Boolean(idCard.hidden);
+    idCard.after(el);
+    return el;
+  }
+
   function renderHome(app) {
     const view = app._id('view');
     const home = view && view.querySelector('.panel.home');
@@ -261,7 +321,11 @@
     const idCard = app.h('div', { class: 'home-identity', id: 'home-identity', hidden: waitCss || null });
     const pass = app.h('section', { class: 'panel home-passport', id: 'home-passport', hidden: waitCss || null });
     if (waitCss) {
-      const show = () => { idCard.hidden = false; pass.hidden = false; };
+      const show = () => {
+        idCard.hidden = false; pass.hidden = false;
+        const sk = app._id('home-streak');
+        if (sk) sk.hidden = false;
+      };
       css.addEventListener('load', show, { once: true });
       css.addEventListener('error', show, { once: true });
       setTimeout(show, 1500);
@@ -284,6 +348,7 @@
         app._profile = use;
         if (idCard.isConnected) fillIdentity(app, idCard, use);
         if (pass.isConnected) fillPassport(app, pass, stampRows(res.stamps, readBlitz()));
+        placeHomeStreak(app, idCard, res.streak);
       }).catch(() => {});
     }
     return { idCard, pass };
@@ -630,7 +695,7 @@
     ALIAS_COUNT, FIGURINES, CAMPS, CAMP_COLORS, STAMPS, PROFILE_KEY,
     cleanProfile, hasProfile, figurineSrc, aliasKey, campKey, readProfile, writeProfile, stampRows,
     askText, askUrl, askFriend, identityChip, renderHome, placePassport, openPicker, closePicker,
-    decorateBoard, decorateRematch, refreshAfterSave, ctaText, campSpark, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
+    decorateBoard, decorateRematch, refreshAfterSave, ctaText, campSpark, dayDiff, homeStreakState, placeHomeStreak, posterIdentity, duelRibbon, loadImage, fillPassport, passportShareText,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_PRIDE;
   if (typeof window !== 'undefined') root.PP_PRIDE = PP_PRIDE;

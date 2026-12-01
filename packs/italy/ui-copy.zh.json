@@ -503,6 +503,8 @@
     "badge_cta": "选一枚历史身份徽章",
     "set_cta": "选一枚公仔和城市阵营",
     "set_cta_camp_tpl": "榜上已有{a}，选你的阵营加入",
+    "streak_keep_tpl": "今日每日挑战可续上 {n} 天连胜",
+    "streak_best_tpl": "历史最佳连胜：{n} 天",
     "badge_edit": "修改",
     "picker_title": "你的历史身份",
     "picker_sub": "只有预设头衔，不填名字。好友会在挑战榜上看到。",
