@@ -441,6 +441,7 @@
     "next_btn": "下一场对决",
     "share_win_tpl": "对决获胜：{you} 比 {from}",
     "share_lose_tpl": "对决暂时落后：{you} 比 {from}",
+    "share_close_tpl": "惜败 {gap} 分：{you} 比 {from}",
     "share_tie_tpl": "对决打平：{you} 比 {from}",
     "share_round_tpl": "第 {i} 题：比挑战者 {delta} 公里",
     "share_link_tpl": "轮到你了，来挑战我：{url}",
@@ -588,8 +589,8 @@
     "page_route_desc": "先看清当年谁统治哪里，再把真实事件标在那个时代的疆界上。"
   },
   "chronicle": {
-    "summary_tpl": "本次历史手账（{from}–{to}）· 展开 {n} 站纪实与地图跳转",
-    "list_label": "按年份排列的各站",
+    "summary_tpl": "本次历史手账（{from}–{to}）· 展开 {n} 站故事与地图",
+    "list_label": "各站（按年份）",
     "title_tpl": "{year} · {name}",
     "km_tpl": "{km} 公里",
     "map_tpl": "在 {year} 年地图中查看 →",
@@ -617,10 +618,10 @@
     "pb_tpl": "刷新个人最佳 · +{delta} 分"
   },
   "atlas_era": {
-    "label": "玩这一时代",
-    "warmup": "玩这一时代：意大利全景导览（1300–1871）",
-    "wars": "玩这一时代：意大利战争（1494–1559）",
-    "risorgimento": "玩这一时代：意大利统一之路（1848–1871）"
+    "label": "走进这个时代",
+    "warmup": "走进这个时代：意大利全景导览（1300–1871）",
+    "wars": "走进这个时代：意大利战争（1494–1559）",
+    "risorgimento": "走进这个时代：意大利统一之路（1848–1871）"
   },
   "atlas_nav": {
     "count_one": "{from}–{to} 年间有 {n} 个历史时刻",

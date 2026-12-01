@@ -67,6 +67,31 @@ test('buildDuelShare: outcome head, emoji track, per-round km deltas when from_k
   assert.equal(D.buildDuelShare({ ...ctx, fromKms: [1, 2] }).split('\n').length, 3, 'length mismatch → no round lines');
 });
 
+test('V4 CP13 closeGap + buildDuelShare: near-miss head when lost by <= max(1, round(5 % of max)), hint 💡 kept', () => {
+  assert.equal(D.closeGap('lose', 4760, 5000, 5000), 240, '250 threshold on a 5000 run');
+  assert.equal(D.closeGap('lose', 4750, 5000, 5000), 250);
+  assert.equal(D.closeGap('lose', 4749, 5000, 5000), null, '251 is a plain loss');
+  assert.equal(D.closeGap('win', 5000, 4990, 5000), null);
+  assert.equal(D.closeGap('tie', 10, 10, 5000), null);
+  assert.equal(D.closeGap('lose', 9, 10, 10), 1, 'floor of 1 point on a tiny max');
+  assert.equal(D.closeGap('lose', 8, 10, 10), null);
+  assert.equal(D.closeGap('lose', 1, 2, 0), null, 'no max, no near miss');
+  assert.equal(D.closeGap('lose', 'x', 10, 5000), null);
+  const ctx = { t, code: 'K7M3P9Q2', base: 'https://example.test', youTotal: 4900, fromTotal: 4980, emoji: '🟩🟩🟨🟩🟩 💡', outcome: 'lose', max: 5000 };
+  const s = D.buildDuelShare(ctx);
+  assert.ok(s.startsWith(t('duel.share_close_tpl', { gap: 80, you: 4900, from: 4980 })));
+  assert.ok(s.includes('🟩🟩🟨🟩🟩 💡'));
+  assert.ok(s.endsWith('https://example.test/c/K7M3P9Q2'));
+  assert.ok(D.buildDuelShare({ ...ctx, youTotal: 3000 }).startsWith(t('duel.share_lose_tpl', { you: 3000, from: 4980 })));
+  assert.ok(D.buildDuelShare({ ...ctx, max: undefined }).startsWith(t('duel.share_lose_tpl', { you: 4900, from: 4980 })));
+  for (const lang of ['', '.zh', '.de', '.fr', '.it', '.es']) {
+    const tpl = json(`packs/italy/ui-copy${lang}.json`).duel.share_close_tpl;
+    assert.equal(typeof tpl, 'string', `share_close_tpl ${lang}`);
+    assert.deepEqual([...tpl.matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]).sort(), ['from', 'gap', 'you']);
+    assert.ok(!/—/.test(tpl));
+  }
+});
+
 test('ghostFrameBox: bbox grows to include the ghost pin; ignores missing points', () => {
   const guess = { x: 100, y: 200 };
   const ans = { x: 150, y: 260 };
@@ -114,7 +139,7 @@ test('duel copy: every duel.* / inbox.* key in all six languages, no em dash, pl
   };
   const vars = (s) => [...String(s).matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]).sort().join(',');
   const enFlat = flat({ duel: en.duel, inbox: en.inbox });
-  assert.equal(Object.keys(enFlat).length, 28);
+  assert.equal(Object.keys(enFlat).length, 29, "V4 CP13 adds duel.share_close_tpl");
   for (const l of ['zh', 'de', 'fr', 'it', 'es']) {
     const d = json(`packs/italy/ui-copy.${l}.json`);
     const f = flat({ duel: d.duel, inbox: d.inbox });

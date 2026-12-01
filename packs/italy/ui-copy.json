@@ -441,6 +441,7 @@
     "next_btn": "Next duel",
     "share_win_tpl": "Duel won: {you} vs {from}",
     "share_lose_tpl": "Duel lost, for now: {you} vs {from}",
+    "share_close_tpl": "So close, {gap} pts short: {you} vs {from}",
     "share_tie_tpl": "Duel tied: {you} vs {from}",
     "share_round_tpl": "R{i}: {delta} km vs challenger",
     "share_link_tpl": "Your turn, beat my score: {url}",

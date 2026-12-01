@@ -49,6 +49,10 @@ test('A challenges B: ghost after the guess only, verdict, rematch card, inbox f
   await expect(pageB.locator('.ghost-pin')).toHaveCount(0);
   await expect(pageB.locator('.ghost-arc')).toHaveCount(0);
 
+  // V4 CP13: B uses the hint in round 1 (the warm-up duel is a tour run with no hint chip, so via the app),
+  // so every share line must carry the 💡 marker.
+  await pageB.evaluate(() => { const app = (window as any).ppApp; app.toggleHint(true); app.toggleHint(false); });
+  expect(await pageB.evaluate(() => (window as any).ppApp.hintMarker())).toBe(' 💡');
   const guessP = pageB.waitForResponse((r) => r.url().includes('/api/guess') && r.request().method() === 'POST');
   await tickClock();
   const first = answerQuestion(pageB, info, 0);
@@ -136,6 +140,30 @@ test('A challenges B: ghost after the guess only, verdict, rematch card, inbox f
   expect(after).toBe(true);
   await expect(pageB.locator('#duel-copy')).toHaveText(c('duel.copy_btn'));
   await expect(pageB.locator('#duel-next')).toHaveText(c('duel.next_btn'));
+
+  // V4 CP13: "Share Score" (#btn-share) sends the duel text: outcome head, 💡 (hint used), B's own /c/{code}.
+  const bCode = bFinish.challenge_code as string;
+  expect(bCode).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
+  await pageB.evaluate(() => {
+    const w = window as any;
+    w.__clip = [];
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s: string) => { w.__clip.push(s); } }, configurable: true });
+  });
+  await expect(pageB.locator('#btn-share')).toHaveAttribute('data-duel', cmp.outcome);
+  await pageB.locator('#btn-share').click();
+  await expect.poll(() => pageB.evaluate(() => (window as any).__clip.length)).toBe(1);
+  await pageB.locator('#duel-copy').click();
+  await expect.poll(() => pageB.evaluate(() => (window as any).__clip.length)).toBe(2);
+  const [viaShare, viaCopy] = await pageB.evaluate(() => (window as any).__clip as string[]);
+  expect(viaShare).toBe(viaCopy);
+  const gap = cmp.from_total - bFinish.total;
+  const close = cmp.outcome === 'lose' && gap <= Math.max(1, Math.round(bFinish.max * 0.05));
+  const headKey = close ? 'duel.share_close_tpl' : `duel.share_${cmp.outcome}_tpl`;
+  expect(viaShare.split('\n')[0]).toBe(c(headKey, { gap, you: bFinish.total, from: cmp.from_total }));
+  expect(viaShare).toContain('💡');
+  expect(viaShare).toMatch(new RegExp(`/c/${bCode}$`));
+  expect(await pageB.locator('#result > .result-actions').first().evaluate((el) => [...el.children].map((x) => x.id))).toEqual(['btn-buddy', 'btn-calendar', 'btn-map']);
   await rematch.scrollIntoViewIfNeeded();
   await shot(pageB, 'b-rematch');
   await ctxB.close();

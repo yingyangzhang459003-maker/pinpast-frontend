@@ -59,11 +59,25 @@
     return y > ft ? 'win' : y < ft ? 'lose' : 'tie';
   }
 
-  // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, youKms?, fromKms? }
+  // V4 CP13: a loss by at most max(1, round(5 % of the run max)) points reads as a near miss.
+  function closeGap(outcome, youTotal, fromTotal, max) {
+    const y = Number(youTotal);
+    const f = Number(fromTotal);
+    const m = Number(max);
+    if (outcome !== 'lose' || !Number.isFinite(y) || !Number.isFinite(f) || !Number.isFinite(m) || m <= 0) return null;
+    const gap = f - y;
+    return gap > 0 && gap <= Math.max(1, Math.round(m * 0.05)) ? gap : null;
+  }
+
+  // ctx: { t, code, base, youTotal, fromTotal, emoji, outcome, max?, youKms?, fromKms? }
+  // emoji already carries the hint marker (💡) when a hint was used (V1.1 disclosure rule).
   function buildDuelShare(ctx) {
     const t = ctx.t;
     const head = { win: 'duel.share_win_tpl', lose: 'duel.share_lose_tpl', tie: 'duel.share_tie_tpl' }[ctx.outcome] || 'duel.share_tie_tpl';
-    const lines = [t(head, { you: ctx.youTotal, from: ctx.fromTotal })];
+    const gap = closeGap(ctx.outcome, ctx.youTotal, ctx.fromTotal, ctx.max);
+    const lines = [gap === null
+      ? t(head, { you: ctx.youTotal, from: ctx.fromTotal })
+      : t('duel.share_close_tpl', { gap, you: ctx.youTotal, from: ctx.fromTotal })];
     if (ctx.emoji) lines.push(ctx.emoji);
     const yk = ctx.youKms || [];
     const fk = ctx.fromKms || [];
@@ -291,12 +305,24 @@
     // Share the player's OWN challenge code for this run, so the next friend duels them (A -> B -> C chain).
     const shareCode = (res && res.challenge_code) || q.code;
     const base = root.PP_SHARE ? root.PP_SHARE.challengeUrl(app.brand, shareCode, app.isDev()).replace(/\/c\/[^/]*$/, '') : '';
+    const marker = typeof app.hintMarker === 'function' ? app.hintMarker() : '';
     const text = buildDuelShare({
-      t, code: shareCode, base, youTotal: res.total, fromTotal, emoji: res.emoji, outcome,
+      t, code: shareCode, base, youTotal: res.total, fromTotal, emoji: `${res.emoji || ''}${marker}`, outcome, max: res.max,
       youKms: res.kms, fromKms: cmp && Array.isArray(cmp.from_kms) ? cmp.from_kms : null,
     });
     const copy = app.h('button', { type: 'button', class: 'btn primary', id: 'duel-copy' }, t('duel.copy_btn'));
     copy.addEventListener('click', () => copyText(app, text));
+    // V4 CP13: the generic "Share Score" (#btn-share, second row) sends the same duel text and own /c/{code} link.
+    const oldShare = result.querySelector('#btn-share');
+    if (oldShare && oldShare.parentNode) {
+      const share = oldShare.cloneNode(true);
+      share.setAttribute('data-duel', outcome);
+      share.addEventListener('click', async () => {
+        const r = root.PP_SHARE ? await root.PP_SHARE.share({ text, url: `${base}/c/${shareCode}` }) : 'failed';
+        if (r === 'copied') app.toast(t('result.copied'));
+      });
+      oldShare.replaceWith(share);
+    }
     const todayDaily = q.kind === 'daily' && q.date === app.playDate();
     const record = readBlitz(storageOf());
     if (q.kind === 'quest' && isBlitzSlug(q.slug)) record[q.slug] = res.total;
@@ -397,7 +423,7 @@
   }
 
   const PP_DUEL = {
-    NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, duelOutcome, inboxSummary, ghostFrameBox,
+    NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, closeGap, duelOutcome, inboxSummary, ghostFrameBox,
     proofLine, podium, nextDuelPath, decorateLanding, startRun, onReveal, renderResult, renderInbox,
     BLITZ, BLITZ_KEY, readBlitz, saveBlitz, nextCitySlug, blitzRows, saveBlitzRun, renderCityList,
   };

@@ -441,6 +441,7 @@
     "next_btn": "Duel suivant",
     "share_win_tpl": "Duel gagné : {you} contre {from}",
     "share_lose_tpl": "Duel perdu, pour l’instant : {you} contre {from}",
+    "share_close_tpl": "Presque, à {gap} pts près : {you} contre {from}",
     "share_tie_tpl": "Duel à égalité : {you} contre {from}",
     "share_round_tpl": "M{i} : {delta} km face au challenger",
     "share_link_tpl": "À toi de jouer, bats mon score : {url}",
@@ -617,10 +618,10 @@
     "pb_tpl": "Nouveau record perso · +{delta} pts"
   },
   "atlas_era": {
-    "label": "Jouer cette époque",
-    "warmup": "Jouer cette époque : l’Italie en un coup d’œil (1300–1871)",
-    "wars": "Jouer cette époque : les guerres d’Italie (1494–1559)",
-    "risorgimento": "Jouer cette époque : vers l’unité italienne (1848–1871)"
+    "label": "Vivre cette époque",
+    "warmup": "Vivre cette époque : l’Italie en un coup d’œil (1300–1871)",
+    "wars": "Vivre cette époque : les guerres d’Italie (1494–1559)",
+    "risorgimento": "Vivre cette époque : vers l’unité italienne (1848–1871)"
   },
   "atlas_nav": {
     "count_one": "{from}–{to} : {n} moment",

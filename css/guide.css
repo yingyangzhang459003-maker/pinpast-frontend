@@ -91,8 +91,11 @@ body[data-mode="page"] #layer-labels, body[data-mode="page"] #layer-cities { dis
   border: 1px solid rgba(43, 38, 34, 0.35);
   background: repeating-linear-gradient(45deg, rgba(43, 38, 34, 0.35) 0 1.4px, rgba(239, 232, 218, 0.6) 1.4px 4.2px);
 }
-.hint-btn { min-height: var(--tap); background: rgba(243, 238, 228, 0.95); }
-.hint-btn[aria-pressed="true"] { border-color: var(--vermilion); color: var(--vermilion); }
+/* V4 CP13: .btn.chip (0,2,0) used to win over a bare .hint-btn and left the map chips 5 % grey; floating map chips are solid parchment. */
+.btn.chip.hint-btn, .btn.chip.sfx-btn, .tl-entry .btn.chip.timelapse-btn, .era-bar .btn.chip.era-tl-btn { background: rgba(243, 238, 228, 0.95); }
+.btn.chip.hint-btn, .btn.chip.sfx-btn { border-color: var(--hairline); }
+.btn.chip.hint-btn { min-height: var(--tap); }
+.btn.chip.hint-btn[aria-pressed="true"] { border-color: var(--vermilion); color: var(--vermilion); }
 .map-loading { top: auto; bottom: 12px; }
 .era-bar {
   position: absolute;
@@ -231,7 +234,8 @@ body[data-mode="page"] #layer-labels, body[data-mode="page"] #layer-cities { dis
   body.nav-open .nav-links { flex-direction: column; align-items: stretch; }
   .nav-more-btn { display: none; }
   .nav-more-menu { display: flex; position: static; box-shadow: none; border: 0; padding: 0; min-width: 0; background: transparent; }
-  .map-tools { top: 8px; right: 8px; max-width: 55%; }
+  .map-tools { top: 8px; right: 8px; max-width: 55%; gap: 8px; }
+  .map-tools > * { flex: none; max-width: 100%; box-sizing: border-box; }
   .legend-hatch { font-size: 12px; padding: 4px 8px; }
   .era-bar { left: 8px; right: 8px; top: 60px; bottom: auto; padding: 4px 6px; }
   .era-row { flex-wrap: nowrap; overflow-x: auto; }
@@ -240,11 +244,11 @@ body[data-mode="page"] #layer-labels, body[data-mode="page"] #layer-cities { dis
 }
 @media (max-width: 480px) {
   .era-line { display: none; }
-  .legend-hatch { max-width: 170px; }
+  .legend-hatch { max-width: 170px; overflow-wrap: anywhere; }
   /* V4 CP10B: two map columns on the home screen. Left: year pill, then the era bar (chips scroll, timelapse chip
      below). Right: hatch legend, then the sound toggle. They never cross, and the 1478 map stays open below. */
   body[data-mode="home"] .map-tools { max-width: calc(100% - 214px); }
-  body[data-mode="home"] .map-tools .legend-hatch { padding: 4px 6px; gap: 6px; overflow-wrap: anywhere; }
+  body[data-mode="home"] .map-tools .legend-hatch { padding: 4px 6px; gap: 6px; }
   .era-bar { top: 56px; right: auto; width: calc(100% - 200px); box-sizing: border-box; padding: 4px; }
   .era-bar .era-tl-btn { width: 100%; height: auto; min-height: var(--tap); padding: 2px 8px; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
 }

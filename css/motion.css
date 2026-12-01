@@ -99,7 +99,7 @@
 @keyframes pp-flip { 0% { transform: perspective(300px) rotateX(70deg); opacity: 0.4; } 100% { transform: perspective(300px) rotateX(0); opacity: 1; } }
 .bubble-seal { width: 22px; height: 22px; float: left; margin: 0 8px 0 0; }
 .bubble-seal .seal-ring { stroke-width: 0.8; }
-.sfx-btn { align-self: flex-end; min-width: var(--tap); pointer-events: auto; }
+.btn.chip.sfx-btn { align-self: flex-end; min-width: var(--tap); height: var(--tap); padding: 0; line-height: 1; pointer-events: auto; }
 .era-foot { display: flex; align-items: center; gap: 10px; }
 .era-foot .era-line { flex: 1; }
 .era-tl-btn { flex: 0 0 auto; margin-top: 4px; border-color: var(--vermilion); color: var(--vermilion); white-space: nowrap; }

@@ -441,6 +441,7 @@
     "next_btn": "Siguiente duelo",
     "share_win_tpl": "Duelo ganado: {you} a {from}",
     "share_lose_tpl": "Duelo perdido, por ahora: {you} a {from}",
+    "share_close_tpl": "Por muy poco, a {gap} puntos: {you} a {from}",
     "share_tie_tpl": "Duelo empatado: {you} a {from}",
     "share_round_tpl": "R{i}: {delta} km frente al rival",
     "share_link_tpl": "Te toca, supera mi puntuación: {url}",
@@ -617,10 +618,10 @@
     "pb_tpl": "Nuevo récord personal · +{delta} puntos"
   },
   "atlas_era": {
-    "label": "Juega esta época",
-    "warmup": "Juega esta época: Italia de un vistazo (1300–1871)",
-    "wars": "Juega esta época: las guerras italianas (1494–1559)",
-    "risorgimento": "Juega esta época: camino hacia la unificación (1848–1871)"
+    "label": "Vive esta época",
+    "warmup": "Vive esta época: Italia de un vistazo (1300–1871)",
+    "wars": "Vive esta época: las guerras italianas (1494–1559)",
+    "risorgimento": "Vive esta época: camino hacia la unificación (1848–1871)"
   },
   "atlas_nav": {
     "count_one": "{from}–{to}: {n} momento",
