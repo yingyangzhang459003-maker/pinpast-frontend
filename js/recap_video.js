@@ -7,6 +7,8 @@
  * error code 'unsupported' (the caller saves the PNG instead). Progress follows the real clock
  * (performance.now() - t0), so dropped frames never stretch the 15 s. Tab hidden → stop at once, code 'bg_abort'.
  * Audio track: not mixed in this wave (see receipt).
+ * V4 CP20: localized outro link, subtitle fit, stops on the original round index with names (none for a same-day
+ * Daily), chip · km · points row, Pride medal / camp seal / title line / duel ribbon (origin-clean figurine only).
  * New file (not upstream code). GPL-3.0, see LICENSE.
  */
 (function (root) {
@@ -65,6 +67,48 @@
 
   const pct = (ms) => Math.max(0, Math.min(100, Math.floor((ms / DURATION_MS) * 100)));
 
+  // V4 CP20: outro link follows the poster footer rule (quiz_poster.js drawFooter): {domain}/{lang} for non-en.
+  function localizedFooterDomain(domain, i18n) {
+    const lang = i18n && i18n.lang;
+    return lang && lang !== 'en' && typeof i18n.isLocale === 'function' && i18n.isLocale(lang) ? `${domain}/${lang}` : domain;
+  }
+
+  // V4 CP20: stop name (PP_CHRONICLE.stopName). A Daily of the current day stays name-free so a shared clip does not
+  // give away today's answers. `today` is one ISO day or a list (server UTC day + local play day).
+  function stopLabel(stop, q, today) {
+    const days = [].concat(today || []).filter(Boolean);
+    if (q && q.kind === 'daily' && days.includes(q.date)) return '';
+    const C = root.PP_CHRONICLE;
+    return stop && C && typeof C.stopName === 'function' ? C.stopName({ reveal: stop.reveal }) || '' : '';
+  }
+
+  // V4 CP20: true when drawing `img` leaves a canvas readable (same-origin / CORS-approved); false on SecurityError.
+  function isOriginCleanImg(img, doc) {
+    if (!img) return false;
+    try {
+      const c = (doc || document).createElement('canvas');
+      c.width = 1;
+      c.height = 1;
+      const x = c.getContext('2d');
+      if (!x) return false;
+      x.drawImage(img, 0, 0, 1, 1);
+      x.getImageData(0, 0, 1, 1);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Largest size from `max` down to `min` (1px steps) whose text width fits `maxW`; leaves x.font at that size.
+  function fitFont(x, s, max, min, maxW, font, weight) {
+    let px = max;
+    for (;;) {
+      x.font = `${weight || ''} ${px}px ${font}`.trim();
+      if (px <= min || x.measureText(s).width <= maxW) return px;
+      px -= 1;
+    }
+  }
+
   // ---------- drawing ----------
   function project(box, bounds) {
     const proj = root.PP_Projector.fitBounds(box.w, box.h, bounds);
@@ -80,6 +124,11 @@
     const b = MAP_BOX;
     x.fillStyle = 'rgba(214,224,222,0.6)';
     x.fillRect(b.x, b.y, b.w, b.h);
+    // V4 CP20: clip polities to the map box (they used to spill over the subtitle and the year line).
+    x.save();
+    x.beginPath();
+    x.rect(b.x, b.y, b.w, b.h);
+    x.clip();
     x.lineWidth = 0.9;
     x.strokeStyle = 'rgba(43,38,34,0.5)';
     const P = root.PP_PALETTE;
@@ -99,6 +148,7 @@
       x.globalAlpha = 1;
       x.stroke();
     }
+    x.restore();
     x.strokeStyle = 'rgba(43,38,34,0.35)';
     x.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
     return cv;
@@ -138,21 +188,35 @@
     const t = K.t;
     const data = QP.buildPosterData(ctrl);
     const q = ctrl.challenge;
-    const reveals = (q.reveals || []).filter(Boolean);
     const guesses = q.guesses || [];
+    const kms = (q.result && q.result.kms) || [];
+    const cells = Array.from(data.emoji || '');
     const toXY = project(MAP_BOX, data.pack.bounds);
-    const stops = reveals.map((r, i) => ({
-      year: (data.items[i] && data.items[i].year) || null,
-      pts: Number(r.pts) || 0,
-      cell: Array.from(data.emoji)[i] || null,
-      answer: r.answer ? toXY(r.answer.lat, r.answer.lng) : null,
-      guess: guesses[i] ? toXY(guesses[i].lat, guesses[i].lng) : null,
-    }));
+    const today = [ctrl.today, ctrl.playDate].map((f) => (typeof f === 'function' ? f.call(ctrl) : null));
+    const stops = [];
+    // V4 CP20: walk the original round index so a missing reveal never shifts years, guesses or cells.
+    (q.reveals || []).forEach((r, idx) => {
+      if (!r) return;
+      const rawKm = kms[idx] != null && kms[idx] !== '' ? kms[idx] : r.km;
+      const km = rawKm == null || rawKm === '' ? NaN : Number(rawKm);
+      const s = {
+        idx,
+        year: (data.items[idx] && data.items[idx].year) || null,
+        pts: Number(r.pts) || 0,
+        km: Number.isFinite(km) ? km : null,
+        cell: cells[idx] || null,
+        answer: r.answer ? toXY(r.answer.lat, r.answer.lng) : null,
+        guess: guesses[idx] ? toXY(guesses[idx].lat, guesses[idx].lng) : null,
+        reveal: r,
+      };
+      s.name = stopLabel(s, q, today);
+      stops.push(s);
+    });
     const paper = document.createElement('canvas');
     paper.width = W;
     paper.height = H;
     K.drawParchmentBase(paper.getContext('2d'), W, H, String(data.code || data.runId));
-    return { K, t, data, stops, toXY, paper, maps: new Map() };
+    return { K, t, data, stops, toXY, paper, maps: new Map(), extras: null };
   }
 
   async function loadMaps(sc) {
@@ -172,15 +236,35 @@
     x.globalAlpha = 1;
   }
 
+  // Pride extras for the film; a figurine that would taint the canvas (captureStream stops) falls back to the medal.
+  async function loadExtras(sc, ctrl) {
+    const K = sc.K;
+    const ex = typeof K.loadPrideExtras === 'function' ? await K.loadPrideExtras(ctrl).catch(() => null) : null;
+    if (ex && ex.ident && ex.ident.img && !isOriginCleanImg(ex.ident.img)) ex.ident.img = null;
+    sc.extras = ex || { ident: null, ribbon: null };
+    return sc.extras;
+  }
+
   function drawFrame(x, sc, ms) {
     const { K, t, data, stops } = sc;
     const ph = phaseAt(ms, stops.length);
+    const ident = sc.extras && sc.extras.ident;
     x.globalAlpha = 1;
     x.drawImage(sc.paper, 0, 0);
     const head = ph.phase === 'intro' ? smooth(ph.p / 0.8) : 1;
     text(x, data.brand.name, 26, 90, { font: K.SANS, weight: 600, color: K.INK, alpha: head });
     text(x, t('poster.title'), 46, 160, { font: K.SERIF, color: K.INK, alpha: head });
-    text(x, t('poster.subtitle_tpl', { pack: data.packName, date: data.date }), 24, 205, { font: K.SERIF, color: K.INK_2, alpha: head });
+    const sub = t('poster.subtitle_tpl', { pack: data.packName, date: data.date });
+    text(x, sub, fitFont(x, sub, 24, 14, W - 80, K.SERIF), 205, { font: K.SERIF, color: K.INK_2, alpha: head });
+    // V4 CP20: figurine medal + camp seal top right (poster geometry is 750 wide, so shift by -15 to the 720 frame).
+    if (ident && K.drawFigurineMedal) {
+      x.save();
+      x.globalAlpha = head;
+      x.translate(-15, 0);
+      K.drawFigurineMedal(x, ident);
+      K.drawCampSeal(x, ident);
+      x.restore();
+    }
     if (ph.phase === 'intro') return ph;
     let running = 0;
     if (ph.phase === 'stop') {
@@ -196,17 +280,26 @@
       if (b.arc >= 1) pin(x, s.answer, K.VERMILION, 10);
       const flipY = 1 - b.flip;
       x.save();
-      x.translate(W / 2, 990);
+      x.translate(W / 2, 940);
       x.scale(1, Math.max(0.05, 1 - flipY * 0.9));
-      text(x, s.year == null ? '' : String(s.year), 72, 0, { font: K.SERIF, color: K.INK, x: 0 });
+      text(x, s.year == null ? '' : String(s.year), 64, 0, { font: K.SERIF, color: K.INK, x: 0 });
       x.restore();
+      if (s.name) text(x, s.name, fitFont(x, s.name, 30, 20, W - 80, K.SERIF), 975, { font: K.SERIF, color: K.INK_2, alpha: b.flip });
+      // chip · km · points on one centred row (top 1030, baseline 1066)
+      const ptsStr = String(Math.round(s.pts * b.score));
+      const kmStr = Number.isFinite(s.km) ? t('chronicle.km_tpl', { km: s.km }) : '';
+      x.font = `28px ${K.SANS}`;
+      const kmW = kmStr ? x.measureText(kmStr).width + 24 : 0;
+      x.font = `44px ${K.SERIF}`;
+      const left = W / 2 - (44 + 24 + kmW + x.measureText(ptsStr).width) / 2;
       if (b.chip > 0) {
         x.globalAlpha = b.chip;
         x.fillStyle = K.EMOJI_COLORS[s.cell] || K.INK_2;
-        x.fillRect(W / 2 - 150, 1030, 44, 44);
+        x.fillRect(left, 1030, 44, 44);
         x.globalAlpha = 1;
       }
-      text(x, String(Math.round(s.pts * b.score)), 44, 1068, { font: K.SERIF, color: K.INK, x: W / 2 + 40, alpha: b.chip });
+      if (kmStr) text(x, kmStr, 28, 1062, { font: K.SANS, color: K.INK_2, x: left + 68, align: 'left', alpha: b.chip });
+      text(x, ptsStr, 44, 1068, { font: K.SERIF, color: K.INK, x: left + 68 + kmW, align: 'left', alpha: b.chip });
       for (let i = 0; i < ph.stop; i++) running += stops[i].pts;
       running += Math.round(s.pts * b.score);
     } else {
@@ -224,6 +317,20 @@
       x.globalAlpha = 1;
       text(x, t('poster.score_tpl', { total: data.total, max: data.max }), 96, 560, { font: K.SERIF, color: K.INK, alpha: a });
       text(x, t(`rank.ladder.${data.rankIndex}`), 40, 650, { font: K.SERIF, color: K.GOLD, alpha: a });
+      if (ident && K.drawIdentityLine) {
+        x.save();
+        x.globalAlpha = a;
+        x.translate(-15, 470);
+        K.drawIdentityLine(x, ident);
+        x.restore();
+      }
+      const ribbon = sc.extras && sc.extras.ribbon;
+      if (ribbon && K.drawDuelRibbon) {
+        x.save();
+        x.globalAlpha = a;
+        K.drawDuelRibbon(x, ribbon, { x: MAP_BOX.x, y: MAP_BOX.y + 20, w: MAP_BOX.w, h: MAP_BOX.h });
+        x.restore();
+      }
       if (ph.p > 0.25) {
         x.save();
         const s = smooth((ph.p - 0.25) / 0.2);
@@ -231,7 +338,7 @@
         K.drawSeal(x, data, { x: W / 2, y: 790, size: 96 - 20 * s });
         x.restore();
       }
-      text(x, t('poster.footer_tpl', { domain: data.brand.domain, code: data.code }), 28, 1170, { font: K.SANS, weight: 600, color: K.INK, alpha: a });
+      text(x, t('poster.footer_tpl', { domain: localizedFooterDomain(data.brand.domain, root.PP_I18N), code: data.code }), 28, 1170, { font: K.SANS, weight: 600, color: K.INK, alpha: a });
       text(x, t('poster.attribution'), 18, 1210, { font: K.SANS, color: K.INK_2, alpha: a });
     } else {
       text(x, t('poster.score_tpl', { total: running, max: data.max }), 34, 1170, { font: K.SERIF, color: K.INK_2 });
@@ -263,7 +370,7 @@
     const onEarlyHide = () => { if (document.hidden) earlyAbort = true; };
     document.addEventListener('visibilitychange', onEarlyHide);
     try {
-      await loadMaps(sc);
+      await Promise.all([loadMaps(sc), loadExtras(sc, ctrl)]);
     } finally {
       document.removeEventListener('visibilitychange', onEarlyHide);
     }
@@ -315,7 +422,7 @@
     });
   }
 
-  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, pickMime, phaseAt, stopBeats, pct, record, abort };
+  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, MAP_BOX, pickMime, phaseAt, stopBeats, pct, localizedFooterDomain, stopLabel, isOriginCleanImg, fitFont, makeScene, loadMaps, loadExtras, drawFrame, record, abort };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_RECAP;
   if (typeof window !== 'undefined') root.PP_RECAP = PP_RECAP;
 })(typeof window !== 'undefined' ? window : globalThis);

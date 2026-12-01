@@ -588,7 +588,7 @@
     "route_quest": "un parcours italien",
     "route_city_tpl": "Blitz urbain : {city}",
     "route_era_wars": "les guerres d’Italie (1494–1559)",
-    "route_era_risorgimento": "Vers l’unité italienne (1848–1871)",
+    "route_era_risorgimento": "l’unité italienne (1848–1871)",
     "image_alt_tpl": "Défi {brand} : {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",
@@ -621,7 +621,8 @@
     "turn_lose_tpl": "Tournant : {stop} (ton adversaire menait de {pts} pts, {km} km plus près)",
     "duel_win_tpl": "+{pts} pts face à l’adversaire · {km} km plus près",
     "duel_lose_tpl": "-{pts} pts face à l’adversaire · {km} km plus loin",
-    "duel_tie": "Égalité avec l’adversaire"
+    "duel_tie": "Égalité avec l’adversaire",
+    "best_pin_tpl": "Pin le plus précis : {stop} ({km})"
   },
   "stamp_banner": {
     "lit_tpl": "Tampon {name} obtenu · {done}/{n}",

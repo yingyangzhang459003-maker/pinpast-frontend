@@ -10,6 +10,7 @@
  *   - V4 CP10A #result-pb: "+{delta}" over this device's earlier score on the same route / mode (pp.pb.v1).
  *   - V4 CP11 duels (/c/{code} runs with challenge_compare.from_kms): each row gets data-duel + a points / km line
  *     against the challenger (aligned by stop.idx), and #chr-turn above the <details> names the deciding stop.
+ *   - V4 CP20 solo runs (no q.code): #chr-best above the <details> names the closest pin (tier 0/1 only, 2+ stops).
  * Injected on demand by app.js (_loadChronicle); never referenced by index.html. Styles: css/chronicle.css.
  * New file (not upstream code). GPL-3.0, see LICENSE.
  */
@@ -97,6 +98,18 @@
     const list = bands || [];
     for (let i = 0; i < list.length; i++) if (list[i].lt_km === null || Number(km) < list[i].lt_km) return i;
     return Math.max(0, list.length - 1);
+  }
+
+  /**
+   * V4 CP20: solo-run highlight. The stop with the smallest finite km (ties: earliest round), only among 2+ stops
+   * with a km, and only when that pin landed in emoji tier 0 or 1; else null.
+   */
+  function bestPin(stops, bands) {
+    const ok = (stops || []).filter((s) => s && s.km !== null && s.km !== undefined && s.km !== '' && Number.isFinite(Number(s.km)) && Number(s.km) >= 0);
+    if (ok.length < 2) return null;
+    let best = ok[0];
+    for (const s of ok) if (Number(s.km) < Number(best.km) || (Number(s.km) === Number(best.km) && s.idx < best.idx)) best = s;
+    return Array.isArray(bands) && bands.length && emojiTier(best.km, bands) <= 1 ? best : null;
   }
 
   /** Atlas polity under the answer for that year (same order as app.polityAt: sub first). */
@@ -346,6 +359,12 @@
       t(key, { stop: stopTitle(stop), pts: Math.abs(r.dPts), km: fmt1(r.dKm) }));
   }
 
+  function bestEl(app, best) {
+    if (!best) return null;
+    return app.h('p', { class: 'chr-best', id: 'chr-best', role: 'note', 'data-idx': best.idx, 'data-km': best.km },
+      t('chronicle.best_pin_tpl', { stop: stopTitle(best), km: t('chronicle.km_tpl', { km: best.km }) }));
+  }
+
   function rowEl(app, stop, credits, bands, packId, round) {
     const b = badgeFor(credits, stop);
     const badge = badgeEl(app, b, stop);
@@ -378,6 +397,7 @@
     const anchor = anchorOf(result);
     let details = null;
     let turn = null;
+    let best = null;
     if (span) {
       const list = app.h('ol', { class: 'chr-list', 'aria-label': t('chronicle.list_label') });
       details = app.h('details', { class: 'result-chronicle', id: 'result-chronicle', 'data-n': stops.length },
@@ -392,6 +412,8 @@
       };
       if (duel) details.dataset.duel = duel.outcome;
       turn = turnEl(app, duel, stops);
+      // V4 CP20: solo runs only (a /c/{code} run has its own turning point line).
+      if (!q.code) best = bestEl(app, bestPin(stops, bands));
       fill(null);
       if (typeof app._theaterCredits === 'function') {
         app._theaterCredits().then((c) => { if (c && details.isConnected) fill(c); }).catch(() => {});
@@ -404,6 +426,7 @@
     renderStampBanner(app, q, result, before);
     // V4 CP11: the turning point sits right above the (closed) chronicle, so it reads without opening it.
     if (turn) details.before(turn);
+    if (best) details.before(best);
     return details;
   }
 
@@ -415,7 +438,7 @@
     return duelRounds(res.kms, cmp.from_kms, sc.S_km, sc.max_pts, cmp.outcome);
   }
 
-  const PP_CHRONICLE = { STAMPS, TURN_MIN_PTS, duelRounds, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, stampState, stampFresh, pbKey, pbUpdate, nextRoute, render };
+  const PP_CHRONICLE = { STAMPS, TURN_MIN_PTS, duelRounds, buildStops, yearSpan, stopName, mapHref, landmarkFor, photoSrc, badgeFor, emojiTier, polityProps, chipColor, bestPin, stampState, stampFresh, pbKey, pbUpdate, nextRoute, render };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_CHRONICLE;
   if (typeof window !== 'undefined') root.PP_CHRONICLE = PP_CHRONICLE;
 })(typeof window !== 'undefined' ? window : globalThis);

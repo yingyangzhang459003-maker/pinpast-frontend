@@ -597,7 +597,7 @@
   }
 
   // Shared with js/recap_video.js (same paper, fonts, seal, colour chips and map projection).
-  const kit = { SERIF, SANS, INK, INK_2, PARCHMENT, VERMILION, GOLD, EMOJI_COLORS, seededRandom, drawParchmentBase, drawSeal, t };
+  const kit = { SERIF, SANS, INK, INK_2, PARCHMENT, VERMILION, GOLD, EMOJI_COLORS, seededRandom, drawParchmentBase, drawSeal, t, drawIdentityLine, drawFigurineMedal, drawCampSeal, drawDuelRibbon, loadPrideExtras };
   const PP_QuizPoster = { POSTER_W, POSTER_H, buildPosterData, drawHeader, render, open, close, exportVideo, kit, lastRenderInfo: null };
   window.PP_QuizPoster = PP_QuizPoster;
 })();

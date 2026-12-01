@@ -45,8 +45,9 @@
 @keyframes pp-pb-in { from { transform: translateY(4px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 /* V4 CP11 duel: turning point above the chronicle + per-stop points / km line against the challenger. */
-.chr-turn { margin: 14px 0 0; padding: 9px 12px; border-left: 4px solid #8e2c1d; border-radius: 8px; background: #f6ecd6; color: #3b2f25; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
+.chr-turn, .chr-best { margin: 14px 0 0; padding: 9px 12px; border-left: 4px solid #8e2c1d; border-radius: 8px; background: #f6ecd6; color: #3b2f25; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
 .chr-turn[data-outcome="win"] { border-left-color: #5f8f4e; }
+.chr-best { border-left-color: #c6952b; }
 .chr-duel { display: inline-block; max-width: 100%; margin: 4px 0 0; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #2b2622; background: #efe4cc; overflow-wrap: anywhere; }
 .chr-duel[data-duel="win"] { background: #dfe9d3; color: #2f4a25; }
 .chr-duel[data-duel="lose"] { background: #f3d9cf; color: #6b2416; }

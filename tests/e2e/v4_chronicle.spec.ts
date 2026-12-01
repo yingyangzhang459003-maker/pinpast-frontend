@@ -83,8 +83,15 @@ test('City Blitz Rome: closed chronicle after the actions, 5 stops by year with 
   // V4 CP10A: first lighting on this device uses the "new stamp" line and data-fresh="1".
   await expect(banner).toHaveAttribute('data-fresh', '1');
   await expect(banner.locator('.stamp-banner-text')).toHaveText(c('ritual.stamp_new_tpl', { name: c('blitz.name.rome'), done: 1, n: 6 }));
-  // Banner sits between the actions row and the chronicle.
-  expect(await page.evaluate(() => document.getElementById('stamp-banner')!.nextElementSibling!.id)).toBe('result-chronicle');
+  // Banner sits between the actions row and the chronicle. V4 CP20: a solo run with 2+ pins and the closest one
+  // under 50 km (emoji tier 0/1) puts #chr-best between them.
+  const kmsFin = (fin.kms as unknown[]).map(Number).filter((k) => Number.isFinite(k) && k >= 0);
+  const wantBest = kmsFin.length >= 2 && Math.min(...kmsFin) < 50;
+  const sib = await page.evaluate(() => {
+    const a = document.getElementById('stamp-banner')!.nextElementSibling!;
+    return a.id === 'chr-best' ? [a.id, a.nextElementSibling!.id] : [a.id];
+  });
+  expect(sib).toEqual(wantBest ? ['chr-best', 'result-chronicle'] : ['result-chronicle']);
 
   const { stops, years } = await openAndRead(page);
   await expect(page.locator('#result-chronicle > summary')).toHaveText(c('chronicle.summary_tpl', { from: years[0], to: years[4], n: 5 }));

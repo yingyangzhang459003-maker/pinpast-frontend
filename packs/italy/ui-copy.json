@@ -588,7 +588,7 @@
     "route_quest": "an Italy quest route",
     "route_city_tpl": "City Blitz: {city}",
     "route_era_wars": "the Italian Wars (1494–1559)",
-    "route_era_risorgimento": "Road to Unification (1848–1871)",
+    "route_era_risorgimento": "the Road to Unification (1848–1871)",
     "image_alt_tpl": "{brand} challenge card: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",
@@ -621,7 +621,8 @@
     "turn_lose_tpl": "Turning point: {stop} (your challenger led by {pts} pts, {km} km closer)",
     "duel_win_tpl": "+{pts} pts vs challenger · {km} km closer",
     "duel_lose_tpl": "-{pts} pts vs challenger · {km} km farther",
-    "duel_tie": "Level with your challenger"
+    "duel_tie": "Level with your challenger",
+    "best_pin_tpl": "Closest pin: {stop} ({km})"
   },
   "stamp_banner": {
     "lit_tpl": "{name} stamp lit · {done}/{n}",

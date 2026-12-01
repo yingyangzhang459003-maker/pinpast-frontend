@@ -588,8 +588,8 @@
     "route_quest": "einer Italien-Route",
     "route_city_tpl": "Stadt-Blitz: {city}",
     "route_era_wars": "den Italienischen Kriegen (1494–1559)",
-    "route_era_risorgimento": "dem Weg zur Einigung (1848–1871)",
-    "image_alt_tpl": "{brand} Herausforderung: {route}",
+    "route_era_risorgimento": "der Einigung Italiens (1848–1871)",
+    "image_alt_tpl": "{brand}-Herausforderung bei {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",
     "page_image_alt_tpl": "{brand}-Karte: {page}",
@@ -621,7 +621,8 @@
     "turn_lose_tpl": "Wendepunkt: {stop} (dein Herausforderer lag {pts} Pkt. vorn, {km} km näher dran)",
     "duel_win_tpl": "+{pts} Pkt. gegenüber Herausforderer · {km} km näher",
     "duel_lose_tpl": "-{pts} Pkt. gegenüber Herausforderer · {km} km weiter weg",
-    "duel_tie": "Gleichstand mit dem Herausforderer"
+    "duel_tie": "Gleichstand mit dem Herausforderer",
+    "best_pin_tpl": "Genauester Pin: {stop} ({km})"
   },
   "stamp_banner": {
     "lit_tpl": "Stempel {name} leuchtet · {done}/{n}",

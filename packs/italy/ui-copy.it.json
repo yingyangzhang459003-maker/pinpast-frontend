@@ -578,7 +578,7 @@
     "passport_complete": "Tutti e 6 i timbri raccolti. Passaporto completo."
   },
   "og": {
-    "title_tpl": "{who} ha fatto {score} punti su {route}. Tocca a te?",
+    "title_tpl": "{who} ha fatto {score} punti con {route}. Tocca a te?",
     "who_anon": "Un compagno di viaggio",
     "who_camp_tpl": "{alias} ({camp})",
     "desc_tpl": "Piazza 5 momenti della storia italiana su mappe d'epoca e confrontate i punteggi. Gratis, senza registrazione. {brand}",
@@ -587,8 +587,8 @@
     "route_warmup": "il riscaldamento sull'Italia",
     "route_quest": "un percorso italiano",
     "route_city_tpl": "Blitz in città: {city}",
-    "route_era_wars": "Guerre d’Italia (1494–1559)",
-    "route_era_risorgimento": "Verso l’Unità d’Italia (1848–1871)",
+    "route_era_wars": "le Guerre d’Italia (1494–1559)",
+    "route_era_risorgimento": "il Risorgimento (1848–1871)",
     "image_alt_tpl": "Sfida {brand}: {route}",
     "page_title_tpl": "{page} | {brand}",
     "page_home_title_tpl": "{brand} | {page}",
@@ -621,7 +621,8 @@
     "turn_lose_tpl": "Svolta: {stop} (lo sfidante era avanti di {pts} pt, {km} km più vicino)",
     "duel_win_tpl": "+{pts} pt sullo sfidante · {km} km più vicino",
     "duel_lose_tpl": "-{pts} pt sullo sfidante · {km} km più lontano",
-    "duel_tie": "Pari con lo sfidante"
+    "duel_tie": "Pari con lo sfidante",
+    "best_pin_tpl": "Pin più preciso: {stop} ({km})"
   },
   "stamp_banner": {
     "lit_tpl": "Timbro {name} ottenuto · {done}/{n}",

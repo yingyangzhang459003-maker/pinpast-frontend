@@ -11,12 +11,13 @@ const copy = Object.fromEntries(LANGS.map((l) => [l, json(l === 'en' ? 'packs/it
 const KEYS = ['route_era_wars', 'route_era_risorgimento'];
 
 const WANT = {
-  en: ['the Italian Wars (1494–1559)', 'Road to Unification (1848–1871)'],
+  // V4 CP20 (R9-4): en/de/fr/it/es values reworded for grammar; zh unchanged.
+  en: ['the Italian Wars (1494–1559)', 'the Road to Unification (1848–1871)'],
   zh: ['意大利战争（1494–1559）', '意大利统一之路（1848–1871）'],
-  de: ['den Italienischen Kriegen (1494–1559)', 'dem Weg zur Einigung (1848–1871)'],
-  fr: ['les guerres d’Italie (1494–1559)', 'Vers l’unité italienne (1848–1871)'],
-  it: ['Guerre d’Italia (1494–1559)', 'Verso l’Unità d’Italia (1848–1871)'],
-  es: ['las Guerras Italianas (1494–1559)', 'Camino hacia la Unificación (1848–1871)'],
+  de: ['den Italienischen Kriegen (1494–1559)', 'der Einigung Italiens (1848–1871)'],
+  fr: ['les guerres d’Italie (1494–1559)', 'l’unité italienne (1848–1871)'],
+  it: ['le Guerre d’Italia (1494–1559)', 'il Risorgimento (1848–1871)'],
+  es: ['las Guerras Italianas (1494–1559)', 'la unificación italiana (1848–1871)'],
 };
 
 test('R8-3c: og.route_era_* exist in 6 languages, non-empty, en dash years, no em dash, no placeholders', () => {

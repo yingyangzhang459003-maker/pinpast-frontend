@@ -278,9 +278,9 @@ test('R8-5a: og.route_city_tpl localized in de/fr/it/es, {city} only, matches bl
   assert.match(get(copy.fr, 'og.route_city_tpl'), / : \{city\}$/);
 });
 
-test('R8-5a: 6 languages share the en key set (526 keys since CP19b); generated og_copy.ts carries the new values', () => {
+test('R8-5a: 6 languages share the en key set (527 keys since CP20); generated og_copy.ts carries the new values', () => {
   const en = flatKeys(copy.en).sort();
-  assert.equal(en.length, 526);
+  assert.equal(en.length, 527);
   for (const l of LANGS) assert.deepEqual(flatKeys(copy[l]).sort(), en, l);
   const gen = path.join(ROOT, '..', 'worker', 'src', 'generated', 'og_copy.ts');
   if (fs.existsSync(gen)) {

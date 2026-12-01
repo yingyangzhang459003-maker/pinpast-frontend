@@ -621,7 +621,8 @@
     "turn_lose_tpl": "关键转折：{stop}（挑战者领先 {pts} 分 · 少偏 {km} 公里）",
     "duel_win_tpl": "比挑战者 +{pts} 分 · 少偏 {km} 公里",
     "duel_lose_tpl": "比挑战者 -{pts} 分 · 多偏 {km} 公里",
-    "duel_tie": "与挑战者打平"
+    "duel_tie": "与挑战者打平",
+    "best_pin_tpl": "最准一钉：{stop}（{km}）"
   },
   "stamp_banner": {
     "lit_tpl": "{name} 印章已点亮 · {done}/{n}",

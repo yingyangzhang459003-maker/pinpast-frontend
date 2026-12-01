@@ -84,6 +84,13 @@
   }
 
   // Top labels of one epoch, collision-checked in screen px with the same greedy placer as the live map.
+  // V4 CP20: label box width at 13px; CJK glyphs are about 1 em wide, Latin about 0.65 em.
+  function labelWidth(s) {
+    let em = 0;
+    for (const ch of String(s || '')) em += /[\u3000-\u9fff\uf900-\uffef]/.test(ch) ? 1 : 0.65;
+    return Math.round((em * 13 + 8) * 10) / 10;
+  }
+
   function labelsFor(ctrl, fc, geom) {
     const L = root.PP_MAP_LABELS;
     const out = [];
@@ -96,7 +103,7 @@
       out.push({ n: L.displayName(p.n), x: w.x, y: w.y, weight: a.weight });
     }
     const s = geom.m.a / geom.scale;
-    const items = out.map((l, i) => ({ id: i, x: l.x * s + geom.m.e / geom.scale, y: l.y * s + geom.m.f / geom.scale, w: l.n.length * 13 * 0.65 + 8, h: 20, prio: l.weight }));
+    const items = out.map((l, i) => ({ id: i, x: l.x * s + geom.m.e / geom.scale, y: l.y * s + geom.m.f / geom.scale, w: labelWidth(l.n), h: 20, prio: l.weight }));
     const keep = L.placeLabels(items, geom.cssW, geom.cssH, LABELS_PER_FRAME, []);
     return out.filter((_, i) => keep.has(i));
   }
@@ -449,7 +456,7 @@
     return () => clearInterval(id);
   }
 
-  const PP_TIMELAPSE = { epochYears, sweepYears, sweep, FILES, CHAPTERS, DURATION_MS, frameAt, yearAt, chapterFor, chapterStarts, msForFrame, smoothstep, open, close, state, bake: { fetchFrame, loadBackdrop, rasterise } };
+  const PP_TIMELAPSE = { epochYears, sweepYears, sweep, FILES, CHAPTERS, DURATION_MS, frameAt, yearAt, chapterFor, chapterStarts, msForFrame, smoothstep, labelWidth, open, close, state, bake: { fetchFrame, loadBackdrop, rasterise } };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_TIMELAPSE;
   if (typeof window !== 'undefined') root.PP_TIMELAPSE = PP_TIMELAPSE;
 })(typeof window !== 'undefined' ? window : globalThis);
