@@ -166,7 +166,13 @@
     "friends_title": "Tablero del reto",
     "friend_row_tpl": "{score} puntos · {emoji}",
     "invite_text_tpl": "La historia de Italia, pin a pin en el mapa. ¿Aciertas más cerca que yo? {url}",
-    "expired": "No se ha encontrado este enlace de reto."
+    "expired": "No se ha encontrado este enlace de reto.",
+    "route_city_tpl": "Blitz urbano: {city} · {stops}",
+    "route_kind_tpl": "{kind} · {stops}",
+    "route_daily_tpl": "Reto de 5 · {date}",
+    "closed_note": "La partida de ese día ya cerró. La de hoy trae preguntas nuevas.",
+    "group_title": "Haz crecer este tablero",
+    "group_invite_btn": "Invitar a otro amigo"
   },
   "countdown": {
     "setup_title": "Cuenta atrás diaria del viaje",

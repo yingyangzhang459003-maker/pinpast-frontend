@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { resetBackend, waitReady, answerQuestion, isMobile, playRun, tapGeo } from './helpers';
 
 test.beforeEach(async ({ request }, info) => {
-  test.skip(!isMobile(info), 'mobile project only');
+  test.skip(!isMobile(info) && !info.title.includes('[both projects]'), 'mobile project only');
   await resetBackend(request);
 });
 
@@ -156,3 +156,37 @@ for (const lang of CP9_LANGS) {
     for (const l of lines) expect(l.lines, `${lang} #${l.id} wraps to ${l.lines} lines`).toBeLessThanOrEqual(2);
   });
 }
+
+// V4 CP15 A1: the sticky Next bar sits flush on the sheet scroller's bottom edge while a reveal is open, so no
+// question text or figurine shows below it. Mobile (390 px, half sheet) and desktop (short window so it scrolls).
+test('CP15 sticky Next bar flush with the scrollport bottom after the Q1 reveal [both projects]', async ({ page }, info) => {
+  if (!isMobile(info)) await page.setViewportSize({ width: 1280, height: 560 });
+  await page.goto('/q/city-rome');
+  await waitReady(page);
+  await page.locator('#quest-start').click();
+  await answerQuestion(page, info, 0);
+  await expect(page.locator('#btn-next')).toBeVisible();
+  if (isMobile(info)) {
+    await page.evaluate(() => (window as any).ppApp.setSheet('half'));
+    await expect(page.locator('#sheet')).toHaveAttribute('data-state', 'half');
+    await page.waitForTimeout(400);
+  }
+  const m = await page.evaluate(() => {
+    const sc = document.querySelector('.sheet-scroll') as HTMLElement;
+    const bar = document.querySelector('#reveal-box > .play-actions') as HTMLElement;
+    const overflow = { sh: sc.scrollHeight, ch: sc.clientHeight };
+    sc.scrollTop = Math.round((sc.scrollHeight - sc.clientHeight) / 2);
+    const r = sc.getBoundingClientRect();
+    const portBottom = r.top + sc.clientTop + sc.clientHeight;
+    const b = bar.getBoundingClientRect();
+    const hit = document.elementFromPoint(b.left + b.width / 2, b.bottom - 1);
+    return { ...overflow, top: sc.scrollTop, portBottom, barBottom: b.bottom, inBar: Boolean(hit && hit.closest('.play-actions')),
+      pad: getComputedStyle(sc).paddingBottom };
+  });
+  console.log(`CP15 A1 ${info.project.name}: ${JSON.stringify(m)}`);
+  expect(m.sh, 'scroller must overflow (no vacuous pass)').toBeGreaterThan(m.ch);
+  expect(m.top).toBeGreaterThan(0);
+  expect(m.pad).toBe('0px');
+  expect(Math.abs(m.portBottom - m.barBottom)).toBeLessThanOrEqual(0.5);
+  expect(m.inBar).toBe(true);
+});

@@ -168,6 +168,19 @@
     return dailyPlayed ? '/q/italy-warmup' : '/daily';
   }
 
+  // V4 CP15 C1: the /c/ route line from public fields only (kind, slug, run day). t = copy lookup, date = run day or null.
+  // Countdown is a one-pin run, so its line carries the day instead of a stop count.
+  function routeLabel(c, tr, date) {
+    if (!c) return '';
+    const stops = tr('blitz.rounds_badge');
+    const city = BLITZ.find((b) => b.slug === c.slug);
+    if (c.kind === 'quest' && city) return tr('challenge.route_city_tpl', { city: tr(`blitz.name.${city.key}`), stops });
+    if (c.kind === 'daily') return date ? tr('challenge.route_daily_tpl', { date }) : tr('result.kind.daily5');
+    if (c.kind === 'countdown') return date ? tr('challenge.route_kind_tpl', { kind: tr('result.kind.countdown'), stops: date }) : tr('result.kind.countdown');
+    const kind = c.slug === 'italy-warmup' ? tr('result.kind.warmup') : tr('result.kind.quest');
+    return tr('challenge.route_kind_tpl', { kind, stops });
+  }
+
   // Rows for the Home list: local record merged with /api/quests played_total (server wins when present).
   function blitzRows(record, quests) {
     const server = {};
@@ -197,10 +210,42 @@
     root.document.head.appendChild(link);
   }
 
+  // "Next duel" link shared by the result card (#duel-next) and the /c/ landing (#landing-next). When no City Blitz
+  // route is left and today's Daily is not known as played, /api/daily decides between /daily and the Warmup.
+  function nextLink(app, todayDaily, record, current, id) {
+    const a = app.h('a', { href: nextDuelPath(todayDaily, record, current), 'data-route': '', class: 'btn secondary', id }, t('duel.next_btn'));
+    if (!todayDaily && !nextCitySlug(record, current) && root.PP_API) {
+      root.PP_API.get('/api/daily', { pack: app.pack.id, d: app.playDate() })
+        .then((run) => { if (run && run.played) a.setAttribute('href', nextDuelPath(true)); })
+        .catch(() => {});
+    }
+    return a;
+  }
+
+  // V4 CP15 B1/B2: players already on the board get "invite one more friend to THIS board" + "next duel".
+  // The invite reuses challenge.invite_text_tpl ({url} only) with the current /c/{code}, so the group gathers on one board.
+  function landingActions(app, c, date) {
+    const invite = app.h('button', { type: 'button', class: 'btn primary', id: 'landing-invite' }, t('challenge.group_invite_btn'));
+    invite.addEventListener('click', async () => {
+      // Same public URL outlet as CP14 (baseUrl + localized path): prod https://{domain}/c/..., dev the current origin.
+      const url = root.PP_SHARE ? `${app.baseUrl()}${root.PP_SHARE.localPath(`/c/${c.code}`)}` : '';
+      const text = t('challenge.invite_text_tpl', { url });
+      const r = root.PP_SHARE ? await root.PP_SHARE.share({ text }) : 'failed';
+      if (r === 'copied') app.toast(t('result.copied'));
+    });
+    const record = readBlitz(storageOf());
+    const current = c.kind === 'quest' ? c.slug : null;
+    const todayDaily = c.kind === 'daily' && Boolean(date) && date === app.playDate();
+    return app.h('section', { class: 'landing-actions', id: 'landing-actions' },
+      app.h('h2', {}, t('challenge.group_title')),
+      app.h('div', { class: 'duel-actions' }, invite, nextLink(app, todayDaily, record, current, 'landing-next')));
+  }
+
   function decorateLanding(app, c) {
     ensureCss();
     const section = root.document.querySelector('.challenge-landing');
     if (!section) return;
+    const date = typeof root.PP_challengeRunDate === 'function' ? root.PP_challengeRunDate(c) : (c.date || null);
     app._duelFrom = { code: c.code, from_total: c.from_total };
     const p = proofLine(c);
     if (p && !section.querySelector('#duel-proof')) {
@@ -218,6 +263,12 @@
         li.setAttribute('data-medal', MEDALS[places[i]]);
       }
     });
+    const h1 = section.querySelector('h1');
+    if (h1 && !section.querySelector('#challenge-route')) {
+      h1.after(app.h('p', { class: 'challenge-route', id: 'challenge-route' }, routeLabel(c, t, date)));
+    }
+    const board = section.querySelector('#friend-board');
+    if (c.you_played && board && !section.querySelector('#landing-actions')) board.after(landingActions(app, c, date));
   }
 
   function startRun(app, q) {
@@ -327,12 +378,7 @@
     const record = readBlitz(storageOf());
     if (q.kind === 'quest' && isBlitzSlug(q.slug)) record[q.slug] = res.total;
     const current = q.kind === 'quest' ? q.slug : null;
-    const next = app.h('a', { href: nextDuelPath(todayDaily, record, current), 'data-route': '', class: 'btn secondary', id: 'duel-next' }, t('duel.next_btn'));
-    if (!todayDaily && !nextCitySlug(record, current) && root.PP_API) {
-      root.PP_API.get('/api/daily', { pack: app.pack.id, d: app.playDate() })
-        .then((run) => { if (run && run.played) next.setAttribute('href', nextDuelPath(true)); })
-        .catch(() => {});
-    }
+    const next = nextLink(app, todayDaily, record, current, 'duel-next');
     const card = app.h('section', { class: 'duel-rematch', id: 'duel-rematch', 'data-outcome': outcome },
       app.h('h2', {}, t('duel.rematch_title')),
       app.h('p', { class: 'duel-taunt', id: 'duel-taunt' }, t(pickTaunt(outcome, q.code))),
@@ -424,7 +470,7 @@
 
   const PP_DUEL = {
     NEAR_MISS_KM, TAUNTS, roundVerdict, isNearMiss, pickTaunt, buildDuelShare, closeGap, duelOutcome, inboxSummary, ghostFrameBox,
-    proofLine, podium, nextDuelPath, decorateLanding, startRun, onReveal, renderResult, renderInbox,
+    proofLine, podium, nextDuelPath, routeLabel, nextLink, decorateLanding, startRun, onReveal, renderResult, renderInbox,
     BLITZ, BLITZ_KEY, readBlitz, saveBlitz, nextCitySlug, blitzRows, saveBlitzRun, renderCityList,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_DUEL;

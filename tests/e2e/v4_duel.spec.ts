@@ -191,3 +191,145 @@ test('A challenges B: ghost after the guess only, verdict, rematch card, inbox f
   await expect(page.locator('#friend-board > li').first()).toHaveAttribute('data-podium', '1');
   await expect(page.locator('#duel-proof')).toHaveAttribute('data-finishes', '1');
 });
+
+// V4 CP15 B1/B2/C1/C2: the /c/ landing. Everyone sees the route line; a City Blitz code opens on the public city
+// view (no pins, no quiz layer). Only players already on the board see #landing-actions: invite one more friend to
+// THIS board (generic invite text, {url} only) and the next duel. Leaving for Home resets the camera.
+test('CP15 /c/ landing: route line, city camera, group actions only after playing, inbox path', async ({ browser, page, request }, info) => {
+  let clk = Date.parse(process.env.E2E_BASE_URL ? '2026-12-03T08:00:00Z' : '2026-12-01T08:00:00Z');
+  const playCity = async (p: typeof page) => {
+    for (let i = 0; i < 5; i++) {
+      if (i > 0) await p.locator('#btn-next').click();
+      clk += 10_000;
+      await request.post('/api/dev/clock', { data: { now: clk } });
+      await expect(p.locator('#play-panel')).toHaveAttribute('data-idx', String(i));
+      await tapGeo(p, info, 41.9, 12.48);
+      const resP = p.waitForResponse((r) => r.url().includes('/api/guess') && r.request().method() === 'POST');
+      await p.locator('#btn-confirm').click();
+      await resP;
+      await expect(p.locator('#btn-next')).toBeVisible();
+    }
+    const finP = p.waitForResponse((r) => r.url().includes('/api/finish'));
+    await p.locator('#btn-next').click();
+    const fin = await (await finP).json();
+    await expect(p.locator('#result')).toBeVisible();
+    return fin;
+  };
+  const stubClip = (p: typeof page) => p.evaluate(() => {
+    const w = window as any;
+    w.__clip = [];
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (s: string) => { w.__clip.push(s); } }, configurable: true });
+  });
+  const NEXT_RE = /^\/(q\/city-(rome|florence|venice|south|north)|daily|q\/italy-warmup)$/;
+  const route = c('challenge.route_city_tpl', { city: c('blitz.name.rome'), stops: c('blitz.rounds_badge') });
+
+  await page.goto('/q/city-rome');
+  await waitReady(page);
+  await page.locator('#quest-start').click();
+  await playCity(page);
+  const code = await page.locator('#result').getAttribute('data-challenge-code');
+  expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
+
+  // B, not yet played: route line + Accept only, city camera, nothing from the item bank on the map.
+  const ctxB = await browser.newContext({ ...info.project.use });
+  const pageB = await ctxB.newPage();
+  await pageB.goto('/');
+  await waitReady(pageB);
+  const homeCam = await pageB.evaluate(() => ({ ...(window as any).ppApp.camera }));
+  await pageB.goto(`/c/${code}`);
+  await waitReady(pageB);
+  await expect(pageB.locator('#challenge-route')).toHaveText(route);
+  expect(await pageB.locator('.challenge-landing h1 + #challenge-route').count()).toBe(1);
+  await expect(pageB.locator('#challenge-accept')).toBeVisible();
+  await expect(pageB.locator('#landing-actions')).toHaveCount(0);
+  await expect(pageB.locator('#challenge-closed')).toHaveCount(0);
+  await expect.poll(() => pageB.evaluate(() => (window as any).ppApp.camera.k)).toBeGreaterThan(homeCam.k + 1);
+  await expect(pageB.locator('.event-pin')).toHaveCount(0);
+  expect(await pageB.locator('#layer-quiz').evaluate((g) => g.childElementCount)).toBe(0);
+
+  // Home from the landing (in-app navigation): the camera returns to the full map.
+  await pageB.evaluate(() => (window as any).ppApp.navigate('/'));
+  await expect(pageB.locator('#view .home')).toBeVisible();
+  await expect.poll(() => pageB.evaluate(() => (window as any).ppApp.camera.k)).toBeCloseTo(homeCam.k, 3);
+  await expect.poll(() => pageB.evaluate(() => (window as any).ppApp.camera.x)).toBeCloseTo(homeCam.x, 1);
+
+  // B plays the duel, then comes back to the board: group actions appear.
+  await pageB.goto(`/c/${code}`);
+  await waitReady(pageB);
+  await pageB.locator('#challenge-accept').click();
+  const start = pageB.locator('#quest-start');
+  if (await start.isVisible().catch(() => false)) await start.click();
+  await playCity(pageB);
+  await pageB.goto(`/c/${code}`);
+  await waitReady(pageB);
+  const actions = pageB.locator('.challenge-landing > #landing-actions');
+  await expect(actions).toBeVisible();
+  await expect(pageB.locator('#challenge-accept')).toHaveCount(0);
+  await expect(actions.locator('h2')).toHaveText(c('challenge.group_title'));
+  const invite = pageB.locator('#landing-invite');
+  await expect(invite).toHaveText(c('challenge.group_invite_btn'));
+  for (const sel of ['#landing-invite', '#landing-next']) {
+    const box = (await pageB.locator(sel).boundingBox())!;
+    expect(box.height, `${sel} height`).toBeGreaterThanOrEqual(44);
+  }
+  expect(await actions.evaluate((el) => el.previousElementSibling && el.previousElementSibling.id)).toBe('friend-board');
+  expect(await pageB.locator('#friend-board > li').evaluateAll((els) => els.every((li) => li.tagName === 'LI'))).toBe(true);
+  await stubClip(pageB);
+  await invite.click();
+  await expect.poll(() => pageB.evaluate(() => (window as any).__clip.length)).toBe(1);
+  const origin = new URL(pageB.url()).origin;
+  expect(await pageB.evaluate(() => (window as any).__clip[0])).toBe(c('challenge.invite_text_tpl', { url: `${origin}/c/${code}` }));
+  await expect(pageB.locator('#landing-next')).toHaveText(c('duel.next_btn'));
+  const nextB = await pageB.locator('#landing-next').getAttribute('href');
+  expect(nextB).toMatch(NEXT_RE);
+  expect(nextB).toBe('/q/city-florence');
+  await ctxB.close();
+
+  // A (the challenger) opens the board from the inbox: same actions.
+  await page.goto('/');
+  await waitReady(page);
+  await page.locator(`#home-inbox .inbox-row[data-code="${code}"] .inbox-open`).click();
+  await expect(page.locator('#landing-actions')).toBeVisible();
+  await expect(page.locator('#challenge-route')).toHaveText(route);
+  expect(await page.locator('#landing-next').getAttribute('href')).toMatch(NEXT_RE);
+});
+
+// V4 CP15: a Daily code opened two days later. The landing names the challenge day, says that round has closed,
+// and Accept plays today's Daily without the code (no HUD, no 400 from a stale ?d=).
+test('CP15 Daily code opened 2 days later: closed note, today run without the code', async ({ browser, page, request }, info) => {
+  test.skip(info.project.name !== 'desktop', 'one project is enough for the date path');
+  let clk = Date.parse(process.env.E2E_BASE_URL ? '2026-12-03T08:00:00Z' : '2026-12-01T08:00:00Z');
+  await page.goto('/daily');
+  await waitReady(page);
+  for (let i = 0; i < 5; i++) {
+    clk += 10_000;
+    await request.post('/api/dev/clock', { data: { now: clk } });
+    await answerQuestion(page, info, i);
+    await nextQuestion(page);
+  }
+  await expect(page.locator('#result')).toBeVisible();
+  const code = await page.locator('#result').getAttribute('data-challenge-code');
+  expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
+  const day = new Date(clk).toISOString().slice(0, 10);
+  clk += 2 * 86_400_000;
+  await request.post('/api/dev/clock', { data: { now: clk } });
+  const today = new Date(clk).toISOString().slice(0, 10);
+
+  const ctxB = await browser.newContext({ ...info.project.use });
+  const pageB = await ctxB.newPage();
+  const cP = pageB.waitForResponse((r) => r.url().includes(`/api/c/${code}`));
+  await pageB.goto(`/c/${code}`);
+  await waitReady(pageB);
+  expect((await (await cP).json()).date).toBe(day);
+  await expect(pageB.locator('#challenge-route')).toHaveText(c('challenge.route_daily_tpl', { date: day }));
+  await expect(pageB.locator('#challenge-closed')).toHaveText(c('challenge.closed_note'));
+  const dP = pageB.waitForRequest((r) => r.url().includes('/api/daily'));
+  await pageB.locator('#challenge-accept').click();
+  const u = new URL((await dP).url());
+  expect(u.searchParams.get('d')).toBe(today);
+  expect(u.searchParams.get('challenge')).toBeNull();
+  await expect(pageB.locator('#play-panel')).toHaveAttribute('data-idx', '0');
+  await expect(pageB.locator('#duel-hud')).toHaveCount(0);
+  await ctxB.close();
+});

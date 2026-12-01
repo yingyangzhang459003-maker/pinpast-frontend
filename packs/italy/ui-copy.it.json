@@ -166,7 +166,13 @@
     "friends_title": "Classifica della sfida",
     "friend_row_tpl": "{score} punti · {emoji}",
     "invite_text_tpl": "La storia d’Italia, una puntina alla volta. Riesci a piazzarla più vicino di me? {url}",
-    "expired": "Impossibile trovare questo link di sfida."
+    "expired": "Impossibile trovare questo link di sfida.",
+    "route_city_tpl": "Blitz in città: {city} · {stops}",
+    "route_kind_tpl": "{kind} · {stops}",
+    "route_daily_tpl": "Sfida da 5 · {date}",
+    "closed_note": "La partita di quel giorno è chiusa. Quella di oggi ha domande nuove.",
+    "group_title": "Allarga questa classifica",
+    "group_invite_btn": "Invita un altro amico"
   },
   "countdown": {
     "setup_title": "Conto alla rovescia quotidiano",

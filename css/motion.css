@@ -79,9 +79,11 @@
   z-index: 2;
   background: linear-gradient(rgba(181, 69, 47, 0.06), rgba(181, 69, 47, 0.06)), var(--bg-parchment);
 }
+/* V4 CP15 A1: no scroller bottom padding while a reveal is open, so the sticky Next bar sits flush on the scrollport edge. */
+.sheet-scroll:has(.play.is-answered) { padding-bottom: 0; }
 #reveal-box > .play-actions {
   position: sticky;
-  bottom: -8px;
+  bottom: 0;
   z-index: 2;
   margin: 8px 0 0;
   padding: 10px 0 12px;

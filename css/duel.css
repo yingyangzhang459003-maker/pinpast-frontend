@@ -28,7 +28,8 @@
 .duel-actions, .inbox-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .home-inbox .inbox-row { padding: 6px 0; border-top: 1px solid var(--hairline); }
 .home-inbox .inbox-row:first-of-type { border-top: 0; }
-@media (max-width: 900px) { .duel-hud { top: 50px; left: 10px; transform: none; } }
+/* V4 CP15 A2: 8 px under #year-badge (bottom y=52) and left of #map-tools; long de/fr/it/es lines wrap. */
+@media (max-width: 900px) { .duel-hud { top: 60px; left: 8px; transform: none; max-width: calc(45% - 20px); white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .ghost-arc.is-drawn { animation: none; } }
 /* V4 CP5 City Blitz list (Home). Rows are full-width links, at least 44 px tall, no horizontal overflow at 390 px. */
 .home-blitz h2 { margin: 0 0 2px; }
@@ -42,3 +43,9 @@
 .blitz-rounds { color: var(--text-muted, #6b5d4b); }
 .blitz-badge { padding: 1px 8px; border-radius: 999px; background: #efe6d4; }
 .blitz-badge.is-played { background: #e3efe0; color: #2f6b3a; font-weight: 600; }
+/* V4 CP15 /c/ landing: route line and group actions after the board (rows untouched). */
+.challenge-route { margin: 0 0 6px; color: #3b4470; font-weight: 600; }
+.challenge-closed { color: var(--text-secondary); }
+.landing-actions { margin: 14px 0 0; }
+.landing-actions h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.landing-actions .btn { min-height: 44px; }

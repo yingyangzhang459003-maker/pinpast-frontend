@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { resetBackend, waitReady } from './helpers';
+import { c, resetBackend, waitReady, tapGeo } from './helpers';
 
 // V4 CP13: 390 px map HUD. Across 6 langs and {home, atlas, play, play with the hint on}, the floating chips
 // (hatch legend, sound, hint, timelapse entry, year pill) never cross, stay inside #map-tools and the viewport,
@@ -10,7 +10,7 @@ const TOOLS = ['legend-hatch', 'btn-sfx', 'btn-hint'];
 
 test.beforeEach(async ({ request }) => resetBackend(request));
 
-async function probe(page: Page) {
+async function probe(page: Page, idList: string[] = IDS) {
   return page.evaluate(([ids, tools]) => {
     const vis = (id: string) => {
       const e = document.getElementById(id);
@@ -52,7 +52,7 @@ async function probe(page: Page) {
       }
     }
     return { present: k, hits, out, ovf, bg, size, vw: innerWidth };
-  }, [IDS, TOOLS] as const);
+  }, [idList, TOOLS] as const);
 }
 
 function check(tag: string, p: Awaited<ReturnType<typeof probe>>, expectIds: string[]) {
@@ -91,5 +91,60 @@ test('390 px HUD: 6 langs x home / atlas / play / play+hint, no crossing, solid 
     await page.locator('#btn-hint').click();
     await expect(page.locator('#btn-hint')).toHaveAttribute('aria-pressed', 'true');
     check(`${tag} play+hint`, await probe(page), ['legend-hatch', 'btn-sfx', 'btn-hint']);
+  }
+});
+
+// V4 CP15 A2: B accepts A's /c/ duel at 390 px. The "Score to beat" pill (#duel-hud) clears the year pill and the
+// map tools in all 6 languages, with the hint off and on, and wraps instead of running under #map-tools.
+test('CP15 390 px duel HUD: 6 langs x hint off/on, #duel-hud crosses nothing', async ({ browser, page, request }, info) => {
+  test.skip(info.project.name !== 'mobile', 'mobile 390x844 only');
+  const ctxA = await browser.newContext({ ...info.project.use });
+  const pageA = await ctxA.newPage();
+  await pageA.goto('/q/city-rome');
+  await waitReady(pageA);
+  await pageA.locator('#quest-start').click();
+  let clk = Date.parse(process.env.E2E_BASE_URL ? '2026-12-03T08:00:00Z' : '2026-12-01T08:00:00Z');
+  for (let i = 0; i < 5; i++) {
+    if (i > 0) await pageA.locator('#btn-next').click();
+    clk += 10_000;
+    await request.post('/api/dev/clock', { data: { now: clk } });
+    await expect(pageA.locator('#play-panel')).toHaveAttribute('data-idx', String(i));
+    await tapGeo(pageA, info, 41.9, 12.48);
+    const resP = pageA.waitForResponse((r) => r.url().includes('/api/guess') && r.request().method() === 'POST');
+    await pageA.locator('#btn-confirm').click();
+    await resP;
+    await expect(pageA.locator('#btn-next')).toBeVisible();
+  }
+  const finP = pageA.waitForResponse((r) => r.url().includes('/api/finish'));
+  await pageA.locator('#btn-next').click();
+  const finish = await (await finP).json();
+  await expect(pageA.locator('#result')).toBeVisible();
+  const code = await pageA.locator('#result').getAttribute('data-challenge-code');
+  expect(code).toMatch(/^[0-9A-HJKMNP-TV-Z]{8}$/);
+  await ctxA.close();
+  const HUD_IDS = [...IDS, 'duel-hud'];
+  for (const L of LANGS) {
+    const tag = L || '/en';
+    await page.goto(`${L}/c/${code}`);
+    await waitReady(page);
+    await page.locator('#challenge-accept').click();
+    const start = page.locator('#quest-start');
+    if (await start.isVisible().catch(() => false)) await start.click();
+    await expect(page.locator('#play-panel')).toHaveAttribute('data-idx', '0');
+    await expect(page.locator('#duel-hud')).toBeVisible();
+    if (!L) await expect(page.locator('#duel-hud')).toHaveText(c('duel.hud_tpl', { score: finish.total }));
+    await expect(page.locator('#btn-hint')).toBeVisible();
+    const gap = await page.evaluate(() => {
+      const y = document.getElementById('year-badge')!.getBoundingClientRect();
+      const d = document.getElementById('duel-hud')!.getBoundingClientRect();
+      const t = document.getElementById('map-tools')!.getBoundingClientRect();
+      return { below: d.top - y.bottom, right: d.right, toolsLeft: t.left, h: d.height };
+    });
+    console.log(`CP15 A2 ${tag}: ${JSON.stringify(gap)}`);
+    expect(gap.below, `${tag}: HUD below the year pill`).toBeGreaterThanOrEqual(7.5);
+    check(`${tag} duel`, await probe(page, HUD_IDS), ['legend-hatch', 'btn-sfx', 'btn-hint', 'year-badge', 'duel-hud']);
+    await page.locator('#btn-hint').click();
+    await expect(page.locator('#btn-hint')).toHaveAttribute('aria-pressed', 'true');
+    check(`${tag} duel+hint`, await probe(page, HUD_IDS), ['legend-hatch', 'btn-sfx', 'btn-hint', 'year-badge', 'duel-hud']);
   }
 });

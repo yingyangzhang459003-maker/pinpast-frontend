@@ -166,7 +166,13 @@
     "friends_title": "Tableau des défis",
     "friend_row_tpl": "{score} pts · {emoji}",
     "invite_text_tpl": "L’histoire de l’Italie, épingle par épingle. Tu vises plus près que moi ? {url}",
-    "expired": "Ce lien de défi est introuvable."
+    "expired": "Ce lien de défi est introuvable.",
+    "route_city_tpl": "Blitz urbain : {city} · {stops}",
+    "route_kind_tpl": "{kind} · {stops}",
+    "route_daily_tpl": "5 du jour · {date}",
+    "closed_note": "La partie de ce jour est close. Celle d’aujourd’hui a de nouvelles questions.",
+    "group_title": "Agrandir ce tableau",
+    "group_invite_btn": "Inviter un autre ami"
   },
   "countdown": {
     "setup_title": "Compte à rebours quotidien",

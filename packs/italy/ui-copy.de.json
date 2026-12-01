@@ -166,7 +166,13 @@
     "friends_title": "Challenge-Tabelle",
     "friend_row_tpl": "{score} Pkt. · {emoji}",
     "invite_text_tpl": "Italiens Geschichte, Pin für Pin auf der Karte. Triffst du näher als ich? {url}",
-    "expired": "Dieser Challenge-Link wurde nicht gefunden."
+    "expired": "Dieser Challenge-Link wurde nicht gefunden.",
+    "route_city_tpl": "Stadt-Blitz: {city} · {stops}",
+    "route_kind_tpl": "{kind} · {stops}",
+    "route_daily_tpl": "Tages-5er · {date}",
+    "closed_note": "Die Runde von diesem Tag ist beendet. Die heutige Runde hat neue Fragen.",
+    "group_title": "Mehr Leute auf diese Tabelle",
+    "group_invite_btn": "Noch jemanden einladen"
   },
   "countdown": {
     "setup_title": "Täglicher Reise-Countdown",

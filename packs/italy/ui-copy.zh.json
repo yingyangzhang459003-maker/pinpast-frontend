@@ -166,7 +166,13 @@
     "friends_title": "挑战榜",
     "friend_row_tpl": "{score} 分 · {emoji}",
     "invite_text_tpl": "意大利历史，一针一针插在地图上。你能比我插得更准吗？{url}",
-    "expired": "找不到这个挑战链接。"
+    "expired": "找不到这个挑战链接。",
+    "route_city_tpl": "城市闪击：{city} · {stops}",
+    "route_kind_tpl": "{kind} · {stops}",
+    "route_daily_tpl": "每日五题 · {date}",
+    "closed_note": "当天的对局已截止，今天已换新题。",
+    "group_title": "邀更多旅伴上榜",
+    "group_invite_btn": "再拉一位旅伴"
   },
   "countdown": {
     "setup_title": "每日出行倒计时",

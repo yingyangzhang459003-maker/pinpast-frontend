@@ -14,6 +14,24 @@
   // V4 CP14: /italy?e= event id. Real ids are ita-/itv- + 5 digits; the mock fixture bank uses fx-NNN.
   // The value is only looked up in the loaded window (never sent to the API), so a strict charset is enough.
   const ATLAS_E_RE = /^[a-z]{2,8}-\d{3,5}$/;
+  // V4 CP15: run day of a Daily / Countdown challenge. /api/c `date` when it is a real YYYY-MM-DD, else parsed from run_id.
+  const RUN_DATE_RE = /^(daily|countdown):[a-z0-9-]+:(\d{4}-\d{2}-\d{2})$/;
+  const isIsoDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`))
+    && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+  function challengeRunDate(c) {
+    if (!c) return null;
+    if (isIsoDay(c.date)) return c.date;
+    const m = RUN_DATE_RE.exec(String(c.run_id || ''));
+    return m && isIsoDay(m[2]) ? m[2] : null;
+  }
+  // The Worker serves a dated run only within ±1 day of its UTC today (deck.ts). Outside that window the
+  // challenge day is closed: play today's run (`fallback`) without the code instead of a silently dropped duel.
+  function challengePlayDate(c, today, fallback) {
+    const d = challengeRunDate(c);
+    if (!d || !isIsoDay(today)) return { date: d || fallback, closed: false };
+    const gap = Math.abs(Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000;
+    return gap <= 1 ? { date: d, closed: false } : { date: fallback, closed: true };
+  }
   const t = (k, v) => root.PP_COPY.t(k, v);
   // V3 i18n (js/i18n.js): routes are matched without the /zh/… prefix; links are re-prefixed on navigate.
   const I18N = () => root.PP_I18N;
@@ -767,6 +785,11 @@
       view.textContent = '';
       view.dataset.route = path;
       this._syncChallengeScrubberState(false);
+      // V4 CP15: leaving a /c/ landing that moved the camera to a City Blitz view returns to the full map.
+      if (this._landingCam) {
+        this._landingCam = false;
+        this._resetCamera(true);
+      }
       const ch = q.get('c');
       const playRoute = path === '/daily' || path === '/italy/daily' || /^\/q\/[a-z0-9-]+$/.test(path);
       let m;
@@ -1275,21 +1298,27 @@
         c.friends.length
           ? c.friends.map((f) => h('li', { class: f.is_you ? 'is-you' : '' }, t('challenge.friend_row_tpl', { score: f.total, emoji: f.emoji })))
           : h('li', { class: 'muted' }, t('empty.no_friends')));
+      const dated = c.kind === 'quest' ? { date: null, closed: false } : challengePlayDate(c, this.today(), this.playDate());
       const accept = () => {
         view.textContent = '';
+        this._landingCam = false;
         if (c.kind === 'quest') return this.viewQuest(c.slug, code);
-        if (c.kind === 'countdown') return this.startChallenge({ kind: 'countdown', date: c.date || this.playDate(), challengeCode: code });
-        return this.startChallenge({ kind: 'daily', date: c.date || this.playDate(), challengeCode: code });
+        // A closed day plays today's run without the code (the Worker would drop it anyway); the note said so.
+        const challengeCode = dated.closed ? null : code;
+        return this.startChallenge({ kind: c.kind === 'countdown' ? 'countdown' : 'daily', date: dated.date, challengeCode });
       };
       view.append(h('section', { class: 'panel challenge-landing', 'data-code': code },
         h('h1', {}, t('challenge.landing_title')),
         h('p', {}, t('challenge.landing_sub_tpl', { score: c.from_total })),
         h('p', { class: 'emoji-line' }, c.from_emoji),
+        dated.closed ? h('p', { class: 'small challenge-closed', id: 'challenge-closed', role: 'note' }, t('challenge.closed_note')) : null,
         c.you_played ? null : h('button', { type: 'button', class: 'btn primary', id: 'challenge-accept', onclick: accept }, t('challenge.start_cta')),
         h('h2', {}, t('challenge.friends_title')), board));
       this._duelFrom = { code, from_total: c.from_total };
       this._duel('decorateLanding', c);
       this._pride('decorateBoard', c);
+      // V4 CP15 C2: City Blitz routes open on the same public city view Q1 uses (CITY_VIEWS); others keep the map.
+      this._landingCam = this._routeCamera({ kind: 'quest', slug: c.slug });
       return null;
     }
 
@@ -1332,7 +1361,8 @@
   root.HistoricalAtlasController = AtlasController;
   root.PP_hashColor = hashColor;
   root.PP_eraRouteForYear = eraRouteForYear;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear };
+  root.PP_challengeRunDate = challengeRunDate;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear, challengeRunDate, challengePlayDate };
   for (const install of root.__ATLAS_MIXINS || []) install(AtlasController);
   root.__ATLAS_MIXINS = [];
 
