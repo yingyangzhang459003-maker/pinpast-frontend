@@ -50,7 +50,8 @@
     return {
       brand: ctrl.brand,
       pack: ctrl.pack,
-      packName: t(ctrl.pack.name_key),
+      // V4 CP18 (R7-1): quest posters carry the real route name; Daily / Countdown / stubs keep the pack name.
+      packName: q && q.kind === 'quest' && typeof ctrl._kindLabel === 'function' ? ctrl._kindLabel() : t(ctrl.pack.name_key),
       date: q.date,
       runId: res.run_id,
       code: res.challenge_code,
@@ -97,8 +98,14 @@
     ctx.font = `44px ${SERIF}`;
     ctx.fillText(t('poster.title'), POSTER_W / 2, 150);
     ctx.fillStyle = INK_2;
-    ctx.font = `22px ${SERIF}`;
-    ctx.fillText(t('poster.subtitle_tpl', { pack: data.packName, date: data.date }), POSTER_W / 2, 192);
+    // V4 CP18: long de/fr route names shrink 22px → 14px until they fit (same loop as drawIdentityLine).
+    const sub = t('poster.subtitle_tpl', { pack: data.packName, date: data.date });
+    let size = 22;
+    do {
+      ctx.font = `${size}px ${SERIF}`;
+      size -= 1;
+    } while (ctx.measureText(sub).width > POSTER_W - 96 && size >= 14);
+    ctx.fillText(sub, POSTER_W / 2, 192);
   }
 
   function drawMapSection(ctx, data, fc, mapBox) {
@@ -591,6 +598,6 @@
 
   // Shared with js/recap_video.js (same paper, fonts, seal, colour chips and map projection).
   const kit = { SERIF, SANS, INK, INK_2, PARCHMENT, VERMILION, GOLD, EMOJI_COLORS, seededRandom, drawParchmentBase, drawSeal, t };
-  const PP_QuizPoster = { POSTER_W, POSTER_H, buildPosterData, render, open, close, exportVideo, kit, lastRenderInfo: null };
+  const PP_QuizPoster = { POSTER_W, POSTER_H, buildPosterData, drawHeader, render, open, close, exportVideo, kit, lastRenderInfo: null };
   window.PP_QuizPoster = PP_QuizPoster;
 })();

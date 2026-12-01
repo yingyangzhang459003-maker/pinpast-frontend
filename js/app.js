@@ -866,6 +866,8 @@
             h('span', { class: 'quest-title' }, q.meta.title),
             h('span', { class: `badge ${q.free ? 'free' : 'locked'}` }, t(q.free ? 'quest.free_badge' : 'quest.locked_badge')),
             h('span', { class: 'quest-meta' }, t('quest.meta_tpl', { n: 5, min: Math.ceil((5 * this.pack.timer.soft_sec) / 60) })),
+            // V4 CP18 (R7-4): routes already played show their score (null / missing → nothing).
+            Number.isInteger(q.played_total) ? h('span', { class: 'quest-played', 'data-score': String(q.played_total) }, t('blitz.played_tpl', { score: q.played_total })) : null,
             q.locked ? h('span', { class: 'quest-unlock' }, t('quest.locked_cta')) : null)));
       }
     }

@@ -155,7 +155,7 @@ test('renderHome best: quiet <p class="small home-streak is-best">, no link; zh 
     assert.equal(el.getAttribute('href'), null);
     assert.ok(el.classList.contains('small') && el.classList.contains('is-best'));
     assert.equal(el.dataset.best, '5');
-    assert.equal(el.textContent, '历史最佳连胜：5 天');
+    assert.equal(el.textContent, '每日 5 题连胜纪录：5 天');
     assert.equal(idCard.nextElementSibling, el);
   } finally { teardown(); }
 });
@@ -223,8 +223,8 @@ test('CP17 copy: 2 keys x 6 languages, placeholders, no em dash, no brand, fr co
   assert.equal(copy.en.pride.streak_keep_tpl, "Today's Daily 5 keeps your {n}-day streak");
   assert.equal(copy.en.pride.streak_best_tpl, 'Daily 5 streak record: {n} days', 'check_copy_lint bans the word best');
   assert.equal(copy.zh.pride.streak_keep_tpl, '今日每日挑战可续上 {n} 天连胜');
-  assert.equal(copy.zh.pride.streak_best_tpl, '历史最佳连胜：{n} 天');
-  assert.equal(copy.fr.pride.streak_best_tpl, 'Meilleure série : {n} jours');
+  assert.equal(copy.zh.pride.streak_best_tpl, '每日 5 题连胜纪录：{n} 天');
+  assert.equal(copy.fr.pride.streak_best_tpl, 'Record de série au 5 du jour : {n} jours');
   assert.equal(copy.fr.pride.set_cta_camp_tpl, 'Sur ce classement : {a}. Choisis ton camp');
   globalThis.PP_COPY = { t: tr('fr') };
   try {

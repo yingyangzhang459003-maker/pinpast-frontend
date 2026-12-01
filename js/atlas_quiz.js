@@ -18,6 +18,23 @@
   // Bound at install time so this file may load before or after js/app.js.
   let HistoricalAtlasController = null;
   const t = (k, v) => window.PP_COPY.t(k, v);
+
+  // V4 CP18 (R7-1): result h1 / share text / poster subtitle name the real route (0 new copy keys).
+  const BLITZ_CITIES = ['rome', 'florence', 'venice', 'south', 'north'];
+  const ERA_ROUTES = { 'italy-renaissance-wars': 'og.page_era_wars', 'italy-risorgimento': 'og.page_era_risorgimento' };
+  function kindLabel(q, tr) {
+    const kind = q && q.kind;
+    if (kind === 'daily') return tr('result.kind.daily5');
+    if (kind === 'countdown') return tr('result.kind.countdown');
+    const slug = (q && q.slug) || '';
+    if (slug === 'italy-warmup') return tr('result.kind.warmup');
+    if (kind === 'quest') {
+      const city = /^city-/.test(slug) ? slug.slice(5) : '';
+      if (BLITZ_CITIES.includes(city)) return tr('og.route_city_tpl', { city: tr('blitz.name.' + city) });
+      if (ERA_ROUTES[slug]) return tr(ERA_ROUTES[slug]);
+    }
+    return tr('result.kind.quest');
+  }
   const KEY_STEP = 8; // screen pixels per arrow-key press
 
   // Same curve as the Worker; used only by tests/unit to assert both sides agree on the fixtures.
@@ -432,10 +449,7 @@
     }
 
     _kindLabel() {
-      const q = this.challenge;
-      if (q.kind === 'daily') return t('result.kind.daily5');
-      if (q.kind === 'countdown') return t('result.kind.countdown');
-      return t(q.slug === 'italy-warmup' ? 'result.kind.warmup' : 'result.kind.quest');
+      return kindLabel(this.challenge, t);
     }
 
     // Fixed order (V5 1.2): buddy → calendar → map, then emoji / total / percentile / streak, share, poster.
@@ -584,9 +598,10 @@
     Ctrl._extendPrototype(AtlasQuizMixin);
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, emojiTier, AtlasQuizMixin, CITY_VIEWS, routeView, sumKm, errDelta };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { scoreLocateKm, emojiTier, kindLabel, AtlasQuizMixin, CITY_VIEWS, routeView, sumKm, errDelta };
   if (typeof window === 'undefined') return;
   window.PP_scoreLocateKm = scoreLocateKm;
+  window.PP_kindLabel = kindLabel;
   const readyCtrl = window.HistoricalAtlasController;
   if (readyCtrl && typeof readyCtrl._extendPrototype === 'function') {
     install(readyCtrl);

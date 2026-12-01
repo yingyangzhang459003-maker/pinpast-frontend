@@ -504,7 +504,7 @@
     "set_cta": "Scegli una statuetta e la tua città",
     "set_cta_camp_tpl": "{a} è in classifica. Scegli il tuo stemma",
     "streak_keep_tpl": "La sfida del giorno continua la tua serie di {n} giorni",
-    "streak_best_tpl": "Miglior serie: {n} giorni",
+    "streak_best_tpl": "Record di serie nella Sfida da 5: {n} giorni",
     "badge_edit": "Modifica",
     "picker_title": "La tua identità storica",
     "picker_sub": "Solo titoli predefiniti, nessun nome. Gli amici lo vedono nelle classifiche delle sfide.",

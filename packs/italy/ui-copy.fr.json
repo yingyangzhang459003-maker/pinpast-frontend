@@ -504,7 +504,7 @@
     "set_cta": "Choisis une figurine et ton camp",
     "set_cta_camp_tpl": "Sur ce classement : {a}. Choisis ton camp",
     "streak_keep_tpl": "Le défi du jour prolonge ta série de {n} jours",
-    "streak_best_tpl": "Meilleure série : {n} jours",
+    "streak_best_tpl": "Record de série au 5 du jour : {n} jours",
     "badge_edit": "Modifier",
     "picker_title": "Ton identité historique",
     "picker_sub": "Titres prédéfinis, aucun nom. Tes amis le voient sur les classements de défi.",

@@ -504,7 +504,7 @@
     "set_cta": "Figur & Stadtlager wählen",
     "set_cta_camp_tpl": "{a} steht auf der Tafel. Wähle dein Lager",
     "streak_keep_tpl": "Die heutige Tages-Challenge hält deine {n}-Tage-Serie",
-    "streak_best_tpl": "Beste Tages-Serie: {n} Tage",
+    "streak_best_tpl": "Serien-Rekord beim Tages-5er: {n} Tage",
     "badge_edit": "Ändern",
     "picker_title": "Deine historische Identität",
     "picker_sub": "Nur vorgegebene Titel, keine Namen. Freunde sehen sie auf Duell-Ranglisten.",
