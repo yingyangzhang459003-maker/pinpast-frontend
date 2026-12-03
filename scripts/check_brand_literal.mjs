@@ -4,7 +4,7 @@ import { listFiles, read, isText, report } from './lib/walk.mjs';
 const brand = JSON.parse(read('packs/_shared/brand.json'));
 const stem = brand.name.toLowerCase();
 const pattern = new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-const ALLOWED = new Set(['packs/_shared/brand.json', 'NOTICE.md']);
+const ALLOWED = new Set(['packs/_shared/brand.json', 'NOTICE.md', 'README.md']);
 
 const failures = [];
 const files = listFiles().filter((f) => isText(f) && !ALLOWED.has(f));

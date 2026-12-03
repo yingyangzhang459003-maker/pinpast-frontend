@@ -12,3 +12,4 @@ playwright-report
 .git
 .gitignore
 .gitattributes
+img/preview
