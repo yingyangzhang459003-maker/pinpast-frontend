@@ -9,3 +9,6 @@ package-lock.json
 test-results
 playwright-report
 .playwright-artifacts-*
+.git
+.gitignore
+.gitattributes
