@@ -6,7 +6,7 @@
   "base_url_prod": "https://pinpast.app",
   "support_email": "support@pinpast.app",
   "tagline_key": "brand.tagline",
-  "source_code_url": "https://github.com/OWNER/pinpast-frontend",
+  "source_code_url": "https://github.com/yingyangzhang459003-maker/pinpast-frontend",
   "upstream": {
     "name": "江山时序 Jiangshan Atlas",
     "url": "https://github.com/DeanChensj/jiangshan-map",
