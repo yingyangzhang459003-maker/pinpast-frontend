@@ -796,6 +796,7 @@
       this._setNavOpen(false);
       this._setMoreOpen(false);
       const view = this._id('view');
+      const ssr = this._ssrTaken ? null : this._takeSsr(view);
       view.textContent = '';
       view.dataset.route = path;
       this._syncChallengeScrubberState(false);
@@ -826,7 +827,31 @@
       } catch (e) {
         console.error('route failed', e);
         return this.viewError((e && e.messageKey) || 'err.server');
+      } finally {
+        if (ssr && seq === this._routeSeq) this._placeSsr(view, ssr);
       }
+    }
+
+    // P1 SSR-lite: the Worker puts one <section data-ssr data-route> in #view. The first route() detaches it and,
+    // once the view has rendered, re-appends it as the "about this page" block (same text for crawlers and people).
+    // A block for another path is dropped; later routes never re-add it.
+    _takeSsr(view) {
+      this._ssrTaken = true;
+      const el = Array.from(view.children).find((c) => c.hasAttribute('data-ssr'));
+      if (!el) return null;
+      el.remove();
+      return el.getAttribute('data-route') === (location.pathname.replace(/\/+$/, '') || '/') ? el : null;
+    }
+
+    _placeSsr(view, el) {
+      const h1 = el.querySelector('h1');
+      if (h1 && view.querySelector('h1')) {
+        const h2 = document.createElement('h2');
+        for (const a of Array.from(h1.attributes)) h2.setAttribute(a.name, a.value);
+        h2.append(...h1.childNodes);
+        h1.replaceWith(h2);
+      }
+      view.append(el);
     }
 
     _setMode(mode, sheetState) {

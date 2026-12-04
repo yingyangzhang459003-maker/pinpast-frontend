@@ -453,3 +453,10 @@ label { font-weight: 600; font-size: 14px; }
 .atlas-step { min-width: 0; padding: 8px 10px; font-size: 14px; overflow-wrap: anywhere; }
 /* V4 CP14: share the open /italy event (?y=&e=). */
 .atlas-copy-link { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-height: 44px; margin: 8px 0; overflow-wrap: anywhere; }
+/* P1 SSR-lite: the Worker's "about this page" block, re-appended under the rendered view by app.js. */
+.ssr-about { margin: 18px 0 8px; padding-top: 12px; border-top: 1px solid var(--hairline); max-width: 100%; font-size: 14px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ssr-about h1, .ssr-about h2 { margin: 0 0 6px; font-size: 16px; color: var(--text-main); }
+.ssr-about p { margin: 0 0 8px; }
+.ssr-about ul { margin: 0 0 8px; padding-left: 18px; }
+.ssr-about li { margin: 2px 0; }
+.ssr-about a { color: var(--vermilion); }

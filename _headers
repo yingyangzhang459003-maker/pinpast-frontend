@@ -1,0 +1,3 @@
+# P0-a: /pages/* are SPA fragments; the canonical pages are /attribution, /privacy, /refund.
+/pages/*
+  X-Robots-Tag: noindex

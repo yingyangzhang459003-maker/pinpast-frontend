@@ -1,0 +1,3 @@
+# P0-a: /en is the unprefixed default language. Static layer only (not in wrangler run_worker_first).
+/en / 301
+/en/* /:splat 301
