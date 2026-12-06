@@ -32,8 +32,8 @@ test('publicUrl: English bare, other locales prefixed, asset paths untouched', (
 
 test('publicUrl without PP_I18N (node): explicit non-en lang still prefixes, default stays bare', () => {
   withoutI18n(() => {
-    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/c/K7Q2M9XD`);
-    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false, 'es'), `https://${brand.domain}/es/c/K7Q2M9XD`);
+    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/c/K7Q2M9XD?utm_source=share`);
+    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false, 'es'), `https://${brand.domain}/es/c/K7Q2M9XD?utm_source=share`);
     assert.equal(S.localPath('/daily', 'en'), '/daily');
   });
 });
@@ -42,9 +42,9 @@ test('challengeUrl follows the active UI language (PP_I18N.lang)', () => {
   const saved = I18N.lang;
   try {
     I18N.lang = 'zh';
-    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/zh/c/K7Q2M9XD`);
+    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/zh/c/K7Q2M9XD?utm_source=share`);
     I18N.lang = 'en';
-    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/c/K7Q2M9XD`);
+    assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', false), `https://${brand.domain}/c/K7Q2M9XD?utm_source=share`);
   } finally { I18N.lang = saved; }
 });
 

@@ -117,7 +117,7 @@ test('askFriend: copies the spoiler-free text, toasts, and is a no-op after the 
     const text = await P.askFriend(app);
     assert.equal(copied[0], text);
     assert.match(text, /1568/);
-    assert.match(text, /\/q\/city-rome$/);
+    assert.match(text, /\/q\/city-rome\?utm_source=share$/);
     assert.deepEqual(toasts, [tEn('pride.ask_copied')]);
     q.answered = true;
     assert.equal(await P.askFriend(app), null);

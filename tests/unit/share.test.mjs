@@ -45,8 +45,8 @@ test('mock server (stand-in for the Worker) and the client agree on emoji for th
 test('share text matches result.share_text_tpl and the challenge URL', () => {
   COPY.load(json('packs/italy/ui-copy.json'), { brand: brand.name, domain: brand.domain });
   const url = S.challengeUrl(brand, 'K7Q2M9XD', false);
-  assert.equal(url, `https://${brand.domain}/c/K7Q2M9XD`);
-  assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', true), `${brand.base_url_dev}/c/K7Q2M9XD`);
+  assert.equal(url, `https://${brand.domain}/c/K7Q2M9XD?utm_source=share`);
+  assert.equal(S.challengeUrl(brand, 'K7Q2M9XD', true), `${brand.base_url_dev}/c/K7Q2M9XD?utm_source=share`);
   const text = S.shareText(COPY.t, { kindLabel: 'Daily 5', date: '2026-12-01', emoji: '🟨🟧🟩🟥🟨', total: 3412, max: 5000, url });
   assert.equal(text, `${brand.name} Daily 5 2026-12-01\n🟨🟧🟩🟥🟨\n3412/5000\n${url}`);
 });

@@ -132,7 +132,10 @@
     if (!q || q.answered || q.finished) return null;
     const item = q.items[q.idx];
     if (!item) return null;
-    const text = askText(t, { brand: app.brand && app.brand.name, year: item.year, clue: item.clue, url: askUrl(app, q) });
+    const S = root.PP_SHARE;
+    const ask = askUrl(app, q);
+    // Pkg 1: the outbound ask link carries utm_source=share (askUrl itself stays a clean URL builder).
+    const text = askText(t, { brand: app.brand && app.brand.name, year: item.year, clue: item.clue, url: S && typeof S.withShareRef === 'function' ? S.withShareRef(ask) : ask });
     const r = await copyText(text);
     if (r === 'copied') {
       // Top toast during play, so it never covers the map pin row or the confirm button at 390 px.

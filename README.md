@@ -4,6 +4,8 @@ A map game about Italian history. Slide the year from 1300 to 1871, watch the bo
 
 **Play the public beta:** https://pinpast-preview.pinpast.workers.dev
 
+![571 years of shifting Italian borders, 1300 to 1871](img/preview/italy-borders.gif)
+
 | Atlas, 1478 | Daily result |
 |---|---|
 | ![Italy in 1478](img/preview/atlas-1478.png) | ![Daily 5 result](img/preview/daily-result.png) |

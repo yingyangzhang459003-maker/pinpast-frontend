@@ -86,7 +86,10 @@
     if (yk.length && fk.length === yk.length) {
       yk.forEach((km, i) => lines.push(t('duel.share_round_tpl', { i: i + 1, delta: signed(r1(km) - r1(fk[i])) })));
     }
-    lines.push(t('duel.share_link_tpl', { url: `${String(ctx.base || '').replace(/\/+$/, '')}/c/${ctx.code}` }));
+    const link = `${String(ctx.base || '').replace(/\/+$/, '')}/c/${ctx.code}`;
+    const S = root.PP_SHARE;
+    // Pkg 1: the live share path opts in (ctx.ref) so the link carries utm_source=share.
+    lines.push(t('duel.share_link_tpl', { url: ctx.ref && S && typeof S.withShareRef === 'function' ? S.withShareRef(link) : link }));
     return lines.join('\n');
   }
 
@@ -256,7 +259,9 @@
     const invite = app.h('button', { type: 'button', class: 'btn primary', id: 'landing-invite' }, t('challenge.group_invite_btn'));
     invite.addEventListener('click', async () => {
       // Same public URL outlet as CP14 (baseUrl + localized path): prod https://{domain}/c/..., dev the current origin.
-      const url = root.PP_SHARE ? `${app.baseUrl()}${root.PP_SHARE.localPath(`/c/${c.code}`)}` : '';
+      const S = root.PP_SHARE;
+      const raw = S ? `${app.baseUrl()}${S.localPath(`/c/${c.code}`)}` : '';
+      const url = raw && typeof S.withShareRef === 'function' ? S.withShareRef(raw) : raw;
       const text = t('challenge.invite_text_tpl', { url });
       const r = root.PP_SHARE ? await root.PP_SHARE.share({ text }) : 'failed';
       if (r === 'copied') app.toast(t('result.copied'));
@@ -394,7 +399,7 @@
     const base = root.PP_SHARE ? root.PP_SHARE.challengeUrl(app.brand, shareCode, app.isDev()).replace(/\/c\/[^/]*$/, '') : '';
     const marker = typeof app.hintMarker === 'function' ? app.hintMarker() : '';
     const text = buildDuelShare({
-      t, code: shareCode, base, youTotal: res.total, fromTotal, emoji: `${res.emoji || ''}${marker}`, outcome, max: res.max,
+      t, code: shareCode, base, ref: true, youTotal: res.total, fromTotal, emoji: `${res.emoji || ''}${marker}`, outcome, max: res.max,
       youKms: res.kms, fromKms: cmp && Array.isArray(cmp.from_kms) ? cmp.from_kms : null, route: routeLabel(q, t, q.date || null),
     });
     const copy = app.h('button', { type: 'button', class: 'btn primary', id: 'duel-copy' }, t('duel.copy_btn'));

@@ -292,7 +292,11 @@
     }
 
     baseUrl() {
-      return this.isDev() ? location.origin : this.brand.base_url_prod;
+      if (this.isDev()) return location.origin;
+      // Pkg 1: on a deployed host other than brand.domain (preview), share from the host the player is on.
+      const S = root.PP_SHARE;
+      const here = S && typeof S.runtimeOrigin === 'function' ? S.runtimeOrigin(this.brand) : null;
+      return here || this.brand.base_url_prod;
     }
 
     hasEntitlement(sku) {
@@ -1026,7 +1030,8 @@
 
     async _shareAtlasEvent(ev) {
       const S = root.PP_SHARE;
-      const url = `${this.baseUrl()}${S.localPath(`${this.pack.route}?y=${ev.year}&e=${encodeURIComponent(ev.item_id)}`)}`;
+      const raw = `${this.baseUrl()}${S.localPath(`${this.pack.route}?y=${ev.year}&e=${encodeURIComponent(ev.item_id)}`)}`;
+      const url = typeof S.withShareRef === 'function' ? S.withShareRef(raw) : raw;
       const title = ev.title || (ev.card && ev.card.what) || '';
       const r = await S.share({ text: t('atlas_share.text_tpl', { year: ev.year, title, url }), url });
       if (r === 'copied') this.toast(t('result.copied'));

@@ -30,8 +30,38 @@
   // V4 CP9: the one public URL outlet. Path gets the /{lang} prefix for non-English (via PP_I18N.localizePath when
   // loaded); English stays bare. Without PP_I18N (node) an explicit non-'en' lang still prefixes.
   function publicUrl(brand, path, dev, lang) {
-    const base = dev ? brand.base_url_dev : `https://${brand.domain}`;
-    return `${base}${localPath(path, lang)}`;
+    return `${publicOrigin(brand, dev)}${localPath(path, lang)}`;
+  }
+
+  // Pkg 1: on a deployed host that is not brand.domain (e.g. a workers.dev preview), links point at the host the
+  // player is actually on. Node (no location), brand.domain itself and local hosts keep the configured origin.
+  function isLocal(hostname) {
+    const api = root.PP_API;
+    if (api && typeof api.isLocalHost === 'function') return api.isLocalHost(hostname);
+    return /^(localhost|127\.0\.0\.1|\[::1\]|::1|0\.0\.0\.0)$/i.test(String(hostname || ''));
+  }
+
+  function runtimeOrigin(brand) {
+    const loc = typeof location !== 'undefined' ? location : null;
+    if (!loc || !/^https?:$/.test(loc.protocol || '') || !loc.hostname) return null;
+    if (loc.hostname === (brand && brand.domain) || isLocal(loc.hostname)) return null;
+    return loc.origin || null;
+  }
+
+  function publicOrigin(brand, dev) {
+    if (dev) return brand.base_url_dev;
+    return runtimeOrigin(brand) || `https://${brand.domain}`;
+  }
+
+  function publicHost(brand) {
+    return runtimeOrigin(brand) ? location.host : brand.domain;
+  }
+
+  // Pkg 1: outbound share links carry utm_source=share so the Worker counts ref:share:<page>. Idempotent.
+  function withShareRef(url) {
+    const u = String(url || '');
+    if (!u || /[?&]utm_source=/.test(u)) return u;
+    return `${u}${u.includes('?') ? '&' : '?'}utm_source=share`;
   }
 
   function localPath(path, lang) {
@@ -42,7 +72,7 @@
   }
 
   function challengeUrl(brand, code, dev, lang) {
-    return publicUrl(brand, `/c/${code}`, dev, lang);
+    return withShareRef(publicUrl(brand, `/c/${code}`, dev, lang));
   }
 
   function shareText(t, ctx) {
@@ -79,7 +109,10 @@
     return 'failed';
   }
 
-  const PP_SHARE = { emojiFor, emojiLine, reconcile, publicUrl, localPath, challengeUrl, shareText, share };
+  const PP_SHARE = {
+    emojiFor, emojiLine, reconcile, publicUrl, localPath, challengeUrl, shareText, share,
+    runtimeOrigin, publicOrigin, publicHost, withShareRef,
+  };
   root.PP_SHARE = PP_SHARE;
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_SHARE;
 })(typeof window !== 'undefined' ? window : globalThis);

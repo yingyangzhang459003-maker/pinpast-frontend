@@ -69,6 +69,12 @@
   const pct = (ms) => Math.max(0, Math.min(100, Math.floor((ms / DURATION_MS) * 100)));
 
   // V4 CP20: outro link follows the poster footer rule (quiz_poster.js drawFooter): {domain}/{lang} for non-en.
+  // Pkg 1: preview hosts print the host the player is on (path only, never a query string).
+  function footerHost(brand) {
+    const S = root.PP_SHARE;
+    return S && typeof S.publicHost === 'function' ? S.publicHost(brand) : brand.domain;
+  }
+
   function localizedFooterDomain(domain, i18n) {
     const lang = i18n && i18n.lang;
     return lang && lang !== 'en' && typeof i18n.isLocale === 'function' && i18n.isLocale(lang) ? `${domain}/${lang}` : domain;
@@ -375,7 +381,7 @@
         K.drawSeal(x, data, { x: W / 2, y: 790, size: 96 - 20 * s });
         x.restore();
       }
-      text(x, t('poster.footer_tpl', { domain: localizedFooterDomain(data.brand.domain, root.PP_I18N), code: data.code }), 28, 1170, { font: K.SANS, weight: 600, color: K.INK, alpha: a });
+      text(x, t('poster.footer_tpl', { domain: localizedFooterDomain(footerHost(data.brand), root.PP_I18N), code: data.code }), 28, 1170, { font: K.SANS, weight: 600, color: K.INK, alpha: a });
       text(x, t('poster.attribution'), 18, 1210, { font: K.SANS, color: K.INK_2, alpha: a });
     } else {
       text(x, t('poster.score_tpl', { total: running, max: data.max }), 34, 1170, { font: K.SERIF, color: K.INK_2 });
@@ -459,7 +465,7 @@
     });
   }
 
-  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, MAP_BOX, GHOST, pickMime, phaseAt, stopBeats, pct, localizedFooterDomain, stopLabel, isOriginCleanImg, fitFont, makeScene, loadMaps, loadExtras, drawFrame, record, abort };
+  const PP_RECAP = { W, H, FPS, DURATION_MS, MIME_ORDER, UNIFY_YEAR, MAP_BOX, GHOST, pickMime, phaseAt, stopBeats, pct, localizedFooterDomain, footerHost, stopLabel, isOriginCleanImg, fitFont, makeScene, loadMaps, loadExtras, drawFrame, record, abort };
   if (typeof module !== 'undefined' && module.exports) module.exports = PP_RECAP;
   if (typeof window !== 'undefined') root.PP_RECAP = PP_RECAP;
 })(typeof window !== 'undefined' ? window : globalThis);

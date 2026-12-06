@@ -185,7 +185,7 @@ test('R8-3a: renderResult passes the real route name; #duel-copy text = routeLab
     const lines = clip[0].split('\n');
     assert.equal(lines[0], tr('en')('duel.share_win_tpl', { you: 4200, from: 3900 }));
     assert.equal(lines[1], 'The Italian Wars (1494–1559) · 5 stops');
-    assert.ok(lines.at(-1).endsWith('/c/ABCD2345'));
+    assert.ok(lines.at(-1).endsWith('/c/ABCD2345?utm_source=share'));
     const src = read('js/duel.js');
     assert.match(src, /route: routeLabel\(q, t, q\.date \|\| null\)/);
   } finally { Object.defineProperty(globalThis, 'navigator', { value: NAV, configurable: true, writable: true }); teardown(); }

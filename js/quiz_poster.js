@@ -216,7 +216,10 @@
     // V4 CP9: non-English posters print the localized link ({domain}/zh/c/CODE); the template stays {domain}/c/{code}.
     const I = window.PP_I18N;
     const lang = I && I.lang;
-    const domain = lang && lang !== 'en' && I.isLocale(lang) ? `${data.brand.domain}/${lang}` : data.brand.domain;
+    // Pkg 1: preview hosts print the host the player is on (path only, never a query string).
+    const SH = window.PP_SHARE;
+    const host = SH && typeof SH.publicHost === 'function' ? SH.publicHost(data.brand) : data.brand.domain;
+    const domain = lang && lang !== 'en' && I.isLocale(lang) ? `${host}/${lang}` : host;
     ctx.fillText(t('poster.footer_tpl', { domain, code: data.code }), POSTER_W / 2, POSTER_H - 74);
     ctx.fillStyle = INK_2;
     ctx.font = `14px ${SANS}`;
