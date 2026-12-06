@@ -69,7 +69,13 @@
     return el;
   }
 
+  // Pkg 4: true inside a game portal (js/portal.js). Portal mode is guest-only with no outbound links.
+  function inPortal() {
+    return Boolean(root.PP_PORTAL && root.PP_PORTAL.active);
+  }
+
   function extLink(href, label, cls) {
+    if (inPortal()) return h('span', { class: cls || 'ext-link' }, label);
     return h('a', { href, class: cls || 'ext-link', target: '_blank', rel: 'noopener noreferrer' }, label);
   }
 
@@ -251,7 +257,7 @@
       document.addEventListener('click', (e) => this._interceptLink(e));
       document.documentElement.classList.add('is-ready');
       await this.route();
-      if (I18N()) I18N().maybeBanner(document.body, (l) => root.PP_PACK.copyUrl(l)).catch(() => null);
+      if (I18N() && !inPortal()) I18N().maybeBanner(document.body, (l) => root.PP_PACK.copyUrl(l)).catch(() => null);
     }
 
     // Language switcher: native names, "Beta" marker on beta locales, full reload on change (js/i18n.js).
@@ -332,10 +338,11 @@
         // V1.1: three primary entries + one More menu (Countdown / Pass / Account / Support). Routes unchanged.
         const primary = [['/q/italy-warmup', 'nav.warmup', 'nav-tour'], ['/daily', 'nav.daily5', 'nav-daily'], ['/italy', 'nav.atlas', 'nav-map']];
         for (const [href, key, id] of primary) nav.appendChild(h('a', { href, 'data-route': '', class: 'nav-link', id }, t(key)));
+        // Pkg 4: a portal build keeps only game routes (no pricing, account or support mail).
+        const moreItems = inPortal() ? [['/italy/daily', 'nav.countdown']] : [['/italy/daily', 'nav.countdown'], ['/pricing', 'nav.pricing'], ['/account', 'nav.account']];
         const moreMenu = h('div', { class: 'nav-more-menu', id: 'nav-more-menu', role: 'menu' },
-          [['/italy/daily', 'nav.countdown'], ['/pricing', 'nav.pricing'], ['/account', 'nav.account']]
-            .map(([href, key]) => h('a', { href, 'data-route': '', class: 'nav-link', role: 'menuitem' }, t(key))),
-          h('a', { href: `mailto:${this.brand.support_email}`, class: 'nav-link nav-support', role: 'menuitem' }, t('nav.support')));
+          moreItems.map(([href, key]) => h('a', { href, 'data-route': '', class: 'nav-link', role: 'menuitem' }, t(key))),
+          inPortal() ? null : h('a', { href: `mailto:${this.brand.support_email}`, class: 'nav-link nav-support', role: 'menuitem' }, t('nav.support')));
         const moreBtn = h('button', {
           type: 'button', class: 'nav-link nav-more-btn', id: 'nav-more-btn', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': 'nav-more-menu',
         }, t('nav.more'));
@@ -385,7 +392,7 @@
         h('a', { href: '/refund', 'data-route': '' }, t('legal.footer.refund')),
         h('a', { href: '/attribution', 'data-route': '' }, t('legal.footer.attribution')),
         extLink(this.brand.source_code_url, t('legal.footer.source'), 'footer-ext'),
-        h('a', { href: `mailto:${this.brand.support_email}` }, t('legal.footer.support')));
+        inPortal() ? null : h('a', { href: `mailto:${this.brand.support_email}` }, t('legal.footer.support')));
       const attr = h('ul', { class: 'attr-lines' },
         ['legal.attr_cliopatria', 'legal.attr_istat', 'legal.attr_natural_earth', 'legal.attr_wikidata', 'legal.attr_wikipedia', 'legal.attr_upstream']
           .map((k) => h('li', { 'data-attr': k }, t(k))));
@@ -825,6 +832,8 @@
       let m;
       try {
         if (ch && playRoute) return await this.viewChallenge(ch.toUpperCase());
+        // Pkg 4: a portal landing goes straight into the Daily 5; account and pricing do not exist there.
+        if (inPortal() && (path === '/' || path === '/account' || path === '/pricing')) return await this.viewDaily();
         if (path === '/') {
           this._duelInbox(seq);
           return await this.viewHome(seq);
@@ -1141,6 +1150,10 @@
     }
 
     renderPaywall(container, opts) {
+      if (inPortal()) {
+        container.appendChild(h('a', { href: '/daily', 'data-route': '', class: 'btn primary' }, t('nav.daily5')));
+        return;
+      }
       const s = this.pack.skus;
       const o = opts || {};
       const buy = async (sku, btn) => {
@@ -1410,7 +1423,12 @@
         const f = el.getAttribute('data-brand-href');
         el.setAttribute('href', f === 'support_email' ? `mailto:${this.brand.support_email}` : this.brand[f]);
       });
-      art.querySelectorAll('a[href^="http"]').forEach((a) => {
+      art.querySelectorAll('a[href^="http"], a[href^="mailto:"]').forEach((a) => {
+        if (inPortal()) {
+          a.replaceWith(document.createTextNode(a.textContent));
+          return;
+        }
+        if (!/^http/.test(a.getAttribute('href'))) return;
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');
       });

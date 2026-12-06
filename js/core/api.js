@@ -87,7 +87,9 @@
       res = await fetch(url, {
         method,
         credentials: 'same-origin',
-        headers: body === undefined ? { accept: 'application/json' } : { 'content-type': 'application/json', accept: 'application/json' },
+        // Pkg 4: X-PP-Portal (js/portal.js) lets the Worker issue a cookie that survives a portal's cross-site iframe.
+        headers: Object.assign(body === undefined ? { accept: 'application/json' } : { 'content-type': 'application/json', accept: 'application/json' },
+          root.PP_PORTAL ? root.PP_PORTAL.headers() : {}),
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch (e) {

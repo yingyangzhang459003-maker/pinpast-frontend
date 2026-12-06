@@ -460,3 +460,12 @@ label { font-weight: 600; font-size: 14px; }
 .ssr-about ul { margin: 0 0 8px; padding-left: 18px; }
 .ssr-about li { margin: 2px 0; }
 .ssr-about a { color: var(--vermilion); }
+
+/* Pkg 4: portal mode (js/portal.js, html[data-portal]). No outbound share or invite links and no custom fullscreen
+   button (the portal provides fullscreen) inside a game portal, and no long-press text selection in the portal iframe (CrazyGames technical requirements). */
+html[data-portal] body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; overscroll-behavior: none; }
+html[data-portal] input, html[data-portal] textarea { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+html[data-portal] #btn-share, html[data-portal] #btn-copy-text, html[data-portal] #result-copy-text,
+html[data-portal] #atlas-copy-link, html[data-portal] #landing-invite, html[data-portal] #duel-copy,
+html[data-portal] #duel-taunt, html[data-portal] #passport-share, html[data-portal] #poster-share,
+html[data-portal] #film-modal-fs { display: none !important; }
