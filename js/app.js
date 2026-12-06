@@ -32,6 +32,17 @@
     const gap = Math.abs(Date.parse(`${d}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000;
     return gap <= 1 ? { date: d, closed: false } : { date: fallback, closed: true };
   }
+  // pkg3: accepting a challenge. A closed Daily / Countdown day is no longer swapped for today's run: the
+  // Worker serves the original run as an archived replay when the code is attached (same items, challenger
+  // compare, not ranked, no streak). Quest challenges and open days are unchanged.
+  function challengeStartOpts(c, code, today, fallback) {
+    if (!c || c.kind === 'quest') return null;
+    const kind = c.kind === 'countdown' ? 'countdown' : 'daily';
+    const dated = challengePlayDate(c, today, fallback);
+    const runDay = challengeRunDate(c);
+    if (dated.closed && runDay) return { kind, date: runDay, challengeCode: code, archived: true };
+    return { kind, date: dated.date, challengeCode: code, archived: false };
+  }
   const t = (k, v) => root.PP_COPY.t(k, v);
   // V3 i18n (js/i18n.js): routes are matched without the /zh/… prefix; links are re-prefixed on navigate.
   const I18N = () => root.PP_I18N;
@@ -1354,9 +1365,9 @@
         view.textContent = '';
         this._landingCam = false;
         if (c.kind === 'quest') return this.viewQuest(c.slug, code);
-        // A closed day plays today's run without the code (the Worker would drop it anyway); the note said so.
-        const challengeCode = dated.closed ? null : code;
-        return this.startChallenge({ kind: c.kind === 'countdown' ? 'countdown' : 'daily', date: dated.date, challengeCode });
+        // pkg3: a closed day replays the original run as an archived challenge (see challengeStartOpts).
+        const o = challengeStartOpts(c, code, this.today(), this.playDate());
+        return this.startChallenge({ kind: o.kind, date: o.date, challengeCode: o.challengeCode });
       };
       view.append(h('section', { class: 'panel challenge-landing', 'data-code': code },
         h('h1', {}, t('challenge.landing_title')),
@@ -1414,7 +1425,7 @@
   root.PP_eraRouteForYear = eraRouteForYear;
   root.PP_challengeRunDate = challengeRunDate;
   root.PP_polityBlitzSlug = polityBlitzSlug;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear, challengeRunDate, challengePlayDate, polityBlitzSlug };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { eraRouteForYear, challengeRunDate, challengePlayDate, challengeStartOpts, polityBlitzSlug };
   for (const install of root.__ATLAS_MIXINS || []) install(AtlasController);
   root.__ATLAS_MIXINS = [];
 

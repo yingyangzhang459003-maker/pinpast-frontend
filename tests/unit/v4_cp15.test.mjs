@@ -40,7 +40,7 @@ test('CP15 copy: 6 keys x 6 languages, same placeholders, no em dash, no brand l
   }
   assert.equal(get(copy.en, 'challenge.route_city_tpl'), 'City Blitz: {city} · {stops}');
   assert.equal(get(copy.zh, 'challenge.route_city_tpl'), '城市闪击：{city} · {stops}');
-  assert.equal(get(copy.zh, 'challenge.closed_note'), '当天的对局已截止，今天已换新题。');
+  assert.equal(get(copy.zh, 'challenge.closed_note'), '归档挑战：你玩的是同一套题，并和好友对比成绩。不计入今日排行榜，也不影响连胜。');
   assert.equal(get(copy.zh, 'challenge.group_title'), '邀更多旅伴上榜');
   assert.equal(get(copy.zh, 'challenge.group_invite_btn'), '再拉一位旅伴');
 });

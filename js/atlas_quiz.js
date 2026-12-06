@@ -496,13 +496,38 @@
       });
       calBox.append(h('label', { for: 'result-depart' }, t('countdown.date_label')), dateIn, dateMsg, dateGo);
       const mapBtn = h('a', { href: `/italy?y=${res.atlas_year}`, 'data-route': '', class: 'btn secondary', id: 'btn-map' }, t('result.btn_map_tpl', { year: res.atlas_year }));
+      // V1.1: a client-only hint is disclosed in the share line (💡), never deducted from the server score.
+      const resultText = () => {
+        const marker = typeof this.hintMarker === 'function' ? this.hintMarker() : '';
+        return S.shareText(t, { kindLabel: this._kindLabel(), date: q.date, emoji: `${emoji}${marker}`, total: res.total, max: res.max, url });
+      };
       const share = h('button', { type: 'button', class: 'btn secondary', id: 'btn-share' }, t('result.btn_share'));
       share.addEventListener('click', async () => {
-        // V1.1: a client-only hint is disclosed in the share line (💡), never deducted from the server score.
-        const marker = typeof this.hintMarker === 'function' ? this.hintMarker() : '';
-        const text = S.shareText(t, { kindLabel: this._kindLabel(), date: q.date, emoji: `${emoji}${marker}`, total: res.total, max: res.max, url });
-        const r = await S.share({ text, url });
+        const r = await S.share({ text: resultText(), url });
         if (r === 'copied') this.toast(t('result.copied'));
+      });
+      // Pkg 3: Wordle-style one-tap copy (title + emoji grid + score + challenge link with utm_source=share), no share
+      // sheet. "Copied!" swaps in on the button for 2 s; if every clipboard path fails the text is shown, pre-selected.
+      const copyLabel = t('result.btn_copy_text');
+      const copyBtn = h('button', { type: 'button', class: 'btn secondary', id: 'btn-copy-text', 'aria-live': 'polite' }, copyLabel);
+      const copyBox = h('textarea', { class: 'copy-fallback', id: 'result-copy-text', readonly: true, rows: 4, hidden: true, 'aria-label': copyLabel });
+      let copyTimer = null;
+      copyBtn.addEventListener('click', async () => {
+        const text = resultText();
+        const r = await S.copyText(text);
+        clearTimeout(copyTimer);
+        copyBtn.textContent = t(r === 'copied' ? 'result.copied_short' : 'result.copy_failed');
+        copyBtn.setAttribute('data-state', r);
+        if (r !== 'copied') {
+          copyBox.value = text;
+          copyBox.hidden = false;
+          copyBox.focus();
+          copyBox.select();
+        }
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = copyLabel;
+          copyBtn.removeAttribute('data-state');
+        }, 2000);
       });
       const poster = h('button', { type: 'button', class: 'btn secondary', id: 'btn-poster' }, t('result.btn_poster'));
       poster.addEventListener('click', () => this._openQuizPoster());
@@ -529,7 +554,8 @@
         res.percentile === null || res.percentile === undefined ? null : h('p', { id: 'result-pct' }, t('result.percentile_tpl', { p: res.percentile })),
         q.kind === 'daily' && res.streak ? h('p', { id: 'result-streak' }, t('result.streak_tpl', { n: res.streak.cur })) : null,
         res.ranked === false ? h('p', { class: 'small muted' }, t('result.unranked_note')) : null,
-        h('div', { class: 'result-actions secondary-row' }, share, poster)));
+        copyBox,
+        h('div', { class: 'result-actions secondary-row' }, copyBtn, share, poster)));
       // V4 CP5: remember finished City Blitz routes locally (Home badges, "Next duel" rotation), before the rematch card reads it.
       if (q.kind === 'quest' && /^city-/.test(q.slug || '') && typeof this._duel === 'function') this._duel('saveBlitzRun', q, res);
       if (q.code && typeof this._duel === 'function') {

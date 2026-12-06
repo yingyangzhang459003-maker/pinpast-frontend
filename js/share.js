@@ -86,6 +86,42 @@
     });
   }
 
+  // Pkg 3: one-tap Wordle-style "copy result text" (no share sheet). Async Clipboard API first; a hidden readonly
+  // textarea + execCommand('copy') covers plain-http hosts, older WebViews and browsers that refuse writeText.
+  // Returns 'copied' | 'failed'.
+  async function copyText(text, nav, doc) {
+    const s = String(text || '');
+    if (!s) return 'failed';
+    const n = nav || (typeof navigator !== 'undefined' ? navigator : {});
+    if (n.clipboard && typeof n.clipboard.writeText === 'function') {
+      try {
+        await n.clipboard.writeText(s);
+        return 'copied';
+      } catch (_) {}
+    }
+    const d = doc || (typeof document !== 'undefined' ? document : null);
+    if (!d || !d.body || typeof d.createElement !== 'function' || typeof d.execCommand !== 'function') return 'failed';
+    const ta = d.createElement('textarea');
+    ta.value = s;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    d.body.appendChild(ta);
+    try {
+      if (typeof ta.focus === 'function') ta.focus();
+      if (typeof ta.select === 'function') ta.select();
+      if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, s.length);
+      return d.execCommand('copy') ? 'copied' : 'failed';
+    } catch (_) {
+      return 'failed';
+    } finally {
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+    }
+  }
+
   // Returns 'shared' | 'copied' | 'failed'.
   async function share(payload, nav) {
     const n = nav || (typeof navigator !== 'undefined' ? navigator : {});
@@ -110,7 +146,7 @@
   }
 
   const PP_SHARE = {
-    emojiFor, emojiLine, reconcile, publicUrl, localPath, challengeUrl, shareText, share,
+    emojiFor, emojiLine, reconcile, publicUrl, localPath, challengeUrl, shareText, share, copyText,
     runtimeOrigin, publicOrigin, publicHost, withShareRef,
   };
   root.PP_SHARE = PP_SHARE;

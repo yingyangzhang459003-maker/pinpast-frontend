@@ -135,6 +135,9 @@
     "btn_share": "Compartir puntuación",
     "btn_poster": "Ver tarjeta de preparación",
     "copied": "Copiado al portapapeles.",
+    "btn_copy_text": "Copiar resultado",
+    "copied_short": "¡Copiado!",
+    "copy_failed": "No se pudo copiar. Selecciona el texto de abajo.",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "Reto de 5",
@@ -171,7 +174,7 @@
     "route_city_tpl": "Blitz urbano: {city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "Reto de 5 · {date}",
-    "closed_note": "La partida de ese día ya cerró. La de hoy trae preguntas nuevas.",
+    "closed_note": "Desafío archivado: juegas las mismas preguntas y te comparas con tu amigo. No cuenta para la clasificación de hoy ni para tu racha.",
     "group_title": "Haz crecer este tablero",
     "group_invite_btn": "Invitar a otro amigo"
   },

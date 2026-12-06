@@ -135,6 +135,9 @@
     "btn_share": "Condividi il punteggio",
     "btn_poster": "Vedi la scheda di preparazione",
     "copied": "Copiato negli appunti.",
+    "btn_copy_text": "Copia il risultato",
+    "copied_short": "Copiato!",
+    "copy_failed": "Copia non riuscita. Seleziona il testo qui sotto.",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "Sfida da 5",
@@ -171,7 +174,7 @@
     "route_city_tpl": "Blitz in città: {city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "Sfida da 5 · {date}",
-    "closed_note": "La partita di quel giorno è chiusa. Quella di oggi ha domande nuove.",
+    "closed_note": "Sfida archiviata: giochi le stesse domande e ti confronti con il tuo amico. Non conta per la classifica di oggi né per la tua serie.",
     "group_title": "Allarga questa classifica",
     "group_invite_btn": "Invita un altro amico"
   },

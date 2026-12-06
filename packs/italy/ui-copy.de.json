@@ -135,6 +135,9 @@
     "btn_share": "Ergebnis teilen",
     "btn_poster": "Reisebereit-Karte ansehen",
     "copied": "In die Zwischenablage kopiert.",
+    "btn_copy_text": "Ergebnis kopieren",
+    "copied_short": "Kopiert!",
+    "copy_failed": "Kopieren fehlgeschlagen. Markiere den Text unten.",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "Tages-5er",
@@ -171,7 +174,7 @@
     "route_city_tpl": "Stadt-Blitz: {city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "Tages-5er · {date}",
-    "closed_note": "Die Runde von diesem Tag ist beendet. Die heutige Runde hat neue Fragen.",
+    "closed_note": "Archivierte Herausforderung: Du spielst dieselben Fragen und vergleichst dich mit deinem Freund. Zählt nicht für die heutige Rangliste oder deine Serie.",
     "group_title": "Mehr Leute auf diese Tabelle",
     "group_invite_btn": "Noch jemanden einladen"
   },

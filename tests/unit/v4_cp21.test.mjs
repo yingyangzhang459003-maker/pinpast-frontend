@@ -314,7 +314,7 @@ test('R10-2(a): viewQuest sets _landingCam from _routeCamera on the plain landin
 });
 
 // ---------- budgets + copy ----------
-test('CP21 budgets: initial load <= 409600 B, pride.css <= 8192 B lazy, pride.js <= 122880 B lazy, 529 keys x 6, 0 em dash', () => {
+test('CP21 budgets: initial load <= 409600 B, pride.css <= 8192 B lazy, pride.js <= 122880 B lazy, 532 keys x 6, 0 em dash', () => {
   const idx = read('index.html');
   const assets = [...idx.matchAll(/(?:src|href)="(\/[^"?#]+\.(?:js|css))"/g)].map((m) => m[1]);
   const total = Buffer.byteLength(idx) + assets.reduce((s, a) => s + fs.statSync(path.join(ROOT, a.slice(1))).size, 0);
@@ -323,7 +323,7 @@ test('CP21 budgets: initial load <= 409600 B, pride.css <= 8192 B lazy, pride.js
   assert.ok(fs.statSync(path.join(ROOT, 'js/pride.js')).size <= 122880);
   assert.ok(!idx.includes('pride.css') && !idx.includes('pride.js'));
   const en = flatKeys(copy.en).sort();
-  assert.equal(en.length, 529);
+  assert.equal(en.length, 532); // pkg3: +3 result copy keys
   for (const l of LANGS) {
     assert.deepEqual(flatKeys(copy[l]).sort(), en, l);
     assert.ok(!read(copyFile(l)).includes('\u2014'), l);

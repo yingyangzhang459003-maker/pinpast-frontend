@@ -135,6 +135,9 @@
     "btn_share": "分享成绩",
     "btn_poster": "查看出行准备卡",
     "copied": "已复制到剪贴板。",
+    "btn_copy_text": "复制战绩",
+    "copied_short": "已复制！",
+    "copy_failed": "复制失败，请手动选中下方文字。",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "每日 5 题",
@@ -171,7 +174,7 @@
     "route_city_tpl": "城市闪击：{city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "每日 5 题 · {date}",
-    "closed_note": "当天的对局已截止，今天已换新题。",
+    "closed_note": "归档挑战：你玩的是同一套题，并和好友对比成绩。不计入今日排行榜，也不影响连胜。",
     "group_title": "邀更多旅伴上榜",
     "group_invite_btn": "再拉一位旅伴"
   },

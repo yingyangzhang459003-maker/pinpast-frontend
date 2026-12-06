@@ -135,6 +135,9 @@
     "btn_share": "Partager le score",
     "btn_poster": "Voir ma carte « Prêt à partir »",
     "copied": "Copié dans le presse-papiers.",
+    "btn_copy_text": "Copier le résultat",
+    "copied_short": "Copié !",
+    "copy_failed": "Copie impossible. Sélectionne le texte ci-dessous.",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "5 du jour",
@@ -171,7 +174,7 @@
     "route_city_tpl": "Blitz urbain : {city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "5 du jour · {date}",
-    "closed_note": "La partie de ce jour est close. Celle d’aujourd’hui a de nouvelles questions.",
+    "closed_note": "Défi archivé : tu joues les mêmes questions et tu te compares à ton ami. Ça ne compte ni pour le classement du jour ni pour ta série.",
     "group_title": "Agrandir ce tableau",
     "group_invite_btn": "Inviter un autre ami"
   },

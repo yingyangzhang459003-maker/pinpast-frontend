@@ -135,6 +135,9 @@
     "btn_share": "Share Score",
     "btn_poster": "View Readiness Card",
     "copied": "Copied to clipboard.",
+    "btn_copy_text": "Copy result",
+    "copied_short": "Copied!",
+    "copy_failed": "Couldn't copy. Select the text below.",
     "share_text_tpl": "{brand} {kind_label} {date}\n{emoji}\n{total}/{max}\n{url}",
     "kind": {
       "daily5": "Daily 5",
@@ -171,7 +174,7 @@
     "route_city_tpl": "City Blitz: {city} · {stops}",
     "route_kind_tpl": "{kind} · {stops}",
     "route_daily_tpl": "Daily 5 · {date}",
-    "closed_note": "That day's round has closed. Today's round uses new questions.",
+    "closed_note": "Archived challenge: you play the same questions and compare with your friend. It doesn't count for today's leaderboard or your streak.",
     "group_title": "Grow this board",
     "group_invite_btn": "Invite another friend"
   },
